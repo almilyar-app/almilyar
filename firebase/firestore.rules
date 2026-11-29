@@ -129,7 +129,11 @@ service cloud.firestore {
       allow create: if isAdmin()
         || (signedIn()
             && request.resource.data.uid == request.auth.uid
-            && request.resource.data.keys().hasOnly(['uid', 'n', 'mid', 't', 'ts', 'img'])
+            && request.resource.data.keys().hasOnly(['uid', 'n', 'mid', 't', 'ts', 'img', 'r'])
+            && (!('r' in request.resource.data) || (request.resource.data.r is map
+                && request.resource.data.r.keys().hasOnly(['id', 'n', 't'])
+                && request.resource.data.r.t is string && request.resource.data.r.t.size() <= 120
+                && request.resource.data.r.n is string && request.resource.data.r.n.size() <= 80))
             && request.resource.data.t is string
             && request.resource.data.t.size() <= 500
             && (request.resource.data.t.size() > 0 || request.resource.data.get('img', '') != '')
