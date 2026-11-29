@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><script>(function(){var V="1795961325";try{fetch("version.json?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var u=new URL(location.href);if(u.searchParams.get("v")===j.v)return;u.searchParams.set("v",j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
+<head><script>(function(){var V="1795961389";try{fetch("version.json?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var u=new URL(location.href);if(u.searchParams.get("v")===j.v)return;u.searchParams.set("v",j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
 <meta charset="utf-8">
 <title>المليار</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1014,7 +1014,7 @@ function gR(){var box=$('gmsgs');if(!box)return;var atB=box.dataset.init!=='1'||
   var img=m.img?'<img class="gimg" src="'+m.img+'" data-a="gimgv" data-v="'+m.id+'" alt="">':'',tm='<span class="gtm"><span class="grb" data-a="grep" data-v="'+m.id+'">رد</span>'+gT(m.ts)+'</span>',q=m.r&&m.r.id?'<div class="gq" data-a="gqgo" data-v="'+refEsc(m.r.id)+'"><b>'+refEsc(m.r.n||'عضو')+'</b><span>'+refEsc(m.r.t||'')+'</span></div>':'',txt=m.t?'<div class="gtx">'+refEsc(m.t)+tm+'</div>':'<div class="gtx gtxi">'+tm+'</div>';
   var cls='gbub'+(me?' me':'')+(ad?' ad':'')+(last?' tl':'');
   if(me)return sep+'<div class="grow me'+(first?' gf':'')+'" data-id="'+m.id+'"><div class="'+cls+'">'+q+img+txt+'</div></div>';
-  var av=!last?'<div class="gavs"></div>':ad?'<div class="gav logo"></div>':'<div class="gav" data-u="'+refEsc(m.uid||'')+'" style="overflow:hidden">'+(AVC&&AVC[m.uid]?'<img src="'+AVC[m.uid]+'" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover;display:block">':refEsc((m.n||'؟').trim().charAt(0)))+'</div>';
+  var av=(!last||ad)?'<div class="gavs"></div>':'<div class="gav" data-u="'+refEsc(m.uid||'')+'" style="overflow:hidden">'+(AVC&&AVC[m.uid]?'<img src="'+AVC[m.uid]+'" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover;display:block">':refEsc((m.n||'؟').trim().charAt(0)))+'</div>';
   var nm=!first?'':ad?'<div class="gnm ad">'+CROWN+'<b>إدارة المليار</b><span class="gtag">مدير</span></div>':'<div class="gnm"><b>'+refEsc(m.n||'عضو')+'</b>'+gVB(m.uid)+'</div>';
   return sep+'<div class="grow'+(first?' gf':'')+'" data-id="'+m.id+'">'+av+'<div class="'+cls+'">'+nm+q+img+txt+'</div></div>'}).join(''):'<div style="text-align:center;color:#a8977c;padding:40px 10px">لا توجد رسائل بعد — كن أول من يكتب 👋</div>';
  if(atB){box.dataset.init='1';setTimeout(function(){window.scrollTo(0,document.body.scrollHeight)},40)}}
