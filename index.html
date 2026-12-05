@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><script>(function(){var V="1795962291";try{fetch("version.json?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var u=new URL(location.href);if(u.searchParams.get("v")===j.v)return;u.searchParams.set("v",j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
+<head><script>(function(){var V="1796449552";try{fetch("version.json?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var u=new URL(location.href);if(u.searchParams.get("v")===j.v)return;u.searchParams.set("v",j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
 <meta charset="utf-8">
 <title>المليار</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1126,6 +1126,56 @@ var KYCV={},KYCV_OK=false,kvUn=null,kvUid=null;
 (function(){var st=document.createElement('style');st.textContent='.gvb{display:block;flex-shrink:0;filter:drop-shadow(0 0 3px rgba(0,0,0,.35))}';document.head.appendChild(st)})();
 function gVB(uid){if(!KYCSH||!uid||!KYCV_OK)return '';return KYCV[uid]?'<svg class="gvb" viewBox="0 0 24 24" width="17" height="17" aria-label="موثق"><polygon points="12.00,1.40 15.29,4.05 19.50,4.50 19.95,8.71 22.60,12.00 19.95,15.29 19.50,19.50 15.29,19.95 12.00,22.60 8.71,19.95 4.50,19.50 4.05,15.29 1.40,12.00 4.05,8.71 4.50,4.50 8.71,4.05" fill="#22b357" stroke="#22b357" stroke-width="2.4" stroke-linejoin="round"/><path d="M7.6 12.3l3 3 5.8-6.2" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>':'<svg class="gvb" viewBox="0 0 24 24" width="17" height="17" aria-label="غير موثق"><polygon points="12.00,1.40 15.29,4.05 19.50,4.50 19.95,8.71 22.60,12.00 19.95,15.29 19.50,19.50 15.29,19.95 12.00,22.60 8.71,19.95 4.50,19.50 4.05,15.29 1.40,12.00 4.05,8.71 4.50,4.50 8.71,4.05" fill="#e23b3b" stroke="#e23b3b" stroke-width="2.4" stroke-linejoin="round"/><path d="M8.8 8.8l6.4 6.4M15.2 8.8l-6.4 6.4" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/></svg>'}
 setInterval(function(){if(U.uid&&!BAN){if(kvUid!==U.uid){if(kvUn){try{kvUn()}catch(e){}}kvUid=U.uid;kvUn=onSnapshot(doc(db,'config','kycv'),function(s){KYCV=(s.exists()&&s.data().u)||{};KYCV_OK=true;if(AK==='grp')gR()},function(){})}}else if(kvUn){try{kvUn()}catch(e){}kvUn=null;kvUid=null;KYCV={};KYCV_OK=false}},1500);
+
+/* ===== مسابقات المهام (أضف أشخاص للكروب واربح) ===== */
+var TK=[],TKS={},tkU=[],tkUid=null,TKIMG=[],TKON=true;
+(function(){var st=document.createElement('style');st.textContent='.tkc .tkt{font-size:17px;font-weight:800;color:#f6e8c8;margin:0 0 4px}.tkc .tkd{font-size:14px;color:#cdbb9f;line-height:1.75}.tkc .tkp{margin-top:8px;font-size:14.5px;color:#cdbb9f}.tkc .tkp b{color:#f0cd7a}.tkst{margin-top:8px;padding:9px 12px;border-radius:14px;background:rgba(0,0,0,.25);font-size:14px;line-height:1.7;color:#f3e3c2}.tkim{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.tkim img{width:64px;height:64px;object-fit:cover;border-radius:12px;border:1px solid rgba(216,178,90,.45)}.tkf label{display:block;margin:12px 4px 6px;font-size:14px;color:#cdbb9f}.tkf input{width:100%;box-sizing:border-box}';document.head.appendChild(st)})();
+function tke(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function tkPz(t){return t.pt==='text'?(t.px||'جائزة'):fmt(+t.pa||0)+' د.ع'}
+function tkDesc(t){return t.d||(t.kind==='top'?'أكثر واحد يضيف أشخاص لكروب التلكرام يربح '+tkPz(t)+'.':'أضف '+(t.goal||0)+' شخص لكروب التلكرام وارسل سكرين يثبت الإضافة، وتربح '+tkPz(t)+'.')}
+function tkFull(t){return t.kind==='top'?!!t.win:(+t.max>0&&(+t.won||0)>=+t.max)}
+setInterval(function(){if(U.uid&&!BAN){if(tkUid!==U.uid){tkU.forEach(function(f){try{f()}catch(e){}});tkU=[];tkUid=U.uid;
+  tkU.push(onSnapshot(doc(db,'config','sets'),function(s){TKON=(s.data()||{}).tkOn!==false;rr()},function(e){}));
+  tkU.push(onSnapshot(collection(db,'tasks'),function(s){TK=s.docs.map(function(d){var x=d.data();x.id=d.id;return x}).filter(function(x){return x.on}).sort(function(a,b){return tsm(b.ts)-tsm(a.ts)});rr()},function(e){}));
+  tkU.push(onSnapshot(query(collection(db,'taskSubs'),where('uid','==',U.uid)),function(s){TKS={};s.docs.forEach(function(d){var x=d.data();TKS[x.tid]=x});rr()},function(e){}))}}
+ else if(tkUid){tkU.forEach(function(f){try{f()}catch(e){}});tkU=[];tkUid=null;TK=[];TKS={}}},1500);
+function tkMine(t){var m=TKS[t.id];
+ if(t.kind==='top'&&t.win)return '<div class="tkst">🏆 الفائز: <b style="color:#f0cd7a">'+tke(t.win.n)+'</b> ('+(t.win.c||0)+' إضافة)'+(t.win.uid===U.uid?'<br>مبروك! أنت الفائز 🎉':'')+'</div>';
+ if(!m)return tkFull(t)?'<div class="tkst">اكتمل عدد الفائزين</div>':'';
+ if(m.s==='wait')return '<div class="tkst">⏳ طلبك قيد المراجعة ('+(+m.cnt||0)+' إضافة)</div>';
+ if(m.s==='no')return '<div class="tkst">❌ انرفض طلبك'+(m.why?': '+tke(m.why):'')+'<br><small>تكدر تعيد الإرسال</small></div>';
+ if(m.s==='ok')return t.kind==='top'?'<div class="tkst">✅ إضافاتك المعتمدة: <b style="color:#f0cd7a">'+(m.vc||0)+'</b><br><small>كمّل أضف وحدّث العدد حتى تتصدر</small></div>':'<div class="tkst">✅ مبروك! ربحت الجائزة: <b style="color:#f0cd7a">'+tke(tkPz(t))+'</b></div>';
+ return ''}
+function tkBtn(t){var m=TKS[t.id];if(t.kind==='top'){if(t.win)return '';return m&&m.s==='wait'?'':(m?'تحديث العدد':'شارك الآن')}
+ if(m&&(m.s==='ok'||m.s==='wait'))return '';if(tkFull(t))return '';return m?'إعادة الإرسال':'شارك الآن'}
+function rtk(){var c=$('ct');if(!c)return;var w=$('tsk');if(!w){c.insertAdjacentHTML('afterend','<div id="tsk"></div>');w=$('tsk')}
+ if(!TKON||!TK.length){w.innerHTML='';return}
+ w.innerHTML='<div class="cth"><h2 class="st2" style="margin:0;font-size:20px;white-space:nowrap">مسابقات</h2><span class="bd">'+TK.length+' متاحة</span></div>'+TK.map(function(t){var b=tkBtn(t);
+  return '<div class="ctc tkc"><div class="tkt">'+(t.kind==='top'?'🏆 ':'🎯 ')+tke(t.t)+'</div><div class="tkd">'+tke(tkDesc(t))+'</div><div class="tkp">الجائزة: <b>'+tke(tkPz(t))+'</b>'+(t.kind!=='top'&&+t.max?' · المقاعد: '+Math.min(+t.won||0,+t.max)+' من '+t.max:'')+'</div>'+tkMine(t)
+  +'<div class="ctb">'+(b?'<button class="g" data-a="tkj" data-v="'+t.id+'">'+b+'</button>':'')+(t.link?'<button data-a="tkgo" data-v="'+t.id+'">فتح الكروب</button>':'')+(t.kind==='top'?'<button data-a="tkl" data-v="'+t.id+'">المتصدرون</button>':'')+'</div></div>'}).join('')}
+var _rTK=render;render=function(){_rTK();try{rtk()}catch(e){console.error(e)}};
+A.tkgo=function(v){var t=TK.find(function(x){return x.id===v});if(!t||!t.link)return;var u=t.link.trim();if(u.charAt(0)==='@')u='https://t.me/'+u.slice(1);if(!/^https?:/i.test(u))u='https://'+u;window.open(u,'_blank')};
+A.tkl=function(v){var t=TK.find(function(x){return x.id===v});if(!t)return;var L=t.lb||[];
+ sheet('<div class="dtp"><button class="xb" data-a="cl">✕</button><h3>المتصدرون</h3><span style="width:40px"></span></div><div class="sub" style="text-align:center;margin:-4px 0 10px;color:#cdbb9f">'+tke(t.t)+'</div>'+(L.map(function(x,i){return '<div class="lbr'+(i===0?' top':'')+(x.uid===U.uid?' me':'')+'"><span class="rk">'+(i+1)+'</span><span class="nm">'+tke(x.n)+(x.uid===U.uid?' (أنت)':'')+'</span><i class="vd"></i><span class="cn">'+x.c+' إضافة</span></div>'}).join('')||'<div style="text-align:center;color:#cdbb9f;padding:20px">ما اكو متصدرين بعد — كن أول واحد!</div>'))};
+function tkThumbs(){var e=$('tkth');if(e)e.innerHTML=TKIMG.map(function(s,i){return '<img src="'+s+'" data-a="tkrm" data-v="'+i+'" title="اضغط للحذف">'}).join('')+(TKIMG.length?'<small style="align-self:center;color:#cdbb9f">اضغط على الصورة لحذفها</small>':'')}
+A.tkj=function(v){var t=TK.find(function(x){return x.id===v});if(!t)return;var m=TKS[t.id];TKIMG=[];
+ sheet('<div class="dtp"><button class="xb" data-a="cl">✕</button><h3>'+tke(t.t)+'</h3><span style="width:40px"></span></div><div class="tkf">'
+ +'<div class="tkst" style="margin-top:0">'+tke(tkDesc(t))+'<br>الجائزة: <b style="color:#f0cd7a">'+tke(tkPz(t))+'</b></div>'
+ +'<div class="tkst">١. ادخل الكروب وأضف الأشخاص'+(t.kind==='top'?'':' ('+(t.goal||0)+' شخص)')+'<br>٢. صوّر سكرين يبين الإضافات<br>٣. اكتب العدد وارفع السكرين وأرسل الطلب</div>'
+ +(t.link?'<button class="btn" style="margin-top:10px" data-a="tkgo" data-v="'+t.id+'">فتح كروب التلكرام</button>':'')
+ +'<label>عدد الأشخاص اللي أضفتهم</label><input id="tkc" type="number" inputmode="numeric" min="1" value="'+(m&&m.cnt?m.cnt:'')+'" placeholder="'+(t.kind==='top'?'مثال: 40':t.goal)+'">'
+ +'<label>معرّفك بالتلكرام</label><input id="tkn" dir="ltr" style="text-align:left" maxlength="80" placeholder="@username" value="'+tke(m&&m.note||'')+'">'
+ +'<label>سكرين الإثبات (حتى 3 صور)</label><button class="btn" style="background:none;border:1px dashed rgba(216,178,90,.6);color:#f0cd7a" data-a="tkpk">+ إرفاق صورة</button><input id="tkf" type="file" accept="image/*" multiple style="display:none"><div class="tkim" id="tkth"></div>'
+ +'<button class="btn" style="margin-top:14px" id="tksb" data-a="tks" data-v="'+t.id+'">إرسال الطلب</button></div>')};
+A.tkpk=function(){var f=$('tkf');if(f)f.click()};
+A.tkrm=function(v){TKIMG.splice(+v,1);tkThumbs()};
+document.addEventListener('change',async function(e){if(!e.target||e.target.id!=='tkf')return;var F=[].slice.call(e.target.files||[]);e.target.value='';
+ for(var i=0;i<F.length&&TKIMG.length<3;i++){var d=await cmp(F[i],900,.6);if(d)TKIMG.push(d)}if(F.length&&TKIMG.length>=3)toast('الحد 3 صور');tkThumbs()});
+A.tks=async function(v){var t=TK.find(function(x){return x.id===v});if(!t)return;var n=Math.round(+($('tkc').value)||0),note=($('tkn').value||'').trim();
+ if(n<1)return toast('اكتب عدد الأشخاص اللي أضفتهم');if(t.kind!=='top'&&n<(+t.goal||0))return toast('لازم تضيف '+t.goal+' شخص حتى ترسل الطلب');
+ if(!TKIMG.length)return toast('ارفق سكرين يثبت الإضافة');if(busy)return;busy=true;var b=$('tksb');if(b){b.disabled=true;b.textContent='جاري الإرسال...'}
+ try{await setDoc(doc(db,'taskSubs',t.id+'_'+U.uid),{uid:U.uid,n:ME.name||'',tid:t.id,cnt:n,note:note,imgs:TKIMG.slice(0,3),s:'wait',ts:new Date()});TKIMG=[];A.cl();toast('تم إرسال طلبك ✅ راح توصلك النتيجة بالإشعارات')}
+ catch(x){toast(x.code==='permission-denied'?'ما تكدر ترسل على هاي المسابقة حالياً':eMsg(x));if(b){b.disabled=false;b.textContent='إرسال الطلب'}}busy=false};
 </script>
 </body>
 </html>

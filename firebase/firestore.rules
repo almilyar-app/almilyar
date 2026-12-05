@@ -64,6 +64,31 @@ service cloud.firestore {
     match /config/{id}     { allow read: if signedIn(); allow write: if isAdmin(); }
     match /contestP/{id}   { allow read: if signedIn(); allow write: if isAdmin(); }
 
+    // ---- مسابقات المهام (مثل: أضف 25 شخص للكروب واربح) ----
+    match /tasks/{id} { allow read: if signedIn(); allow write: if isAdmin(); }
+    match /taskSubs/{id} {
+      allow read: if signedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+      allow create: if signedIn()
+        && id == request.resource.data.tid + '_' + request.auth.uid
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.s == 'wait'
+        && !('vc' in request.resource.data)
+        && get(/databases/$(db)/documents/tasks/$(request.resource.data.tid)).data.get('on', false) == true
+        && userDoc(request.auth.uid).ban == false;
+      allow update: if isAdmin()
+        || (signedIn()
+            && resource.data.uid == request.auth.uid
+            && request.resource.data.uid == request.auth.uid
+            && request.resource.data.tid == resource.data.tid
+            && request.resource.data.s == 'wait'
+            && !('vc' in request.resource.data)
+            && get(/databases/$(db)/documents/tasks/$(resource.data.tid)).data.get('on', false) == true
+            && (resource.data.s == 'no'
+                || (get(/databases/$(db)/documents/tasks/$(resource.data.tid)).data.get('kind', 'goal') == 'top'
+                    && get(/databases/$(db)/documents/tasks/$(resource.data.tid)).data.get('win', null) == null)));
+      allow delete: if isAdmin();
+    }
+
     // ---- الاستثمارات (الباقات المشتراة) ----
     match /subs/{id} {
       allow read: if signedIn() && (resource.data.uid == request.auth.uid || isAdmin());
