@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><script>(function(){var V="1796458777";try{fetch("version.json?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var u=new URL(location.href);if(u.searchParams.get("v")===j.v)return;u.searchParams.set("v",j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><title>المليار – لوحة الإدارة</title>
+<html lang="ar" dir="rtl"><head><script>(function(){var V="1796469141";try{fetch("version.json?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var u=new URL(location.href);if(u.searchParams.get("v")===j.v)return;u.searchParams.set("v",j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><title>المليار – لوحة الإدارة</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--g:#e8c46b;--g2:#f6dd9a;--tx:#f6e8c8;--mut:#cdbb9f;--bd:rgba(216,178,90,.38);--ok:#8fdc7f;--wt:#e8b94a;--bad:#e58a7b}
@@ -356,7 +356,7 @@ A.dok=function(v){var x=DEP.find(function(d){return d.id===v});if(!x)return;var 
 A.wprog=function(v){var x=WD.find(function(d){return d.id===v});save(async function(){var b=writeBatch(db);b.update(doc(db,'withdrawals',v),{s:'prog'});b.update(doc(db,'txs',v),{l:'قيد التنفيذ'});nt(b,x&&x.uid,'طلب السحب قيد التنفيذ ⏳','طلب سحب '+fmt(x?x.a:0)+' د.ع صار قيد التنفيذ');await b.commit()},'الطلب قيد التنفيذ')};
 A.wok=function(v){var x=WD.find(function(d){return d.id===v});save(async function(){var b=writeBatch(db);b.update(doc(db,'withdrawals',v),{s:'ok'});b.update(doc(db,'txs',v),{s:'ok',l:'مكتمل'});nt(b,x.uid,'تم تحويل السحب ✅','تم تحويل '+fmt(x.net||x.a)+' د.ع إلى حسابك');await b.commit();log('تم تحويل سحب '+fmt(x.a)+' ('+x.u+')')},'تم تسجيل التحويل ✅')};
 A.ook=function(v){var x=ORD.find(function(d){return d.id===v});save(async function(){var b=writeBatch(db);b.update(doc(db,'orders',v),{s:'ok'});b.update(doc(db,'txs',v),{s:'ok',l:'مكتمل'});nt(b,x.uid,'تم تنفيذ طلبك 🎁','تم إرسال '+x.it+' بنجاح');await b.commit();log('تم إرسال '+x.it+' ('+x.u+')')},'تم تسجيل الإرسال ✅')};
-A.kok=function(v){var x=KYCR.find(function(d){return d.id===v});save(async function(){var b=writeBatch(db);b.update(doc(db,'kycReqs',v),{s:'ok'});b.update(doc(db,'users',x.uid),{kyc:'ok'});nt(b,x.uid,'تم توثيق حسابك ✅','حسابك صار موثّق');await b.commit();log('توثيق حساب '+x.u)},'تم توثيق الحساب ✅')};
+A.kok=function(v){var x=KYCR.find(function(d){return d.id===v});save(async function(){var b=writeBatch(db);b.update(doc(db,'kycReqs',v),{s:'ok'});var kn=String(x.name||'').trim().replace(/\s+/g,' ');b.update(doc(db,'users',x.uid),kn?{kyc:'ok',name:kn}:{kyc:'ok'});nt(b,x.uid,'تم توثيق حسابك ✅',kn?'حسابك صار موثّق واسمك صار حسب الهوية: '+kn:'حسابك صار موثّق');await b.commit();log('توثيق حساب '+x.u)},'تم توثيق الحساب ✅')};
 A.rejok=function(v){var r=v.split(':'),k=r[0],id=r[1],why=($('rr')||{}).value||'';
  save(async function(){var b=writeBatch(db),x;
   if(k==='dep'){x=DEP.find(function(d){return d.id===id});b.update(doc(db,'deposits',id),{s:'bad',reason:why});b.update(doc(db,'txs',id),{s:'bad',l:'مرفوض'+(why?' — '+why:'')})}
@@ -576,6 +576,11 @@ A.tkwin2=function(v){var x=TSUBS.find(function(z){return z.id===v});if(!x)return
   b.set(doc(db,'config','ann'),{on:true,title:t.t,badge:'الفائز',text:'مبروك! فاز '+sname(x.n||'')+' بمسابقة «'+t.t+'» 🎉',days:3,until:until});
   await b.commit();ntx(x.uid,'مبروك! أنت الفائز 🏆',t.pt==='text'?'فزت بمسابقة «'+t.t+'» وجائزتك: '+t.px+'. الإدارة راح تتواصل وياك':'فزت بمسابقة «'+t.t+'» وانضاف '+fmt(+t.pa)+' د.ع لرصيدك');log('إعلان فائز مسابقة '+t.t+': '+(x.n||''));closeS()},'تم إعلان الفائز ✅')};
 
+/* ===== اسم الموثّقين = الاسم المكتوب بالهوية ===== */
+var kyNmDone=false;setInterval(function(){if(!ADMIN){kyNmDone=false;return}if(kyNmDone||!KYCR.length||!RAW.length)return;kyNmDone=true;
+ var last={};KYCR.forEach(function(x){if(x.s==='ok'&&x.name&&!last[x.uid])last[x.uid]=x});
+ var b=writeBatch(db),n=0;RAW.forEach(function(u){var x=last[u.id];if(!x||u.del||u.kyc!=='ok')return;var kn=String(x.name).trim().replace(/\s+/g,' ');if(kn&&kn!==u.name){b.update(doc(db,'users',u.id),{name:kn});n++}});
+ if(n)b.commit().then(function(){log('تحديث أسماء '+n+' حساب موثّق حسب الهوية')}).catch(function(e){console.warn('kyName',e)})},2500);
 /* ===== تقسيم الإعدادات إلى أقسام ===== */
 var SSEC=-1;
 var SGR=[['💰','المالية والسحب',['الحدود والعمولة','شروط السحب'],'العمولة والحدود وشرط التوثيق'],
