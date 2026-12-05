@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><script>(function(){var V="1796454433";try{fetch("version.json?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var u=new URL(location.href);if(u.searchParams.get("v")===j.v)return;u.searchParams.set("v",j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><title>المليار – لوحة الإدارة</title>
+<html lang="ar" dir="rtl"><head><script>(function(){var V="1796458227";try{fetch("version.json?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var u=new URL(location.href);if(u.searchParams.get("v")===j.v)return;u.searchParams.set("v",j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><title>المليار – لوحة الإدارة</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--g:#e8c46b;--g2:#f6dd9a;--tx:#f6e8c8;--mut:#cdbb9f;--bd:rgba(216,178,90,.38);--ok:#8fdc7f;--wt:#e8b94a;--bad:#e58a7b}
@@ -493,7 +493,7 @@ var TASKS=[],TSUBS=[],tkUn=[],tkOn=false,TKF=0,TKON=true;
 function tke(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function tkPz(t){return t.pt==='text'?(t.px||'جائزة'):fmt(+t.pa||0)+' د.ع'}
 function tkDesc(t){return t.d||(t.kind==='top'?'أكثر واحد يضيف أشخاص لكروب التلكرام يربح '+tkPz(t):'أضف '+(t.goal||0)+' شخص لكروب التلكرام وارسل سكرين يثبت الإضافة، وتربح '+tkPz(t))}
-function tkR(){try{if(typeof SGR!=='undefined'&&SGR[3]){var w=TSUBS.filter(function(x){return x.s==='wait'}).length;SGR[3][3]='مسابقة المليار ومسابقات المهام'+(w?' · '+w+' طلب بانتظارك':'')}}catch(e){}rra()}
+function tkR(){clearTimeout(tkR.t);tkR.t=setTimeout(tkSync,800);try{if(typeof SGR!=='undefined'&&SGR[3]){var w=TSUBS.filter(function(x){return x.s==='wait'}).length;SGR[3][3]='مسابقة المليار ومسابقات المهام'+(w?' · '+w+' طلب بانتظارك':'')}}catch(e){}rra()}
 setInterval(function(){
  if(ADMIN&&!tkOn){tkOn=true;
   tkUn.push(onSnapshot(doc(db,'config','sets'),function(s){TKON=(s.data()||{}).tkOn!==false;tkR()},function(e){}));
@@ -548,7 +548,8 @@ A.tkdel=function(v){var t=TASKS.find(function(x){return x.id===v});if(!t)return;
 A.tkdel2=function(v){save(async function(){await tkDelSubs(v);await deleteDoc(doc(db,'tasks',v));closeS()},'تم الحذف')};
 A.tkrst=function(v){save(async function(){await tkDelSubs(v);await setDoc(doc(db,'tasks',v),{won:0,joined:0,lb:[],win:null,on:true},{merge:true})},'بدأت جولة جديدة ✅')};
 A.tkimg=function(v){var r=v.split(':'),x=TSUBS.find(function(z){return z.id===r[0]});if(!x)return;sheet('<img src="'+(x.imgs||[])[+r[1]]+'" style="width:100%;border-radius:14px"><button class="btn g" style="margin-top:10px" data-a="ovc">إغلاق</button>')};
-function tkLB(tid,ov){return TSUBS.filter(function(x){return x.tid===tid}).map(function(x){return ov&&ov.id===x.id?ov:x}).filter(function(x){return (+x.total||0)>0}).sort(function(a,b){return b.total-a.total}).slice(0,10).map(function(x){return {n:sname(x.n||''),c:+x.total||0,uid:x.uid}})}
+function tkLB(tid,ov){return TSUBS.filter(function(x){return x.tid===tid}).map(function(x){return ov&&ov.id===x.id?ov:x}).sort(function(a,b){return (+b.total||0)-(+a.total||0)||tsm(a.ts)-tsm(b.ts)}).slice(0,30).map(function(x){return {n:sname(x.n||''),c:+x.total||0,uid:x.uid,d:x.done?1:0}})}
+var tkSyB=false;async function tkSync(){if(tkSyB||!ADMIN)return;tkSyB=true;try{for(var i=0;i<TASKS.length;i++){var t=TASKS[i],L=tkLB(t.id);if(JSON.stringify(L)!==JSON.stringify(t.lb||[]))await setDoc(doc(db,'tasks',t.id),{lb:L},{merge:true})}}catch(e){console.warn('tkSync',e)}tkSyB=false}
 A.tkok=function(v){var x=TSUBS.find(function(z){return z.id===v});if(!x)return;var t=TASKS.find(function(z){return z.id===x.tid});if(!t)return toast('المسابقة محذوفة');var vc=Math.max(0,Math.round(+(($('tkc_'+v)||{}).value)||0));
  save(async function(){var res=await runTransaction(db,async function(tr){var sr=doc(db,'taskSubs',v),tr2=doc(db,'tasks',t.id),sd=await tr.get(sr),td=await tr.get(tr2);if(!sd.exists()||sd.data().s!=='wait')return null;var S=sd.data(),T=td.data()||{},tot=(+S.total||0)+vc,win=false;
    var up={s:'ok',total:tot,lastOk:vc,why:deleteField(),rev:new Date()};
