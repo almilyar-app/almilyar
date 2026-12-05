@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><script>(function(){var V="1796469141";try{fetch("version.json?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var u=new URL(location.href);if(u.searchParams.get("v")===j.v)return;u.searchParams.set("v",j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><title>المليار – لوحة الإدارة</title>
+<html lang="ar" dir="rtl"><head><script>(function(){var V="1796510745";try{fetch("version.json?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var u=new URL(location.href);if(u.searchParams.get("v")===j.v)return;u.searchParams.set("v",j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><title>المليار – لوحة الإدارة</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--g:#e8c46b;--g2:#f6dd9a;--tx:#f6e8c8;--mut:#cdbb9f;--bd:rgba(216,178,90,.38);--ok:#8fdc7f;--wt:#e8b94a;--bad:#e58a7b}
@@ -737,6 +737,16 @@ var _rraGc=rra;rra=function(){_rraGc();if(GCH){clearTimeout(window._gcT);window.
 var _kvLast=null;
 function kvSync(){if(!RAW||!RAW.length)return;var m={};RAW.forEach(function(u){if(!u.del&&u.kyc==='ok')m[u.id]=true});var k=Object.keys(m).sort().join(',');if(k===_kvLast)return;_kvLast=k;setDoc(doc(db,'config','kycv'),{u:m,ts:new Date()}).catch(function(e){_kvLast=null;console.warn('kycv',e.code)})}
 var _rraKv=rra;rra=function(){_rraKv();clearTimeout(window._kvT);window._kvT=setTimeout(kvSync,800)};
+
+/* ===== تعديل اسم المستخدم ===== */
+var _uoE=A.uopen;A.uopen=function(v){_uoE(v);var sh=$('sh');if(!sh||sh.querySelector('[data-a="uren"]'))return;var b=document.createElement('button');b.className='btn g';b.style.marginTop='8px';b.setAttribute('data-a','uren');b.setAttribute('data-v',v);b.textContent='✏️ تعديل الاسم';var d=sh.querySelector('[data-a="udel"]');if(d)sh.insertBefore(b,d);else sh.appendChild(b)};
+A.uren=function(v){var u=USERS.find(function(x){return x.id===v});if(!u)return;
+ sheet('<h3>تعديل اسم المستخدم</h3><input id="unm" value="'+esc(u.n==='—'?'':u.n)+'" placeholder="الاسم الجديد" style="margin:6px 0"><div class="sub" style="text-align:right;margin-bottom:8px">'+(u.kyc==='ok'?'الحساب موثّق — راح يتغيّر الاسم بطلب التوثيق هم حتى يبقى ثابت.':'')+'</div><button class="btn" data-a="urenf" data-v="'+v+'">حفظ الاسم</button><button class="btn g" style="margin-top:8px" data-a="ovc">إلغاء</button>')};
+A.urenf=function(v){var u=USERS.find(function(x){return x.id===v});if(!u)return;var nn=String(($('unm')||{}).value||'').trim().replace(/\s+/g,' ');if(nn.length<2)return toast('اكتب اسم صحيح');
+ save(async function(){var b=writeBatch(db);b.update(doc(db,'users',v),{name:nn});
+  KYCR.filter(function(x){return x.uid===v&&x.s==='ok'}).forEach(function(x){b.update(doc(db,'kycReqs',x.id),{name:nn})});
+  try{if((await getDoc(doc(db,'contestP',v))).exists())b.update(doc(db,'contestP',v),{n:sname(nn)})}catch(e){}
+  await b.commit();log('تعديل اسم '+u.n+' إلى '+nn);closeS();setTimeout(function(){A.uopen(v)},400)},'تم تعديل الاسم ✅')};
 
 rall();
 
