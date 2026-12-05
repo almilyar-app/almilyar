@@ -113,7 +113,19 @@ service cloud.firestore {
         && request.resource.data.price == get(/databases/$(db)/documents/devices/$(request.resource.data.deviceId)).data.price
         && userAfter(request.auth.uid).balance == userDoc(request.auth.uid).balance - request.resource.data.price;
       allow update: if isAdmin()
-        || (resource.data.uid == request.auth.uid && onlyKeys(['fin']) && request.resource.data.fin == true);
+        || (resource.data.uid == request.auth.uid && onlyKeys(['fin']) && request.resource.data.fin == true)
+        // زيادة الباقة: مبلغ 100,000–900,000، المجموع ≤ 1,000,000، بعد قسط واحد على الأقل وبقاء شهر على الأقل، ويُخصم من الرصيد
+        || (resource.data.uid == request.auth.uid && onlyKeys(['adds', 'cap'])
+            && resource.data.fin == false
+            && resource.data.paid >= 1
+            && (resource.data.paid + 1) * 30 <= resource.data.days + 15
+            && request.resource.data.adds.size() == resource.data.get('adds', []).size() + 1
+            && request.resource.data.adds[request.resource.data.adds.size() - 1].k == resource.data.paid
+            && request.resource.data.adds[request.resource.data.adds.size() - 1].a >= 100000
+            && request.resource.data.adds[request.resource.data.adds.size() - 1].a <= 900000
+            && request.resource.data.cap == resource.data.get('cap', resource.data.price) + request.resource.data.adds[request.resource.data.adds.size() - 1].a
+            && request.resource.data.cap <= 1000000
+            && userAfter(request.auth.uid).balance == userDoc(request.auth.uid).balance - request.resource.data.adds[request.resource.data.adds.size() - 1].a);
       allow delete: if isAdmin();
     }
 
