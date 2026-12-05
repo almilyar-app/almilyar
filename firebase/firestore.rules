@@ -65,27 +65,40 @@ service cloud.firestore {
     match /contestP/{id}   { allow read: if signedIn(); allow write: if isAdmin(); }
 
     // ---- مسابقات المهام (مثل: أضف 25 شخص للكروب واربح) ----
-    match /tasks/{id} { allow read: if signedIn(); allow write: if isAdmin(); }
+    match /tasks/{id} {
+      allow read: if signedIn();
+      allow create, delete: if isAdmin();
+      // المستخدم يحجز مقعد: يزيد العدد 1 فقط وبنفس لحظة إرسال أول دفعة
+      allow update: if isAdmin()
+        || (signedIn()
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['joined'])
+            && request.resource.data.joined == resource.data.get('joined', 0) + 1
+            && resource.data.get('on', false) == true
+            && (resource.data.get('max', 0) == 0 || request.resource.data.joined <= resource.data.get('max', 0))
+            && existsAfter(/databases/$(db)/documents/taskSubs/$(id + '_' + request.auth.uid))
+            && !exists(/databases/$(db)/documents/taskSubs/$(id + '_' + request.auth.uid)));
+    }
     match /taskSubs/{id} {
       allow read: if signedIn() && (resource.data.uid == request.auth.uid || isAdmin());
       allow create: if signedIn()
         && id == request.resource.data.tid + '_' + request.auth.uid
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.s == 'wait'
-        && !('vc' in request.resource.data)
+        && request.resource.data.total == 0
+        && request.resource.data.done == false
         && get(/databases/$(db)/documents/tasks/$(request.resource.data.tid)).data.get('on', false) == true
+        && getAfter(/databases/$(db)/documents/tasks/$(request.resource.data.tid)).data.get('joined', 0) == get(/databases/$(db)/documents/tasks/$(request.resource.data.tid)).data.get('joined', 0) + 1
         && userDoc(request.auth.uid).ban == false;
       allow update: if isAdmin()
         || (signedIn()
             && resource.data.uid == request.auth.uid
-            && request.resource.data.uid == request.auth.uid
-            && request.resource.data.tid == resource.data.tid
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['n', 'cnt', 'note', 'imgs', 's', 'ts', 'why'])
             && request.resource.data.s == 'wait'
-            && !('vc' in request.resource.data)
+            && resource.data.s != 'wait'
+            && resource.data.get('done', false) == false
             && get(/databases/$(db)/documents/tasks/$(resource.data.tid)).data.get('on', false) == true
-            && (resource.data.s == 'no'
-                || (get(/databases/$(db)/documents/tasks/$(resource.data.tid)).data.get('kind', 'goal') == 'top'
-                    && get(/databases/$(db)/documents/tasks/$(resource.data.tid)).data.get('win', null) == null)));
+            && get(/databases/$(db)/documents/tasks/$(resource.data.tid)).data.get('win', null) == null
+            && userDoc(request.auth.uid).ban == false);
       allow delete: if isAdmin();
     }
 

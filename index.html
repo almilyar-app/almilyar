@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><script>(function(){var V="1796452471";try{fetch("version.json?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var u=new URL(location.href);if(u.searchParams.get("v")===j.v)return;u.searchParams.set("v",j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
+<head><script>(function(){var V="1796454433";try{fetch("version.json?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var u=new URL(location.href);if(u.searchParams.get("v")===j.v)return;u.searchParams.set("v",j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
 <meta charset="utf-8">
 <title>المليار</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1132,8 +1132,8 @@ var TK=[],TKS={},tkU=[],tkUid=null,TKIMG=[],TKON=true;
 (function(){var st=document.createElement('style');st.textContent='.tkc .tkt{font-size:17px;font-weight:800;color:#f6e8c8;margin:0 0 4px}.tkc .tkd{font-size:14px;color:#cdbb9f;line-height:1.75}.tkc .tkp{margin-top:8px;font-size:14.5px;color:#cdbb9f}.tkc .tkp b{color:#f0cd7a}.tkst{margin-top:8px;padding:9px 12px;border-radius:14px;background:rgba(0,0,0,.25);font-size:14px;line-height:1.7;color:#f3e3c2}.tkim{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.tkim img{width:64px;height:64px;object-fit:cover;border-radius:12px;border:1px solid rgba(216,178,90,.45)}.tkf label{display:block;margin:12px 4px 6px;font-size:14px;color:#cdbb9f}.tkf input{width:100%;box-sizing:border-box}.tksb{margin-top:10px}.tksl{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#cdbb9f;margin-bottom:6px}.tksl b{color:#f0cd7a}.tksl small{color:#cdbb9f;font-size:12.5px}.tkbar{height:12px;border-radius:99px;background:rgba(0,0,0,.35);border:1px solid rgba(216,178,90,.35);overflow:hidden}.tkbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#b48a34,#f0d283,#b48a34);background-size:200% 100%;animation:tkmv 2.2s linear infinite;transition:width .6s}@keyframes tkmv{0%{background-position:200% 0}100%{background-position:0 0}}';document.head.appendChild(st)})();
 function tke(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function tkPz(t){return t.pt==='text'?(t.px||'جائزة'):fmt(+t.pa||0)+' د.ع'}
-function tkDesc(t){return t.d||(t.kind==='top'?'أكثر واحد يضيف أشخاص لكروب التلكرام يربح '+tkPz(t)+'.':'أضف '+(t.goal||0)+' شخص لكروب التلكرام وارسل سكرين يثبت الإضافة، وتربح '+tkPz(t)+'.')}
-function tkFull(t){return t.kind==='top'?!!t.win:(+t.max>0&&(+t.won||0)>=+t.max)}
+function tkDesc(t){return t.d||(t.kind==='top'?'أكثر واحد يضيف أشخاص لكروب التلكرام يربح '+tkPz(t)+'.':'أضف أشخاص لكروب التلكرام وأرسل سكرين بكل دفعة. أول دفعة تحجزلك مقعد، ولما يوصل مجموعك '+(t.goal||0)+' شخص تربح '+tkPz(t)+'.')}
+function tkFull(t){return t.kind==='top'?!!t.win:(+t.max>0&&(+t.joined||0)>=+t.max)}
 setInterval(function(){if(U.uid&&!BAN){if(tkUid!==U.uid){tkU.forEach(function(f){try{f()}catch(e){}});tkU=[];tkUid=U.uid;
   tkU.push(onSnapshot(doc(db,'config','sets'),function(s){TKON=(s.data()||{}).tkOn!==false;rr()},function(e){}));
   tkU.push(onSnapshot(collection(db,'tasks'),function(s){TK=s.docs.map(function(d){var x=d.data();x.id=d.id;return x}).filter(function(x){return x.on}).sort(function(a,b){return tsm(b.ts)-tsm(a.ts)});rr()},function(e){}));
@@ -1141,14 +1141,16 @@ setInterval(function(){if(U.uid&&!BAN){if(tkUid!==U.uid){tkU.forEach(function(f)
  else if(tkUid){tkU.forEach(function(f){try{f()}catch(e){}});tkU=[];tkUid=null;TK=[];TKS={}}},1500);
 function tkMine(t){var m=TKS[t.id];
  if(t.kind==='top'&&t.win)return '<div class="tkst">🏆 الفائز: <b style="color:#f0cd7a">'+tke(t.win.n)+'</b> ('+(t.win.c||0)+' إضافة)'+(t.win.uid===U.uid?'<br>مبروك! أنت الفائز 🎉':'')+'</div>';
- if(!m)return tkFull(t)?'<div class="tkst">اكتمل عدد الفائزين</div>':'';
- if(m.s==='wait')return '<div class="tkst">⏳ طلبك قيد المراجعة ('+(+m.cnt||0)+' إضافة)</div>';
- if(m.s==='no')return '<div class="tkst">❌ انرفض طلبك'+(m.why?': '+tke(m.why):'')+'<br><small>تكدر تعيد الإرسال</small></div>';
- if(m.s==='ok')return t.kind==='top'?'<div class="tkst">✅ إضافاتك المعتمدة: <b style="color:#f0cd7a">'+(m.vc||0)+'</b><br><small>كمّل أضف وحدّث العدد حتى تتصدر</small></div>':'<div class="tkst">✅ مبروك! ربحت الجائزة: <b style="color:#f0cd7a">'+tke(tkPz(t))+'</b></div>';
- return ''}
-function tkBtn(t){var m=TKS[t.id];if(t.kind==='top'){if(t.win)return '';return m&&m.s==='wait'?'':(m?'تحديث العدد':'شارك الآن')}
- if(m&&(m.s==='ok'||m.s==='wait'))return '';if(tkFull(t))return '';return m?'إعادة الإرسال':'شارك الآن'}
-function tkSeats(t){if(t.kind==='top'||!(+t.max))return '';var w=Math.min(+t.won||0,+t.max),pc=Math.round(w*100/(+t.max));return '<div class="tksb"><div class="tksl"><span>المقاعد</span><b>'+w+' من '+t.max+'</b></div><div class="tkbar"><i style="width:'+Math.max(pc,4)+'%"></i></div><div class="tksl" style="margin-top:5px"><small>'+(w>=+t.max?'اكتمل العدد':'باقي '+(+t.max-w)+' مقاعد')+'</small></div></div>'}
+ if(!m)return tkFull(t)?'<div class="tkst">اكتمل العدد — كل المقاعد محجوزة</div>':'';
+ var tot=+m.total||0,g=+t.goal||0,h='<div class="tkst">';
+ if(m.done)h+='✅ مبروك! كمّلت '+g+' وربحت الجائزة: <b style="color:#f0cd7a">'+tke(tkPz(t))+'</b>';
+ else{h+=(t.kind!=='top'?'✅ مقعدك محجوز<br>':'')+'مجموعك المعتمد: <b style="color:#f0cd7a">'+tot+'</b>'+(t.kind!=='top'?' من '+g+' · باقيلك '+Math.max(0,g-tot):'');
+  if(t.kind!=='top')h+='<div class="tkbar" style="margin-top:6px;height:8px"><i style="width:'+Math.max(4,Math.min(100,Math.round(tot*100/Math.max(1,g))))+'%"></i></div>'}
+ if(m.s==='wait')h+='<div style="margin-top:6px">⏳ دفعة جديدة ('+(+m.cnt||0)+' إضافة) قيد المراجعة</div>';
+ if(m.s==='no')h+='<div style="margin-top:6px">❌ آخر دفعة انرفضت'+(m.why?': '+tke(m.why):'')+' — تكدر ترسلها من جديد</div>';
+ return h+'</div>'}
+function tkBtn(t){var m=TKS[t.id];if(t.kind==='top'&&t.win)return '';if(m&&(m.done||m.s==='wait'))return '';if(!m&&tkFull(t))return '';return m?'إرسال إضافات جديدة':(t.kind==='top'?'شارك الآن':'احجز مقعدك وشارك')}
+function tkSeats(t){if(t.kind==='top'||!(+t.max))return '';var w=Math.min(+t.joined||0,+t.max),pc=Math.round(w*100/(+t.max));return '<div class="tksb"><div class="tksl"><span>المقاعد</span><b>'+w+' من '+t.max+'</b></div><div class="tkbar"><i style="width:'+Math.max(pc,4)+'%"></i></div><div class="tksl" style="margin-top:5px"><small>'+(w>=+t.max?'اكتمل العدد':'باقي '+(+t.max-w)+' مقاعد')+'</small></div></div>'}
 function rtk(){var c=$('ct');if(!c)return;var w=$('tsk');if(!w){c.insertAdjacentHTML('afterend','<div id="tsk"></div>');w=$('tsk')}
  if(!TKON||!TK.length){w.innerHTML='';return}
  w.innerHTML='<div class="cth"><h2 class="st2" style="margin:0;font-size:20px;white-space:nowrap">مسابقات</h2><span class="bd">'+TK.length+' متاحة</span></div>'+TK.map(function(t){var b=tkBtn(t);
@@ -1162,9 +1164,9 @@ function tkThumbs(){var e=$('tkth');if(e)e.innerHTML=TKIMG.map(function(s,i){ret
 A.tkj=function(v){var t=TK.find(function(x){return x.id===v});if(!t)return;var m=TKS[t.id];TKIMG=[];
  sheet('<div class="dtp"><button class="xb" data-a="cl">✕</button><h3>'+tke(t.t)+'</h3><span style="width:40px"></span></div><div class="tkf">'
  +'<div class="tkst" style="margin-top:0">'+tke(tkDesc(t))+'<br>الجائزة: <b style="color:#f0cd7a">'+tke(tkPz(t))+'</b></div>'
- +'<div class="tkst">١. ادخل الكروب وأضف الأشخاص'+(t.kind==='top'?'':' ('+(t.goal||0)+' شخص)')+'<br>٢. صوّر سكرين يبين الإضافات<br>٣. اكتب العدد وارفع السكرين وأرسل الطلب</div>'
+ +'<div class="tkst">١. ادخل الكروب وأضف أي عدد من الأشخاص<br>٢. صوّر سكرين يبين الإضافات<br>٣. اكتب عدد هاي الدفعة وارفع السكرين وأرسل'+(t.kind!=='top'?'<br>أول دفعة تحجزلك مقعد، وتكمّل ترسل دفعات لين يوصل مجموعك '+(t.goal||0):'')+(m?'<br>مجموعك المعتمد لحد الآن: <b style="color:#f0cd7a">'+(+m.total||0)+'</b>':'')+'</div>'
  +(t.link?'<button class="btn" style="margin-top:10px" data-a="tkgo" data-v="'+t.id+'">فتح كروب التلكرام</button>':'')
- +'<label>عدد الأشخاص اللي أضفتهم</label><input id="tkc" type="number" inputmode="numeric" min="1" value="'+(m&&m.cnt?m.cnt:'')+'" placeholder="'+(t.kind==='top'?'مثال: 40':t.goal)+'">'
+ +'<label>عدد الأشخاص اللي ضفتهم بهاي الدفعة</label><input id="tkc" type="number" inputmode="numeric" min="1" placeholder="مثال: 5">'
  +'<label>معرّفك بالتلكرام</label><input id="tkn" dir="ltr" style="text-align:left" maxlength="80" placeholder="@username" value="'+tke(m&&m.note||'')+'">'
  +'<label>سكرين الإثبات (حتى 3 صور)</label><button class="btn" style="background:none;border:1px dashed rgba(216,178,90,.6);color:#f0cd7a" data-a="tkpk">+ إرفاق صورة</button><input id="tkf" type="file" accept="image/*" multiple style="display:none"><div class="tkim" id="tkth"></div>'
  +'<button class="btn" style="margin-top:14px" id="tksb" data-a="tks" data-v="'+t.id+'">إرسال الطلب</button></div>')};
@@ -1173,10 +1175,10 @@ A.tkrm=function(v){TKIMG.splice(+v,1);tkThumbs()};
 document.addEventListener('change',async function(e){if(!e.target||e.target.id!=='tkf')return;var F=[].slice.call(e.target.files||[]);e.target.value='';
  for(var i=0;i<F.length&&TKIMG.length<3;i++){var d=await cmp(F[i],900,.6);if(d)TKIMG.push(d)}if(F.length&&TKIMG.length>=3)toast('الحد 3 صور');tkThumbs()});
 A.tks=async function(v){var t=TK.find(function(x){return x.id===v});if(!t)return;var n=Math.round(+($('tkc').value)||0),note=($('tkn').value||'').trim();
- if(n<1)return toast('اكتب عدد الأشخاص اللي أضفتهم');if(t.kind!=='top'&&n<(+t.goal||0))return toast('لازم تضيف '+t.goal+' شخص حتى ترسل الطلب');
+ if(n<1)return toast('اكتب عدد الأشخاص اللي ضفتهم');
  if(!TKIMG.length)return toast('ارفق سكرين يثبت الإضافة');if(busy)return;busy=true;var b=$('tksb');if(b){b.disabled=true;b.textContent='جاري الإرسال...'}
- try{await setDoc(doc(db,'taskSubs',t.id+'_'+U.uid),{uid:U.uid,n:ME.name||'',tid:t.id,cnt:n,note:note,imgs:TKIMG.slice(0,3),s:'wait',ts:new Date()});TKIMG=[];A.cl();toast('تم إرسال طلبك ✅ راح توصلك النتيجة بالإشعارات')}
- catch(x){toast(x.code==='permission-denied'?'ما تكدر ترسل على هاي المسابقة حالياً':eMsg(x));if(b){b.disabled=false;b.textContent='إرسال الطلب'}}busy=false};
+ try{var ref=doc(db,'taskSubs',t.id+'_'+U.uid),first=!TKS[t.id];if(first){var bt=writeBatch(db);bt.set(ref,{uid:U.uid,n:ME.name||'',tid:t.id,cnt:n,note:note,imgs:TKIMG.slice(0,3),s:'wait',total:0,done:false,ts:new Date()});bt.update(doc(db,'tasks',t.id),{joined:increment(1)});await bt.commit()}else await updateDoc(ref,{n:ME.name||'',cnt:n,note:note,imgs:TKIMG.slice(0,3),s:'wait',why:deleteField(),ts:new Date()});TKIMG=[];A.cl();toast(first&&t.kind!=='top'?'تم حجز مقعدك وإرسال الدفعة ✅':'تم إرسال الدفعة ✅ راح توصلك النتيجة بالإشعارات')}
+ catch(x){toast(x.code==='permission-denied'?(TKS[t.id]?'ما تكدر ترسل على هاي المسابقة حالياً':'المقاعد اكتملت أو المسابقة متوقفة'):eMsg(x));if(b){b.disabled=false;b.textContent='إرسال الطلب'}}busy=false};
 </script>
 </body>
 </html>
