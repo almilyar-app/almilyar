@@ -116,6 +116,7 @@ service cloud.firestore {
         || (resource.data.uid == request.auth.uid && onlyKeys(['fin']) && request.resource.data.fin == true)
         // زيادة الباقة: مبلغ 100,000–900,000، المجموع ≤ 1,000,000، بعد قسط واحد على الأقل وبقاء شهر على الأقل، ويُخصم من الرصيد
         || (resource.data.uid == request.auth.uid && onlyKeys(['adds', 'cap'])
+            && get(/databases/$(db)/documents/config/sets).data.get('addOn', true) != false
             && resource.data.fin == false
             && resource.data.paid >= 1
             && (resource.data.paid + 1) * 30 <= resource.data.days + 15
