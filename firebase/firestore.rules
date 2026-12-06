@@ -12,6 +12,14 @@ service cloud.firestore {
     function maxInv() { return get(/databases/$(db)/documents/config/sets).data.get('maxInv', 0); }
     function userAfter(uid) { return getAfter(/databases/$(db)/documents/users/$(uid)).data; }
 
+    // الوكيل = حساب له مستند باسم uid بمجموعة agents (يضيفه الأدمن من لوحة الإدارة)
+    function isAgent() { return signedIn() && exists(/databases/$(db)/documents/agents/$(request.auth.uid)) && get(/databases/$(db)/documents/agents/$(request.auth.uid)).data.get('on', true) != false; }
+
+    match /agents/{uid} {
+      allow read: if own(uid) || isAdmin();
+      allow write: if isAdmin();
+    }
+
     // ---- الأدمن ----
     match /admins/{uid} {
       allow read: if own(uid);
@@ -132,9 +140,17 @@ service cloud.firestore {
 
     // ---- طلبات الإيداع والسحب والتوثيق ----
     match /deposits/{id} {
-      allow read: if signedIn() && (resource.data.uid == request.auth.uid || isAdmin());
-      allow create: if signedIn() && request.resource.data.uid == request.auth.uid && request.resource.data.s == 'wait';
-      allow update: if isAdmin();
+      allow read: if signedIn() && (resource.data.uid == request.auth.uid || isAdmin()
+        || (isAgent() && resource.data.get('agid', '') == request.auth.uid));
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid && request.resource.data.s == 'wait'
+        && !request.resource.data.keys().hasAny(['as', 'aa', 'aat', 'ar', 'comm']);
+      allow update: if isAdmin()
+        // الوكيل: يؤكد أو يرفض استلام المبلغ فقط (الرصيد تضيفه الإدارة العامة)
+        || (isAgent() && resource.data.get('agid', '') == request.auth.uid
+            && resource.data.s == 'wait'
+            && onlyKeys(['as', 'aa', 'aat', 'ar'])
+            && request.resource.data.as in ['ok', 'bad']
+            && (request.resource.data.as == 'bad' || (request.resource.data.aa is number && request.resource.data.aa > 0)));
     }
     match /withdrawals/{id} {
       allow read: if signedIn() && (resource.data.uid == request.auth.uid || isAdmin());

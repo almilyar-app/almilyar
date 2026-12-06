@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><title>المليار – لوحة الوكيل</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--g:#e8c46b;--tx:#f6e8c8;--mut:#cdbb9f;--bd:rgba(216,178,90,.38);--ok:#8fdc7f;--wt:#e8b94a;--bad:#e58a7b}
+html,body{margin:0;background:#150a05}
+body{font-family:Tajawal,'Segoe UI',Tahoma,sans-serif;color:var(--tx);min-height:100vh}
+#app{max-width:430px;margin:0 auto;min-height:100vh;background:radial-gradient(120% 60% at 50% 0,#3a2012,#1b0f08 55%,#150a05);padding:0 16px 60px}
+button,input{font-family:inherit}
+input{width:100%;padding:13px 14px;margin:6px 0;border-radius:16px;border:1px solid var(--bd);background:rgba(0,0,0,.28);color:var(--tx);font-size:15px;outline:0}
+.top{display:flex;align-items:center;gap:10px;padding:16px 2px 10px;position:sticky;top:0;z-index:5;background:#1f110a;margin:0 -16px;padding-inline:16px;border-bottom:1px solid var(--bd)}
+.top b{flex:1;font-size:17px;color:#f0cd7a}
+.btn{width:100%;padding:13px;border:0;border-radius:16px;background:linear-gradient(180deg,#f0cd7a,#d4a64a);color:#2a1a11;font-weight:800;font-size:15px;margin-top:8px;cursor:pointer}
+.btn.s{width:auto;padding:8px 14px;font-size:13px;margin:0}
+.btn.g{background:rgba(255,255,255,.08);color:var(--tx);border:1px solid var(--bd)}
+.btn.r{background:rgba(229,138,123,.18);color:var(--bad);border:1px solid rgba(229,138,123,.5)}
+.card{background:rgba(255,255,255,.05);border:1px solid var(--bd);border-radius:18px;padding:13px 14px;margin:10px 0}
+.row{display:flex;align-items:center;gap:10px}.sp{flex:1}
+.sub{color:var(--mut);font-size:12.5px}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed rgba(216,178,90,.15);font-size:14px}
+.kv small{color:var(--mut)}
+.seg{display:flex;gap:6px;margin:12px 0}.seg button{flex:1;padding:10px 4px;border-radius:14px;border:1px solid var(--bd);background:rgba(0,0,0,.25);color:var(--mut);font-weight:700;font-size:13px}
+.seg button.on{background:#f0cd7a;color:#2a1a11}.seg b{background:#e58a7b;color:#fff;border-radius:9px;padding:0 6px;margin-inline-start:4px;font-size:11px}
+.chip{font-size:12px;padding:3px 10px;border-radius:12px;border:1px solid var(--bd)}
+.chip.ok{color:var(--ok)}.chip.wt{color:var(--wt)}.chip.bad{color:var(--bad)}
+.thumb{width:100%;max-height:220px;object-fit:cover;border-radius:14px;margin-top:8px;border:1px solid var(--bd)}
+.emp{text-align:center;color:var(--mut);padding:30px 10px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.stats .card{margin:0;text-align:center}.stats b{display:block;font-size:19px;color:#f0cd7a;margin-top:4px}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#2a1a11;border:1px solid var(--g);padding:11px 18px;border-radius:16px;z-index:50;display:none;max-width:88%;font-size:14px}
+#big{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:40;display:none;align-items:center;justify-content:center}#big img{max-width:100%;max-height:100%}
+</style></head><body><div id="app"></div><div id="toast"></div><div id="big" onclick="this.style.display='none'"><img id="bigi" alt=""></div>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import{getFirestore,doc,getDoc,updateDoc,collection,query,where,onSnapshot}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+const app=initializeApp({apiKey:"AIzaSyAEMn9ru2WHK_Po4Hgt8ZAZ3JZ02XaA91g",authDomain:"almilyar-app.firebaseapp.com",projectId:"almilyar-app",storageBucket:"almilyar-app.firebasestorage.app",messagingSenderId:"85391615195",appId:"1:85391615195:web:00dedd46bf5c616e4798fe"});
+const auth=getAuth(app),db=getFirestore(app);
+const em=v=>v.includes('@')?v.trim():v.replace(/\D/g,'')+'@almilyar.app';
+const $=id=>document.getElementById(id),fmt=n=>Math.round(+n||0).toLocaleString('en-US');
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ts2d=t=>t&&t.toDate?t.toDate():new Date(t||Date.now());
+function toast(m){var t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast._t);toast._t=setTimeout(()=>t.style.display='none',3200)}
+function tstr(t){var d=ts2d(t),h=d.getHours();return d.getFullYear()+'/'+('0'+(d.getMonth()+1)).slice(-2)+'/'+('0'+d.getDate()).slice(-2)+' '+((h%12)||12)+':'+('0'+d.getMinutes()).slice(-2)+' '+(h<12?'ص':'م')}
+let ME=null,AG=null,DEP=[],TAB='wait',un=null,busy=false;
+const A={};window.A=A;
+function login(){$('app').innerHTML='<div style="padding-top:70px;text-align:center"><div style="font-size:42px">🤝</div><h2 style="color:#f0cd7a;margin:8px 0">لوحة الوكيل</h2><div class="sub" style="margin-bottom:14px">سجّل الدخول بنفس رقمك وكلمة سر حسابك بالتطبيق</div><input id="u" type="tel" dir="ltr" placeholder="رقم الهاتف" style="text-align:left"><input id="p" type="password" placeholder="كلمة السر"><button class="btn" onclick="A.login()">دخول</button></div>'}
+A.login=async function(){if(busy)return;var u=($('u').value||'').trim(),p=$('p').value;if(!u||!p)return toast('اكتب الرقم وكلمة السر');busy=true;
+ try{var c=await signInWithEmailAndPassword(auth,em(u),p);var a=await getDoc(doc(db,'agents',c.user.uid));if(!a.exists()||a.data().on===false){await signOut(auth);toast('هذا الحساب ليس وكيلاً أو موقوف')}}catch(e){toast('رقم الهاتف أو كلمة السر غير صحيحة')}busy=false};
+A.out=function(){if(un){un();un=null}signOut(auth)};
+function kind(d){if(d.s==='ok')return 'done';if(d.s==='bad'||d.as==='bad')return 'bad';if(d.as==='ok')return 'adm';return 'wait'}
+function view(){
+ var by={wait:[],adm:[],done:[],bad:[]};DEP.forEach(d=>by[kind(d)].push(d));
+ var comm=by.done.reduce((s,d)=>s+(d.comm||0),0),tot=by.done.reduce((s,d)=>s+(d.a||0),0);
+ var T=[['wait','بانتظار تأكيدك',by.wait.length],['adm','عند الإدارة',by.adm.length],['done','المقبولة',0],['bad','المرفوضة',0]];
+ var h='<div class="top"><b>🤝 '+esc(AG.n||'الوكيل')+'</b><button class="btn s g" onclick="A.out()">خروج</button></div>'
+ +'<div class="stats"><div class="card"><small class="sub">مجموع الإيداعات المقبولة</small><b>'+fmt(tot)+' د.ع</b></div><div class="card"><small class="sub">عمولتك ('+(AG.pct||0)+'%)</small><b>'+fmt(comm)+' د.ع</b></div></div>'
+ +'<div class="seg">'+T.map(x=>'<button class="'+(TAB===x[0]?'on':'')+'" onclick="A.tab(\''+x[0]+'\')">'+x[1]+(x[2]?'<b>'+x[2]+'</b>':'')+'</button>').join('')+'</div>';
+ var L=by[TAB].sort((a,b)=>ts2d(b.ts)-ts2d(a.ts));
+ h+=L.map(card).join('')||'<div class="emp">لا توجد إيداعات هنا</div>';
+ $('app').innerHTML=h}
+function card(d){var k=kind(d),chip=k==='done'?'<span class="chip ok">مقبول</span>':k==='bad'?'<span class="chip bad">مرفوض</span>':k==='adm'?'<span class="chip wt">أكّدت · عند الإدارة</span>':'<span class="chip wt">بانتظارك</span>';
+ var h='<div class="card"><div class="row"><div class="sp"><b>'+esc(d.u||'مستخدم')+'</b><div class="sub">'+tstr(d.ts)+'</div></div>'+chip+'</div><div style="margin-top:8px">'
+ +'<div class="kv"><small>الوسيلة</small><b>'+esc(d.m)+'</b></div>'
+ +'<div class="kv"><small>محفظتك</small><b dir="ltr">'+esc(d.ag||'')+'</b></div>'
+ +'<div class="kv"><small>المبلغ المكتوب</small><b>'+fmt(d.a)+' د.ع</b></div>'
+ +(d.from?'<div class="kv"><small>محوّل من</small><b dir="ltr">'+esc(d.from)+'</b></div>':'')
+ +(d.aa?'<div class="kv"><small>المبلغ الذي أكّدته</small><b>'+fmt(d.aa)+' د.ع</b></div>':'')
+ +(d.comm?'<div class="kv"><small>عمولتك</small><b>'+fmt(d.comm)+' د.ع</b></div>':'')
+ +(d.ar?'<div class="kv"><small>سبب الرفض</small><b>'+esc(d.ar)+'</b></div>':'')+'</div>'
+ +(d.img?'<img class="thumb" src="'+d.img+'" onclick="A.big(this.src)" alt="">':'');
+ if(k==='wait')h+='<input id="aa_'+d.id+'" type="number" inputmode="numeric" dir="ltr" style="text-align:left" placeholder="المبلغ الذي وصلك فعلاً (د.ع)" value="'+(d.a||'')+'"><div class="row" style="gap:8px;margin-top:6px"><button class="btn" style="margin:0" onclick="A.ok(\''+d.id+'\')">أؤكد وصول المبلغ ✅</button><button class="btn s r" onclick="A.no(\''+d.id+'\')">رفض</button></div><div class="sub" style="margin-top:6px">تأكد من وصول المبلغ لمحفظتك قبل التأكيد. الإدارة العامة هي اللي تضيف الرصيد للمستخدم بعد تأكيدك.</div>';
+ return h+'</div>'}
+A.tab=function(t){TAB=t;view()};A.big=function(s){$('bigi').src=s;$('big').style.display='flex'};
+A.ok=async function(id){if(busy)return;var v=Math.round(+($('aa_'+id).value));if(!(v>0))return toast('اكتب المبلغ الذي وصلك');if(!confirm('تأكيد وصول '+fmt(v)+' د.ع إلى محفظتك؟'))return;busy=true;
+ try{await updateDoc(doc(db,'deposits',id),{as:'ok',aa:v,aat:new Date()});toast('تم التأكيد ✅ — الإدارة ستضيف الرصيد')}catch(e){console.error(e);toast('تعذّر التأكيد: '+(e.code||''))}busy=false};
+A.no=async function(id){if(busy)return;var r=prompt('سبب الرفض (مثلاً: المبلغ ما وصل)');if(r===null)return;r=r.trim();if(!r)return toast('اكتب سبب الرفض');busy=true;
+ try{await updateDoc(doc(db,'deposits',id),{as:'bad',ar:r,aat:new Date()});toast('تم تسجيل الرفض')}catch(e){console.error(e);toast('تعذّر الرفض: '+(e.code||''))}busy=false};
+onAuthStateChanged(auth,async function(u){
+ if(un){un();un=null}
+ if(!u){ME=null;AG=null;login();return}
+ try{var a=await getDoc(doc(db,'agents',u.uid));if(!a.exists()||a.data().on===false){await signOut(auth);login();toast('هذا الحساب ليس وكيلاً');return}AG=a.data();ME=u;
+  un=onSnapshot(query(collection(db,'deposits'),where('agid','==',u.uid)),function(s){DEP=s.docs.map(function(d){var x=d.data();x.id=d.id;return x});view()},function(e){console.warn(e.code);toast('تعذّر تحميل الإيداعات')});
+  view()}catch(e){console.error(e);login()}
+});
+</script></body></html>
