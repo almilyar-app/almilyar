@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><script>(function(){var V="1796535631";try{fetch("version.json?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var u=new URL(location.href);if(u.searchParams.get("v")===j.v)return;u.searchParams.set("v",j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
+<head><script>(function(){var V="1796620225";try{fetch("version.json?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var u=new URL(location.href);if(u.searchParams.get("v")===j.v)return;u.searchParams.set("v",j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
 <meta charset="utf-8">
 <title>المليار</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -51,7 +51,7 @@ input,select{width:100%;padding:13px;border-radius:14px;border:1px solid var(--l
 nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#150d08;border-top:1px solid var(--line);display:flex;padding:8px 2px calc(8px + env(safe-area-inset-bottom,0px));z-index:10}
 nav button{flex:1;border:0;background:none;color:var(--mut);font-size:11px;cursor:pointer;padding:5px 0;border-radius:14px}nav button div{font-size:19px}nav button.on{color:var(--gold);font-weight:800;background:rgba(216,178,90,.12)}
 .sheet{position:fixed;inset:0;background:rgba(5,2,1,.7);display:none;align-items:flex-end;z-index:60}.sheet.on{display:flex}.sheet>div{background:var(--bg);width:100%;max-width:430px;margin:0 auto;border-radius:26px 26px 0 0;padding:20px;max-height:90vh;overflow:auto;animation:fade .3s both}
-.toast{position:fixed;top:60px;left:50%;transform:translate(-50%,-140px);background:#f3e6cf;color:#2a1a11;padding:12px 20px;border-radius:16px;transition:transform .4s;z-index:95;font-size:14px;font-weight:700;max-width:90%;text-align:center}.toast.on{transform:translate(-50%,0)}
+.toast{position:fixed;top:60px;left:50%;transform:translate(-50%,-140px);background:#f3e6cf;color:#2a1a11;padding:12px 20px;border-radius:16px;transition:transform .4s;z-index:300;font-size:14px;font-weight:700;max-width:90%;text-align:center}.toast.on{transform:translate(-50%,0)}
 .adm{background:#f6f1e7;color:#2b1d14;min-height:100vh}
 
 .oc{position:relative;border:1.4px solid rgba(216,178,90,.45);border-radius:26px;padding:14px;margin-bottom:16px;background:linear-gradient(165deg,#3a2316,#22140c);cursor:pointer;overflow:hidden}
@@ -849,7 +849,7 @@ const ts2d=t=>t&&t.toDate?t.toDate():(t instanceof Date?t:new Date());
 const tsm=t=>t&&t.toMillis?t.toMillis():(typeof t==='number'?t:0);
 function fdl(d){var n=new Date(),h=d.getHours(),t=((h%12)||12)+':'+('0'+d.getMinutes()).slice(-2)+' '+(h<12?'ص':'م'),k=Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-new Date(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);return (k===0?'اليوم':k===1?'أمس':fd(d))+' · '+t}
 function cmp(f,max,q){return new Promise(function(res){var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',q))};im.onerror=function(){res('')};im.src=fr.result};fr.onerror=function(){res('')};fr.readAsDataURL(f)})}
-const ERR={'auth/invalid-credential':'رقم الهاتف أو كلمة المرور غير صحيحة','auth/user-not-found':'الحساب غير موجود','auth/wrong-password':'كلمة المرور غير صحيحة','auth/email-already-in-use':'هذا الرقم مسجّل مسبقاً، سجّل دخول','auth/weak-password':'كلمة المرور قصيرة (6 أحرف على الأقل)','auth/network-request-failed':'تأكد من اتصال الإنترنت','auth/too-many-requests':'محاولات كثيرة، انتظر قليلاً','permission-denied':'ما عندك صلاحية لهذه العملية'};
+const ERR={'auth/invalid-credential':'رقم الهاتف أو كلمة المرور غير صحيحة','auth/user-not-found':'الحساب غير موجود','auth/wrong-password':'كلمة المرور غير صحيحة','auth/email-already-in-use':'هذا الرقم مسجّل مسبقاً، سجّل دخول','auth/weak-password':'كلمة المرور قصيرة (6 أحرف على الأقل)','auth/network-request-failed':'تأكد من اتصال الإنترنت','auth/too-many-requests':'محاولات كثيرة، انتظر قليلاً وحاول مرة ثانية','auth/invalid-email':'رقم الهاتف غير صحيح','auth/operation-not-allowed':'التسجيل متوقف حالياً، تواصل مع الدعم','auth/internal-error':'تعذّر الاتصال، حاول مرة ثانية','unavailable':'تأكد من اتصال الإنترنت','permission-denied':'ما عندك صلاحية لهذه العملية'};
 const eMsg=e=>ERR[e.code]||('حدث خطأ، حاول مرة ثانية'+(e.code?' ('+e.code+')':''));
 let U={uid:null,doc:null},un=[],busy=false,ready={},BAN=false;
 
@@ -884,7 +884,7 @@ function stopListen(){un.forEach(function(f){try{f()}catch(e){}});un=[];U={uid:n
 
 /* ===== شاشة الدخول ===== */
 var AM='in';
-function rauth(){var reg=AM==='up',rf=(new URLSearchParams(location.search).get('ref')||'').toUpperCase();$('abox').innerHTML='<div class="logo" style="margin:0 auto 10px">م</div><h2 style="text-align:center;font-size:24px;color:#f6e8c8;margin-bottom:4px">المليار</h2><small style="display:block;text-align:center;color:#cdbb9f;margin-bottom:18px">'+(reg?'أنشئ حسابك وابدأ أول صفقة':'سجّل دخولك للمتابعة')+'</small>'
+function rauth(){var reg=AM==='up',rf=(new URLSearchParams(location.search).get('ref')||'').toUpperCase();$('abox').innerHTML='<div class="logo" style="margin:0 auto 10px">م</div><h2 style="text-align:center;font-size:24px;color:#f6e8c8;margin-bottom:4px">المليار</h2><small style="display:block;text-align:center;color:#cdbb9f;margin-bottom:18px">'+(reg?'أنشئ حسابك وابدأ أول صفقة':'سجّل دخولك للمتابعة')+'</small><div id="aerr" style="display:none;background:#5a1f1a;border:1px solid #e0705f;color:#ffd9d2;padding:11px 14px;border-radius:14px;margin-bottom:12px;font-size:14px;font-weight:700;text-align:center;line-height:1.6"></div>'
  +'<div class="seg" style="margin-bottom:12px"><button class="'+(reg?'':'on')+'" data-a="amode" data-v="in">دخول</button><button class="'+(reg?'on':'')+'" data-a="amode" data-v="up">حساب جديد</button></div>'
  +(reg?'<input id="an" placeholder="الاسم الكامل" autocomplete="name">':'')
  +'<input id="ap" type="tel" inputmode="numeric" dir="ltr" placeholder="رقم الهاتف" style="text-align:left" autocomplete="tel">'
@@ -893,18 +893,19 @@ function rauth(){var reg=AM==='up',rf=(new URLSearchParams(location.search).get(
  +'<button class="btn" data-a="asubmit" id="asb">'+(reg?'إنشاء الحساب':'دخول')+'</button>'
  +(reg?'':'<div style="text-align:center;margin-top:16px;font-size:14.5px;color:#cdbb9f">ليس لديك حساب؟ <button type="button" data-a="amode" data-v="up" style="background:none;border:0;padding:0;font:inherit;font-weight:700;color:#e8c46b;text-decoration:underline;cursor:pointer">إنشاء حساب جديد</button></div>')}
 A.amode=function(v){AM=v;rauth()};
+function aErr(m,ok){var b=$('aerr');if(!b)return toast(m);if(!m){b.style.display='none';return}b.textContent=m;b.style.background=ok?'#4a3a1a':'#5a1f1a';b.style.borderColor=ok?'#e8c46b':'#e0705f';b.style.color=ok?'#f6e8c8':'#ffd9d2';b.style.display='block';try{$('auth').scrollTo({top:0,behavior:'smooth'})}catch(e){}if(!ok&&navigator.vibrate)try{navigator.vibrate(60)}catch(e){}}
 A.refl=function(){if(!REFL.length)return;REFOP=REFOP?0:1;asub('ref')};
 getDoc(doc(db,'config','sets')).then(function(s){var d=s.data()||{};REFON=d.refOn===false?0:1;if($('auth')&&$('auth').style.display!=='none'&&!($('ap')&&$('ap').value))rauth()}).catch(function(){});
 A.asubmit=async function(){if(busy)return;var p=($('ap').value||'').replace(/\D/g,''),w=$('aw').value,reg=AM==='up';
- if(!/^07\d{9}$/.test(p))return toast('اكتب رقم هاتف صحيح من 11 رقم يبدأ بـ 07');if(w.length<6)return toast('كلمة المرور 6 أحرف على الأقل');
- var n='',rf='';if(reg){n=($('an').value||'').trim();if(n.length<3)return toast('اكتب الاسم الكامل');if(w!==$('aw2').value)return toast('تأكيد كلمة المرور لا يطابق');rf=REFON&&$('ar')?($('ar').value||'').trim().toUpperCase():''}
- busy=true;$('asb').textContent='جاري...';
+ aErr('');if(reg&&(($('an').value||'').trim().length<3))return aErr('اكتب الاسم الكامل (3 أحرف على الأقل)');if(!/^07\d{9}$/.test(p))return aErr('اكتب رقم هاتف صحيح من 11 رقم يبدأ بـ 07');if(w.length<6)return aErr('كلمة المرور 6 أحرف على الأقل');
+ var n='',rf='';if(reg){n=($('an').value||'').trim();if(w!==$('aw2').value)return aErr('تأكيد كلمة المرور لا يطابق كلمة المرور');rf=REFON&&$('ar')?($('ar').value||'').trim().toUpperCase():''}
+ busy=true;$('asb').textContent='جاري...';var slow=setTimeout(function(){if(busy)aErr('الاتصال بطيء، انتظر شوية...',1)},12000);
  try{
   if(reg){var c=await createUserWithEmailAndPassword(auth,em(p),w),code='MIL'+Math.floor(1000+Math.random()*9000)+String(c.user.uid).replace(/[^A-Z0-9]/gi,'').slice(0,2).toUpperCase();
    await setDoc(doc(db,'users',c.user.uid),{uid:c.user.uid,name:n,phone:p,balance:0,ban:false,kyc:'none',mid:'MIL_'+String(Math.floor(100000+Math.random()*900000)),rc:code,refBy:rf,refN:0,refE:0,joined:new Date(),lastLogin:new Date()})}
   else await signInWithEmailAndPassword(auth,em(p),w)
- }catch(e){toast(eMsg(e));busy=false;if($('asb'))$('asb').textContent=reg?'إنشاء الحساب':'دخول'}
-};
+ }catch(e){console.warn('auth',e.code);aErr(eMsg(e));busy=false;if($('asb'))$('asb').textContent=reg?'إنشاء الحساب':'دخول'}
+ clearTimeout(slow)};
 $('abox').addEventListener('keydown',function(e){if(e.key==='Enter')A.asubmit()});
 onAuthStateChanged(auth,function(u){busy=false;
  if(u){U.uid=u.uid;$('auth').style.display='none';listen();updateDoc(doc(db,'users',u.uid),{lastLogin:new Date()}).catch(function(){});go('home');rr()}
