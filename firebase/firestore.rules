@@ -154,11 +154,25 @@ service cloud.firestore {
     }
     match /withdrawals/{id} {
       allow read: if signedIn() && (resource.data.uid == request.auth.uid || isAdmin());
-      allow create: if signedIn() && request.resource.data.uid == request.auth.uid && request.resource.data.s == 'wait'
+      // الأدمن ينشئ طلب السحب التلقائي عند دفع القسط لمن فعّل السحب التلقائي
+      allow create: if (isAdmin() && request.resource.data.s == 'wait' && request.resource.data.get('auto', 0) == 1)
+        || (signedIn() && request.resource.data.uid == request.auth.uid && request.resource.data.s == 'wait'
         && request.resource.data.a > 0
         && (!get(/databases/$(db)/documents/config/sets).data.get('kycWd', true) || userDoc(request.auth.uid).kyc == 'ok')
-        && userAfter(request.auth.uid).balance == userDoc(request.auth.uid).balance - request.resource.data.a;
+        && userAfter(request.auth.uid).balance == userDoc(request.auth.uid).balance - request.resource.data.a);
       allow update: if isAdmin();
+    }
+    // ---- السحب التلقائي للأقساط (بيانات محفظة المستخدم) ----
+    match /autoWd/{uid} {
+      allow read: if own(uid) || isAdmin();
+      allow write: if isAdmin()
+        || (own(uid)
+            && request.resource.data.uid == uid
+            && request.resource.data.keys().hasOnly(['uid', 'on', 'm', 't', 'mn', 'acc', 'fn', 'ln', 'ph', 'img', 'ts'])
+            && request.resource.data.m in ['mc', 'zain', 'fib']
+            && (!('img' in request.resource.data) || (request.resource.data.img is string && request.resource.data.img.size() < 400000))
+            && userDoc(uid).ban == false);
+      allow delete: if own(uid) || isAdmin();
     }
     match /kycReqs/{id} {
       allow read: if signedIn() && (resource.data.uid == request.auth.uid || isAdmin());
