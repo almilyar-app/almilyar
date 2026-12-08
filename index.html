@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><script>(function(){var V="1796693117";try{fetch("version.json?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var u=new URL(location.href);if(u.searchParams.get("v")===j.v)return;u.searchParams.set("v",j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
+<head><script>(function(){var V="1796738004";try{fetch("version.json?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var u=new URL(location.href);if(u.searchParams.get("v")===j.v)return;u.searchParams.set("v",j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
 <meta charset="utf-8">
 <title>المليار</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1219,6 +1219,61 @@ A.tks=async function(v){var t=TK.find(function(x){return x.id===v});if(!t)return
  if(!TKIMG.length)return toast('ارفق سكرين يثبت الإضافة');if(busy)return;busy=true;var b=$('tksb');if(b){b.disabled=true;b.textContent='جاري الإرسال...'}
  try{var ref=doc(db,'taskSubs',t.id+'_'+U.uid),first=!TKS[t.id];if(first){var bt=writeBatch(db);bt.set(ref,{uid:U.uid,n:ME.name||'',tid:t.id,cnt:n,note:note,imgs:TKIMG.slice(0,3),s:'wait',total:0,done:false,ts:new Date()});bt.update(doc(db,'tasks',t.id),{joined:increment(1)});await bt.commit()}else await updateDoc(ref,{n:ME.name||'',cnt:n,note:note,imgs:TKIMG.slice(0,3),s:'wait',why:deleteField(),ts:new Date()});TKIMG=[];A.cl();toast(first&&t.kind!=='top'?'تم حجز مقعدك وإرسال الدفعة ✅':'تم إرسال الدفعة ✅ راح توصلك النتيجة بالإشعارات')}
  catch(x){toast(x.code==='permission-denied'?(TKS[t.id]?'ما تكدر ترسل على هاي المسابقة حالياً':'المقاعد اكتملت أو المسابقة متوقفة'):eMsg(x));if(b){b.disabled=false;b.textContent='إرسال الطلب'}}busy=false};
+/* ===== السحب التلقائي للأقساط ===== */
+var AW=null,AWON=1,AWM='mc',AWIMG='';
+var AWL=[['mc','سوبر كي'],['zain','زين كاش'],['fib','FIB']];
+(function(){var s=document.createElement('style');s.textContent=''
++'.awc{display:flex;align-items:center;gap:12px;padding:13px 14px;border:1px solid rgba(216,178,90,.38);border-radius:20px;margin:0 0 12px;background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(0,0,0,.18))}'
++'.awc.on{border-color:rgba(232,196,107,.75);background:linear-gradient(160deg,rgba(216,178,90,.16),rgba(0,0,0,.2))}'
++'.awc .awi{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;flex:none;background:rgba(216,178,90,.1);border:1px solid rgba(216,178,90,.3);overflow:hidden}'
++'.awc .awi img{width:78%;height:78%;object-fit:contain}.awc .awi svg{width:22px;height:22px;fill:none;stroke:#e8c46b;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}'
++'.awc .awt{flex:1;min-width:0}.awc .awt b{display:block;font-size:15.5px;color:#f6e8c8}.awc .awt small{display:block;font-size:12px;color:#cdbb9f;line-height:1.5}'
++'.awed{display:block;width:100%;border:0;background:none;color:#e8c46b;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;margin:-4px 0 14px;text-align:center}'
++'.awms{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}'
++'.awm{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;height:78px;border-radius:18px;border:1px solid rgba(216,178,90,.35);background:#2a1a11;color:#ecd9ac;font:inherit;font-size:13px;font-weight:700;cursor:pointer}'
++'.awm img{max-height:28px;max-width:80%}.awm.on{border-color:var(--gold);box-shadow:0 0 14px rgba(216,178,90,.25)}.awm.on:after{content:"✓";position:absolute;top:-8px;left:-8px;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#2a1a11;display:grid;place-items:center;font-size:13px}'
++'.awn{border:1px solid rgba(216,178,90,.4);border-radius:16px;padding:12px;font-size:13.5px;color:#e5d3b3;line-height:1.8;background:rgba(0,0,0,.18)}'
++'.awg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.awg .fl2{margin-top:10px}';document.head.appendChild(s)})();
+var AWSVG='<svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 9M20 4v5h-5M20 12a8 8 0 0 1-13.7 5.6L4 15M4 20v-5h5"/></svg>';
+function awE(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+function awMeth(id){return METH.find(function(m){return m.id===id})}
+function awOk(id){var m=awMeth(id);return !!m&&m.on!==0&&m.on!==false&&m.wd!==0&&m.wd!==false}
+function awName(id){var x=AWL.find(function(l){return l[0]===id});return x?x[1]:''}
+function awMask(a){a=String(a||'');return a.length>4?'•••• '+a.slice(-4):a}
+function awCard(){var w=$('wmt');if(!w)return;var c=$('awc');if(!c){c=document.createElement('div');c.id='awc';w.parentNode.insertBefore(c,w.nextSibling)}
+ if(WM!=='wd'||!AWON||!U.uid){c.innerHTML='';return}
+ var on=!!(AW&&AW.on);
+ c.innerHTML='<div class="awc'+(on?' on':'')+'"><div class="awi">'+(on&&LG[AW.m]?'<img src="'+LG[AW.m]+'" alt="">':AWSVG)+'</div><div class="awt"><b>السحب التلقائي للأقساط</b><small>'+(on?'مفعّل · '+awE(AW.t)+' <bdi dir="ltr">'+awE(awMask(AW.acc))+'</bdi>':'فعّلها وأقساطك تنسحب لمحفظتك تلقائياً')+'</small></div><button class="sw'+(on?' on':'')+'" data-a="awtg" aria-label="السحب التلقائي"><i></i></button></div>'+(on?'<button class="awed" data-a="awopen">تعديل المحفظة أو البيانات</button>':'')}
+var _rlAW=rlog;rlog=function(){_rlAW();try{awCard()}catch(e){console.error(e)}};
+var _lsAW=listen;listen=function(){_lsAW();
+ un.push(onSnapshot(doc(db,'autoWd',U.uid),function(s){AW=s.exists()?s.data():null;try{awCard()}catch(e){}},function(e){console.warn('autoWd',e.code)}));
+ un.push(onSnapshot(doc(db,'config','sets'),function(s){AWON=(s.data()||{}).awOn===false?0:1;try{awCard()}catch(e){}},function(){}))};
+function awKyc(){if(KYCWD&&KYC!=='ok'){toast(KYC==='wait'?'توثيقك قيد المراجعة، انتظر الموافقة ثم فعّل السحب التلقائي':KYCSH?'وثّق حسابك أولاً من «حسابي ← التحقق من الهوية» حتى تقدر تفعّل السحب التلقائي':'السحب يتطلب توثيق الحساب، تواصل مع الدعم');return false}return true}
+A.awtg=function(){if(AW&&AW.on)return sheet('<div class="dtp"><button class="xb" data-a="cl">✕</button><h3>إيقاف السحب التلقائي</h3><span style="width:40px"></span></div><div class="awn">بعد الإيقاف، الأقساط الجاية تنزل لرصيدك بالتطبيق وتقدر تسحبها يدوياً بأي وقت. بيانات محفظتك تبقى محفوظة إذا رجعت فعّلتها.</div><button class="btn" data-a="awoff">نعم، أوقف السحب التلقائي</button><button class="btn g" data-a="cl">إلغاء</button>');
+ A.awopen()};
+A.awopen=function(){if(!awKyc())return;var L=AWL.filter(function(l){return awOk(l[0])});if(!L.length)return toast('السحب التلقائي غير متاح حالياً');
+ AWM=AW&&AW.m&&awOk(AW.m)?AW.m:L[0][0];AWIMG=AW&&AW.m===AWM?AW.img||'':'';var ed=!!(AW&&AW.on);
+ sheet('<div class="dtp"><button class="xb" data-a="cl">✕</button><h3>السحب التلقائي</h3><span style="width:40px"></span></div>'
+ +'<div class="awn">كل قسط شهري ينزل لرصيدك، يُخصم مباشرة ويُرسل إلى محفظتك المختارة بدون ما تطلب سحب. تنطبق عمولة السحب '+FEE+'% على كل قسط.</div>'
+ +'<label class="fl2">اختر المحفظة</label><div class="awms">'+L.map(function(l){return '<button type="button" class="awm'+(l[0]===AWM?' on':'')+'" data-a="awm" data-v="'+l[0]+'">'+(LG[l[0]]?'<img src="'+LG[l[0]]+'" alt="">':'')+l[1]+'</button>'}).join('')+'</div>'
+ +'<div id="awf"></div>'
+ +'<label class="fl" style="display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-weight:600;font-size:14px;color:#e5d3b3;line-height:1.7"><input id="awok" type="checkbox" style="width:auto;margin-top:4px"><span>يرجى إرسال أقساطي الشهرية دورياً على المحفظة أعلاه عند موعدها دون طلب سحب مني</span></label>'
+ +'<button class="btn" data-a="awsave">'+(ed?'حفظ التعديلات':'تفعيل السحب التلقائي')+'</button>');awF()};
+function awF(){var f=$('awf');if(!f)return;var a=AW&&AW.m===AWM?AW:{},mc=AWM==='mc';
+ f.innerHTML=(mc?'<label class="fl2">رقم البطاقة (كي كارد)<em>10 أو 12 رقم</em></label><input id="awacc" type="tel" inputmode="numeric" dir="ltr" maxlength="14" placeholder="اكتب رقم البطاقة" style="text-align:left" value="'+awE(a.acc)+'">'
+  +'<div class="awg"><div><label class="fl2">اسم صاحب البطاقة</label><input id="awfn" placeholder="الاسم" value="'+awE(a.fn)+'"></div><div><label class="fl2">اللقب</label><input id="awln" placeholder="اللقب" value="'+awE(a.ln)+'"></div></div>'
+  +'<label class="fl2">رقم الهاتف المرتبط بالبطاقة</label><input id="awph" type="tel" inputmode="numeric" dir="ltr" maxlength="11" placeholder="07XXXXXXXXX" style="text-align:left" value="'+awE(a.ph)+'">'
+  :'<label class="fl2">رقم محفظة '+awName(AWM)+'</label><input id="awacc" type="tel" inputmode="numeric" dir="ltr" placeholder="اكتب رقم المحفظة" style="text-align:left" value="'+awE(a.acc)+'">')
+ +'<label class="fl2">صورة الباركود</label><label class="up" id="awup"><input type="file" accept="image/*" onchange="A.awpic(this)" style="display:none">'+(AWIMG?'<img src="'+AWIMG+'" alt=""><small>اضغط لتغيير الصورة</small>':UPI+'<span>اضغط لإرفاق صورة الباركود</span><small>صورة فقط من المعرض أو الكاميرا</small>')+'</label>'}
+A.awm=function(v){if(v===AWM)return;AWM=v;AWIMG=AW&&AW.m===v?AW.img||'':'';[].forEach.call(document.querySelectorAll('.awm'),function(b){b.classList.toggle('on',b.getAttribute('data-v')===v)});awF()};
+A.awpic=async function(el){var f=el.files[0];if(!f)return;if(!/^image\//.test(f.type)){el.value='';return toast('ارفق صورة فقط')}var u=$('awup');if(u&&u.querySelector('span'))u.querySelector('span').textContent='جاري المعالجة…';var d=await cmp(f,800,.72);if(!d)return toast('تعذّر قراءة الصورة');AWIMG=d;if(u)u.innerHTML='<input type="file" accept="image/*" onchange="A.awpic(this)" style="display:none"><img src="'+d+'" alt=""><small>اضغط لتغيير الصورة</small>'};
+A.awsave=async function(){if(busy)return;if(!awKyc())return;var m=AWM,ed=!!(AW&&AW.on),acc=(($('awacc')||{}).value||'').replace(/\s/g,''),o={uid:U.uid,on:true,m:m,t:awName(m),mn:(awMeth(m)||{}).n||awName(m),ts:new Date()};
+ if(m==='mc'){var fn=($('awfn').value||'').trim(),ln=($('awln').value||'').trim(),ph=($('awph').value||'').replace(/\D/g,'');
+  if(!/^(\d{10}|\d{12})$/.test(acc))return toast('رقم البطاقة لازم يكون 10 أو 12 رقم');if(fn.length<2)return toast('اكتب اسم صاحب البطاقة');if(ln.length<2)return toast('اكتب اللقب');if(!/^07\d{9}$/.test(ph))return toast('اكتب رقم الهاتف المرتبط بالبطاقة (11 رقم يبدأ بـ 07)');o.fn=fn;o.ln=ln;o.ph=ph}
+ else if(!/^\d{8,}$/.test(acc))return toast('اكتب رقم المحفظة (أرقام فقط)');
+ if(!AWIMG)return toast('ارفق صورة الباركود');if(!$('awok').checked)return toast('لازم توافق على الطلب أولاً');
+ o.acc=acc;o.img=AWIMG;busy=true;try{await setDoc(doc(db,'autoWd',U.uid),o);A.cl();toast(ed?'تم حفظ التعديلات ✅':'تم تفعيل السحب التلقائي ✅')}catch(e){fail(e)}busy=false};
+A.awoff=async function(){if(busy)return;busy=true;try{await updateDoc(doc(db,'autoWd',U.uid),{on:false,ts:new Date()});A.cl();toast('تم إيقاف السحب التلقائي')}catch(e){fail(e)}busy=false};
 </script>
 </body>
 </html>
