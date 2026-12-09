@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><script>(function(){var V="1796818545";try{fetch("version.json?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var u=new URL(location.href);if(u.searchParams.get("v")===j.v)return;u.searchParams.set("v",j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
+<head><script>(function(){var V="1796818860";try{fetch("version.json?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var u=new URL(location.href);if(u.searchParams.get("v")===j.v)return;u.searchParams.set("v",j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
 <meta charset="utf-8">
 <title>المليار</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1582,6 +1582,8 @@ var A=window.A;
 A.gmplay=function(){if(!GM.on)return gtoast('قسم التسلية متوقف حالياً');gStart()};
 A.gmquit=function(){if(!G)return gClose();if(G.st==='over')return gClose();G.st='over';G.fire=false;gameOver()};
 A.gmclose=function(){gClose()};
+/* تحديث «آخر فتح للتطبيق» عند الرجوع للتطبيق */
+import('https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js').then(function(F){var lt=0;function ping(){if(!GU||document.hidden||Date.now()-lt<3e5)return;lt=Date.now();F.updateDoc(F.doc(db,'users',GU.uid),{lastLogin:new Date()}).catch(function(){})}document.addEventListener('visibilitychange',ping);setInterval(ping,6e5);setTimeout(ping,5000)});
 A.gmopen=function(v){FV=v;rFun();window.scrollTo(0,0)};
 A.gmback=function(){FV=null;rFun();window.scrollTo(0,0)};
 A.gmrk=function(v){RKG=v;rFun()};
