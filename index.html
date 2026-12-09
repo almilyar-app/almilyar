@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><script>(function(){var V="1796821720";try{fetch("version.json?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var u=new URL(location.href);if(u.searchParams.get("v")===j.v)return;u.searchParams.set("v",j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
+<head><script>(function(){var V="1796822161";try{fetch("version.json?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var u=new URL(location.href);if(u.searchParams.get("v")===j.v)return;u.searchParams.set("v",j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
 <meta charset="utf-8">
 <title>المليار</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1291,6 +1291,10 @@ A.awoff=async function(){if(busy)return;busy=true;try{await updateDoc(doc(db,'au
 .cylv{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:4px 12px;border-radius:99px;background:linear-gradient(135deg,#f0d283,#b48a34);color:#2a1a11;font-weight:800;font-size:13px}
 .cypb{margin-top:12px}.cypb small{display:flex;justify-content:space-between;color:#cdbb9f;font-size:12px;margin-bottom:6px}
 .cypb .bar{height:9px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}.cypb .bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#b48a34,#ffe08a)}
+.cyq{color:#cdbb9f;font-size:13px;margin-bottom:8px}
+.cyrq{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}.cyrq .ck{width:22px;height:22px;flex:none;border-radius:50%;border:2px solid rgba(216,178,90,.5);display:grid;place-items:center;font-size:13px;font-weight:800;color:#2a1a11;margin-top:1px}
+.cyrq.ok .ck{background:#3ddc4a;border-color:#3ddc4a}.cyrq div{flex:1}.cyrq b{display:block;font-size:14.5px;color:#f6e8c8}.cyrq small{display:block;color:#a8957b;font-size:12px;margin:2px 0 6px}.cyrq.ok small{color:#7fe08a}
+.cyrq .bar{height:6px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden}.cyrq .bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#b48a34,#ffe08a)}.cyrq.ok .bar i{background:#3ddc4a}
 .cyform{display:flex;gap:8px;margin-top:8px}.cyform input{flex:1;height:42px;border-radius:14px;border:1px solid rgba(216,178,90,.5);background:#120a05;color:#f6e8c8;padding:0 12px;font-family:inherit;font-size:15px}
 .cyform button{height:42px;padding:0 16px;border-radius:14px;border:0;background:linear-gradient(135deg,#f0d283,#b48a34);color:#2a1a11;font-family:inherit;font-weight:800;cursor:pointer}
 .cyg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
@@ -1510,8 +1514,10 @@ function pcard(x){var o=x.o,im=o.d.img?'style="background-image:url(\''+o.d.img+
 function rCity(){var s=$c('city');if(!s||!s.classList.contains('on'))return;var S=stats(),T=S.T;
  if(CV==='rank')return rRank(s,S);
  var sn=(MYC&&MYC.sn)||defName(),nx=T[S.lv+1],prog='';
- if(nx){var pd=nx.d?Math.min(1,S.deals/nx.d):1,pc=nx.c?Math.min(1,S.cap/nx.c):1,p=Math.round(Math.min(pd,pc)*100);
-  prog='<div class="cypb"><small><span>للترقية إلى «'+nx.n+'»</span><span>'+p+'%</span></small><div class="bar"><i style="width:'+p+'%"></i></div><small style="margin:6px 0 0"><span>الصفقات: '+S.deals+' / '+nx.d+'</span><span>رأس المال: '+cf(S.cap)+' / '+cf(nx.c)+'</span></small></div>'}
+ if(nx){var rq=[];
+  if(nx.d)rq.push({ok:S.deals>=nx.d,t:nx.d+' صفقات',h:S.deals>=nx.d?'✓ متحقق':'عندك '+S.deals+' · باقيلك '+(nx.d-S.deals),p:Math.min(1,S.deals/nx.d)});
+  if(nx.c)rq.push({ok:S.cap>=nx.c,t:'رأس مال '+cf(nx.c)+' د.ع',h:S.cap>=nx.c?'✓ متحقق':'باقيلك '+cf(nx.c-S.cap)+' د.ع',p:Math.min(1,S.cap/nx.c)});
+  prog='<div class="cypb"><div class="cyq">للترقية إلى «'+nx.n+'» تحتاج:</div>'+rq.map(function(r){return '<div class="cyrq'+(r.ok?' ok':'')+'"><span class="ck">'+(r.ok?'✓':'')+'</span><div><b>'+r.t+'</b><small>'+r.h+'</small><div class="bar"><i style="width:'+Math.round(r.p*100)+'%"></i></div></div></div>'}).join('')+'</div>'}
  else prog='<div class="cypb"><small><span>🏆 وصلت لأعلى مرحلة</span><span>100%</span></small><div class="bar"><i style="width:100%"></i></div></div>';
  var L=S.L.filter(function(x){return x.k===CTAB}),tabs=[['ph','📱 الهواتف',S.ph],['car','🚗 السيارات',S.car]];if(S.bal)tabs.push(['bal','💳 الأرصدة',S.bal]);
  s.innerHTML='<div class="cyt"><h2>مركز الاستثمار</h2><small>MILYAR CITY</small></div>'
