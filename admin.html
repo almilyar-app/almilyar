@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><script>(function(){var V="1796819333";try{fetch("version.json?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var u=new URL(location.href);if(u.searchParams.get("v")===j.v)return;u.searchParams.set("v",j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><title>المليار – لوحة الإدارة</title>
+<html lang="ar" dir="rtl"><head><script>(function(){var V="1796820881";try{fetch("version.json?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var u=new URL(location.href);if(u.searchParams.get("v")===j.v)return;u.searchParams.set("v",j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><title>المليار – لوحة الإدارة</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--g:#e8c46b;--g2:#f6dd9a;--tx:#f6e8c8;--mut:#cdbb9f;--bd:rgba(216,178,90,.38);--ok:#8fdc7f;--wt:#e8b94a;--bad:#e58a7b}
@@ -620,46 +620,49 @@ var kyNmDone=false;setInterval(function(){if(!ADMIN){kyNmDone=false;return}if(ky
  if(n)b.commit().then(function(){log('تحديث أسماء '+n+' حساب موثّق حسب الهوية')}).catch(function(e){console.warn('kyName',e)})},2500);
 var _rsAW=rSet;rSet=function(){_rsAW();var on=SET.awOn!==false,A_=AWU||{},n=Object.keys(A_).filter(function(k){return A_[k].on}).length;
  $('p_set').insertAdjacentHTML('afterbegin','<div class="h3">السحب التلقائي للأقساط</div><div class="card"><div class="row"><div class="sp"><b>السماح للمستثمر بتفعيل السحب التلقائي</b><div class="sub">'+(on?'مفعّل: القسط اللي تدفعه للمفعّلين يتحول طلب سحب تلقائي لمحفظتهم':'متوقف: ما يطلع الخيار، والأقساط تنضاف للرصيد عادي')+' · المفعّلين حالياً: '+n+'</div></div><button class="sw'+(on?' on':'')+'" data-a="awtg2"><i></i></button></div></div>')};
-/* ===== قسم التسلية (ألعاب + ترتيب) ===== */
-var GMG=[['cannon','مدفع الهجوم']];
-var GMC={on:true,prizes:{},wins:{}},GSC=[],gmUn=[],gmOn=false;
-function gwk(){return Math.floor((Date.now()+10800000-172800000)/604800000)}
-function gmn(g){var x=GMG.find(function(a){return a[0]===g});return x?x[1]:g}
+/* ===== مركز الاستثمار · MILYAR CITY ===== */
+var CYS=[{n:'أرض فارغة',d:0,c:0},{n:'محل صغير',d:1,c:0},{n:'محل تجاري متطور',d:3,c:2000000},{n:'معرض هواتف',d:5,c:5000000},{n:'معرض سيارات',d:8,c:10000000},{n:'مركز تجاري متكامل',d:12,c:25000000}];
+var CYC={on:true,lv:null,img:{}},CITIES=[],cyUn=[],cyOn=false,CYIMG={};
+function cyStg(){var L=CYC.lv||[];return CYS.map(function(s,i){var x=L[i]||{};return {n:s.n,d:x.d!=null?+x.d:s.d,c:x.c!=null?+x.c:s.c}})}
 setInterval(function(){
- if(ADMIN&&!gmOn){gmOn=true;
-  gmUn.push(onSnapshot(doc(db,'config','game'),function(s){var d=s.data()||{};GMC={on:d.on!==false,prizes:d.prizes||{},wins:d.wins||{}};rra()},function(e){}));
-  gmUn.push(onSnapshot(collection(db,'gscores'),function(s){GSC=s.docs.map(function(d){var x=d.data();x.id=d.id;return x});rra()},function(e){console.warn('gscores',e.code)}))}
- else if(!ADMIN&&gmOn){gmUn.forEach(function(f){try{f()}catch(e){}});gmUn=[];gmOn=false;GSC=[]}},1500);
-var _rsG=rSet;rSet=function(){_rsG();var p=$('p_set');if(!p)return;var wk=gwk();
- var h='<div class="h3">قسم التسلية</div><div class="card"><div class="row"><div class="ic">🎮</div><div class="sp"><b>إظهار قسم التسلية بالتطبيق</b><div class="sub">'+(GMC.on?'ظاهر للمستخدمين بجنب المتجر':'مخفي عن المستخدمين')+'</div></div><button class="sw'+(GMC.on?' on':'')+'" data-a="gmtg"><i></i></button></div><div class="sub" style="margin-top:8px;line-height:1.7">الترتيب أسبوعي ويتصفّر كل سبت. الجوائز تسلّمها انت يدوياً (مثلاً بإضافة رصيد من صفحة المستخدم).</div></div>';
- GMG.forEach(function(G){var g=G[0],pz=GMC.prizes[g]||[],w=GMC.wins[g],L=GSC.filter(function(x){return x.wk===wk&&x.g===g}).sort(function(a,b){return b.best-a.best});
-  h+='<div class="h3">قسم التسلية · جوائز '+G[1]+'</div><div class="card">'
-   +[['🥇 المركز الأول',0],['🥈 المركز الثاني',1],['🥉 المركز الثالث',2]].map(function(r){return '<label class="fl">'+r[0]+'</label><input id="gmp_'+g+'_'+r[1]+'" maxlength="60" placeholder="'+(r[1]?'اختياري':'مثلاً: 25,000 د.ع رصيد')+'" value="'+tke(pz[r[1]]||'')+'">'}).join('')
-   +'<button class="btn" style="margin-top:8px" data-a="gmpz" data-v="'+g+'">حفظ الجوائز</button>'
-   +(w?'<div class="sub" style="margin-top:10px;line-height:1.8">🏆 الفائز المعلن: <b>'+tke(w.n)+'</b> بنتيجة '+fmt(w.s||0)+(w.prize?' · '+tke(w.prize):'')+'</div><button class="btn s g" style="margin-top:6px" data-a="gmwx" data-v="'+g+'">إخفاء إعلان الفائز</button>':'')+'</div>'
-   +'<div class="h3">متصدرو '+G[1]+' هذا الأسبوع ('+L.length+' لاعب)</div>'
-   +(L.slice(0,30).map(function(x,i){return '<div class="card"><div class="row"><div class="ic">'+(i<3?['🥇','🥈','🥉'][i]:(i+1))+'</div><div class="sp"><b>'+tke(x.n||nameOf(x.uid))+'</b><div class="sub">النقاط: '+fmt(x.best||0)+'</div></div></div><div class="acts"><button class="btn s g" data-a="gmwin" data-v="'+x.id+'">إعلان فائز</button><button class="btn s r" data-a="gmdel" data-v="'+x.id+'">حذف النتيجة</button></div></div>'}).join('')||'<div class="emp">لسا محد لعب هذا الأسبوع</div>')});
- p.insertAdjacentHTML('beforeend',h)};
-var _rhG=rHome;rHome=function(){_rhG();var p=$('p_home');if(!p)return;var d=document.createElement('div');
- d.innerHTML='<div class="h3">مركز التسلية</div><div class="card"><div class="row"><div class="ic">🎮</div><div class="sp"><b>إظهار مركز التسلية بالتطبيق</b><div class="sub">'+(GMC.on?'ظاهر للمستخدمين بجنب المتجر':'مخفي عن المستخدمين')+'</div></div><button class="sw'+(GMC.on?' on':'')+'" data-a="gmtg"><i></i></button></div></div>';
+ if(ADMIN&&!cyOn){cyOn=true;
+  cyUn.push(onSnapshot(doc(db,'config','city'),function(s){var d=s.data()||{};CYC={on:d.on!==false,lv:d.lv||null,img:d.img||{}};rra()},function(e){}));
+  cyUn.push(onSnapshot(collection(db,'cities'),function(s){CITIES=s.docs.map(function(d){var x=d.data();x.id=d.id;return x});rra()},function(e){console.warn('cities',e.code)}))}
+ else if(!ADMIN&&cyOn){cyUn.forEach(function(f){try{f()}catch(e){}});cyUn=[];cyOn=false;CITIES=[]}},1500);
+// الحساب من الصفقات الحقيقية (للتحقق من صحة بيانات كل مركز)
+function cyReal(uid){var L=SUBS.filter(function(x){return x.uid===uid}),cap=0,done=0;L.forEach(function(x){cap+=(+x.price||0)+(x.adds||[]).reduce(function(a,y){return a+(+y.a||0)},0);if(x.fin)done++});
+ var T=cyStg(),lv=0;T.forEach(function(t,i){if(L.length>=t.d&&cap>=t.c)lv=i});return {deals:L.length,cap:cap,done:done,lv:lv}}
+var _rhC=rHome;rHome=function(){_rhC();var p=$('p_home');if(!p)return;var d=document.createElement('div');
+ d.innerHTML='<div class="h3">مركز الاستثمار</div><div class="card"><div class="row"><div class="ic">🏙️</div><div class="sp"><b>إظهار مركز الاستثمار بالتطبيق</b><div class="sub">'+(CYC.on?'ظاهر للمستخدمين بجنب المتجر':'مخفي عن المستخدمين')+'</div></div><button class="sw'+(CYC.on?' on':'')+'" data-a="cytg"><i></i></button></div></div>';
  p.appendChild(d)};
-A.gmtg=function(){save(function(){return setDoc(doc(db,'config','game'),{on:!GMC.on},{merge:true})},GMC.on?'تم إخفاء قسم التسلية':'قسم التسلية ظاهر للمستخدمين')};
-A.gmpz=function(g){var v=[0,1,2].map(function(i){return (($('gmp_'+g+'_'+i)||{}).value||'').trim()});var o={};o[g]=v;save(function(){return setDoc(doc(db,'config','game'),{prizes:o},{merge:true})},'تم حفظ الجوائز ✅')};
-A.gmwx=function(g){var o={};o[g]=deleteField();save(function(){return setDoc(doc(db,'config','game'),{wins:o},{merge:true})},'تم إخفاء إعلان الفائز')};
-A.gmwin=function(v){var x=GSC.find(function(s){return s.id===v});if(!x)return;var wk=gwk(),L=GSC.filter(function(y){return y.wk===wk&&y.g===x.g}).sort(function(a,b){return b.best-a.best}),rk=L.findIndex(function(y){return y.id===v}),pz=(GMC.prizes[x.g]||[])[rk]||'';
- sheet('<h3>إعلان الفائز؟</h3><div class="sub" style="margin-bottom:10px;line-height:1.8">راح يظهر <b>'+tke(x.n||nameOf(x.uid))+'</b> فائز بـ«'+gmn(x.g)+'» بنتيجة '+fmt(x.best||0)+' ويوصله إشعار.</div><label class="fl">الجائزة</label><input id="gmwp" value="'+tke(pz)+'" placeholder="مثلاً: 25,000 د.ع رصيد"><button class="btn" style="margin-top:8px" data-a="gmwin2" data-v="'+v+'">إعلان</button><button class="btn g" style="margin-top:8px" data-a="ovc">إلغاء</button>')};
-A.gmwin2=function(v){var x=GSC.find(function(s){return s.id===v});if(!x)return;var n=x.n||nameOf(x.uid),pz=(($('gmwp')||{}).value||'').trim(),o={};o[x.g]={uid:x.uid,n:n,s:x.best||0,wk:x.wk,prize:pz,ts:new Date()};
- save(async function(){await setDoc(doc(db,'config','game'),{wins:o},{merge:true});
-  await addDoc(collection(db,'notifs'),{uid:x.uid,t:'🏆 مبروك! فزت بجائزة «'+gmn(x.g)+'»',m:'جبت '+fmt(x.best||0)+' نقطة'+(pz?' وربحت: '+pz:'')+'. الإدارة راح تسلّمك الجائزة.',ts:new Date(),man:1});
-  closeS();log('إعلان فائز '+gmn(x.g)+': '+n)},'تم إعلان الفائز ✅')};
-A.gmdel=function(v){save(function(){return deleteDoc(doc(db,'gscores',v))},'تم حذف النتيجة')};
+var _rsC=rSet;rSet=function(){_rsC();var p=$('p_set');if(!p)return;var T=cyStg();
+ var h='<div class="h3">مركز الاستثمار</div><div class="card"><div class="row"><div class="ic">🏙️</div><div class="sp"><b>إظهار مركز الاستثمار بالتطبيق</b><div class="sub">'+(CYC.on?'ظاهر للمستخدمين بجنب المتجر':'مخفي عن المستخدمين')+'</div></div><button class="sw'+(CYC.on?' on':'')+'" data-a="cytg"><i></i></button></div><div class="sub" style="margin-top:8px;line-height:1.7">كل مستخدم يبدأ بأرض فارغة، وصفقاته الحقيقية (هواتف، سيارات، أرصدة) تنضاف لمحله تلقائياً. الأرباح المحققة = اللي استلمه فوق رأس ماله، والأقساط المتبقية ما تنحسب أرباح.</div></div>';
+ h+='<div class="h3">مراحل التطوير</div><div class="card"><div class="sub" style="margin-bottom:6px;line-height:1.7">المرحلة تنفتح لما يوصل المستخدم لعدد الصفقات <b>و</b> رأس المال المطلوب. الصورة اختيارية: إذا رفعت صورة تظهر بدل الرسمة.</div>'
+  +T.map(function(t,i){var im=CYIMG[i]!=null?CYIMG[i]:(CYC.img[i]||'');return '<div style="border-top:1px solid rgba(216,178,90,.2);padding-top:8px;margin-top:8px"><b>'+(i+1)+'. '+t.n+'</b>'
+   +(i?'<div class="g2"><div><label class="fl">أقل عدد صفقات</label><input id="cyd'+i+'" type="number" min="0" value="'+t.d+'"></div><div><label class="fl">أقل رأس مال (د.ع)</label><input id="cyc'+i+'" type="number" min="0" value="'+t.c+'"></div></div>':'<div class="sub">نقطة البداية لكل مستخدم</div>')
+   +'<div class="acts" style="margin-top:6px;align-items:center">'+(im?'<img src="'+im+'" style="width:64px;height:40px;object-fit:cover;border-radius:8px;border:1px solid rgba(216,178,90,.4)">':'')
+   +'<label class="btn s g" style="cursor:pointer">'+(im?'تغيير الصورة':'رفع صورة')+'<input type="file" accept="image/*" style="display:none" onchange="A.cyimg(this,'+i+')"></label>'+(im?'<button class="btn s r" data-a="cyimx" data-v="'+i+'">حذف الصورة</button>':'')+'</div></div>'}).join('')
+  +'<button class="btn" style="margin-top:12px" data-a="cylv">حفظ المراحل والتصاميم</button></div>';
+ var R=USERS.map(function(u){var c=CITIES.find(function(x){return x.id===u.id})||null,r=cyReal(u.id);return {u:u,c:c,r:r}}).filter(function(x){return x.r.deals||x.c}).sort(function(a,b){return b.r.cap-a.r.cap});
+ var bad=R.filter(function(x){return x.c&&(x.c.cap!==x.r.cap||x.c.deals!==x.r.deals||x.c.done!==x.r.done)}).length,totC=R.reduce(function(a,x){return a+x.r.cap},0),totP=R.reduce(function(a,x){return a+((x.c&&x.c.prof)||0)},0);
+ h+='<div class="h3">مراكز المستخدمين ('+R.length+')</div><div class="card"><div class="g2"><div><div class="sub">إجمالي رأس المال</div><b>'+fmt(totC)+' د.ع</b></div><div><div class="sub">إجمالي الأرباح المحققة</div><b>'+fmt(totP)+' د.ع</b></div></div><div class="sub" style="margin-top:8px">'+(bad?'⚠️ '+bad+' مركز بياناته غير مطابقة للصفقات (تتصحح تلقائياً أول ما يفتح صاحبها التطبيق)':'✅ كل البيانات مطابقة للصفقات الحقيقية')+'</div></div>'
+  +(R.slice(0,60).map(function(x,i){var c=x.c||{},ok=!x.c||(c.cap===x.r.cap&&c.deals===x.r.deals&&c.done===x.r.done);
+   return '<div class="card"><div class="row"><div class="ic">'+(i<3?['🥇','🥈','🥉'][i]:(i+1))+'</div><div class="sp"><b>'+tke(c.sn||('محل '+x.u.n))+'</b><div class="sub">'+tke(x.u.n)+' · '+T[x.r.lv].n+'</div></div><span class="chip '+(ok?'ok':'bad')+'">'+(x.c?(ok?'مطابق':'غير مطابق'):'لم يفتح التطبيق')+'</span></div>'
+    +'<div class="sub" style="line-height:1.9;margin:4px 4px 0">رأس المال: <b>'+fmt(x.r.cap)+'</b> · الصفقات: <b>'+x.r.deals+'</b> (مكتملة '+x.r.done+')'+(x.c?' · الأرباح المحققة: <b>'+fmt(c.prof||0)+'</b> · المبيعات: '+fmt(c.sales||0):'')+(x.c&&!ok?'<br>⚠️ المسجّل بالمركز: رأس مال '+fmt(c.cap||0)+' · صفقات '+(c.deals||0):'')+'</div></div>'}).join('')||'<div class="emp">لسا ماكو مراكز (يبدأ المركز أول ما يشتري المستخدم صفقة)</div>');
+ p.insertAdjacentHTML('beforeend',h)};
+A.cytg=function(){save(function(){return setDoc(doc(db,'config','city'),{on:!CYC.on},{merge:true})},CYC.on?'تم إخفاء مركز الاستثمار':'مركز الاستثمار ظاهر للمستخدمين')};
+A.cyimg=function(inp,i){var f=inp.files&&inp.files[0];if(!f)return;var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){var W=720,H=440,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d'),k=Math.max(W/im.width,H/im.height),w=im.width*k,h=im.height*k;x.drawImage(im,(W-w)/2,(H-h)/2,w,h);CYIMG[i]=c.toDataURL('image/jpeg',.7);rra();toast('اضغط «حفظ المراحل والتصاميم» حتى تنحفظ')};im.src=fr.result};fr.readAsDataURL(f)};
+A.cyimx=function(i){CYIMG[i]='';rra()};
+A.cylv=function(){var lv=[0,1,2,3,4,5].map(function(i){return i?{d:Math.max(0,+(($('cyd'+i)||{}).value)||0),c:Math.max(0,+(($('cyc'+i)||{}).value)||0)}:{d:0,c:0}}),img={};
+ for(var i=0;i<6;i++){var v=CYIMG[i]!=null?CYIMG[i]:(CYC.img[i]||'');if(v)img[i]=v}
+ save(async function(){await setDoc(doc(db,'config','city'),{on:CYC.on,lv:lv,img:img});CYIMG={};log('تعديل مراحل مركز الاستثمار')},'تم حفظ المراحل والتصاميم ✅')};
 /* ===== تقسيم الإعدادات إلى أقسام ===== */
 var SSEC=-1;
 var SGR=[['💰','المالية والسحب',['الحدود والعمولة','شروط السحب','السحب التلقائي'],'العمولة والحدود وشرط التوثيق'],
  ['💳','وسائل الدفع',['وسائل الدفع','واتساب الإيداع','إيداع مباشر عبر تلكرام'],'الوسائل والوكلاء وواتساب وتلكرام'],
  ['👥','المستثمرون والإحالات',['حد المستثمرين','أقسام حسابي'],'حد العدد والإحالات والتوثيق'],
  ['🎡','المسابقات',['مسابقة المليار','مرحلة السحب','المشاركون','مسابقات المهام','طلبات المهام'],'مسابقة المليار ومسابقات المهام'],
- ['🎮','قسم التسلية',['قسم التسلية','متصدرو'],'الألعاب والجوائز والمتصدرين'],
+ ['🏙️','مركز الاستثمار',['مركز الاستثمار','مراحل التطوير','مراكز المستخدمين'],'المراحل والتصاميم ومتابعة المراكز'],
  ['📢','الإعلانات والدعم',['شريط الإعلانات','إشعارات رسائل الدعم','روابط الدعم'],'الشريط وروابط الدعم'],
  ['🗂️','إخفاء الطلبات المنتهية',['إخفاء الطلبات المنتهية'],'تنظيف قائمة الطلبات'],
  ['🔐','الأمان والأدوات',['الأمان','أدوات'],'كلمة المرور والخروج والتهيئة']];
