@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><script>(function(){var V="1796820881";try{fetch("version.json?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var u=new URL(location.href);if(u.searchParams.get("v")===j.v)return;u.searchParams.set("v",j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
+<head><script>(function(){var V="1796821720";try{fetch("version.json?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var u=new URL(location.href);if(u.searchParams.get("v")===j.v)return;u.searchParams.set("v",j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
 <meta charset="utf-8">
 <title>المليار</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1326,6 +1326,23 @@ A.awoff=async function(){if(busy)return;busy=true;try{await updateDoc(doc(db,'au
 .cyr .rk{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none;border:2px solid #d8b25a;color:#f0cd7a;font-weight:800;font-size:14px;background:#241811}
 .cyr .nm{flex:1;min-width:0}.cyr .nm b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cyr .nm small{color:#a8957b;font-size:11.5px}
 .cyr .sc{font-weight:800;color:#f0cd7a;direction:ltr;font-size:14px}
+.cyh svg.shop .pop{transform-box:fill-box;transform-origin:50% 100%;animation:cyPop .8s cubic-bezier(.2,1.7,.4,1) both}
+.cyh svg.shop .burst{transform-box:fill-box;transform-origin:center;animation:cyBurst 1s ease-out both;animation-delay:inherit}
+.cyh svg.shop .led{animation:cyLed 3.2s ease-in-out infinite}
+.cyh svg.shop .ring{animation:cyRing 2.6s ease-in-out infinite}
+.cyh svg.shop .cone{animation:cyLed 4s ease-in-out infinite}
+.cyh svg.shop .shn{animation:cyShn 6s ease-in-out infinite}
+.cyh svg.shop .tw{animation:cyTw 2.8s ease-in-out infinite}
+.cyh svg.shop .sway{transform-box:fill-box;transform-origin:50% 100%;animation:cySway 4s ease-in-out infinite}
+.cyh svg.shop .drive{animation:cyDrive 1.4s cubic-bezier(.2,.8,.3,1) both}
+@keyframes cyPop{0%{opacity:0;transform:translateY(-14px) scale(.2)}100%{opacity:1;transform:none}}
+@keyframes cyBurst{0%{opacity:1;transform:scale(.3)}100%{opacity:0;transform:scale(2.2)}}
+@keyframes cyLed{0%,100%{opacity:1}50%{opacity:.55}}
+@keyframes cyRing{0%,100%{opacity:1}50%{opacity:.6}}
+@keyframes cyShn{0%,55%{transform:translateX(-80px) skewX(-18deg)}100%{transform:translateX(420px) skewX(-18deg)}}
+@keyframes cyTw{0%,100%{opacity:.9}50%{opacity:.15}}
+@keyframes cySway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes cyDrive{0%{transform:translateX(-300px)}}
 @keyframes cyCloud{from{transform:translateX(-80px)}to{transform:translateX(420px)}}
 @keyframes cyShine{0%,70%{transform:translateX(-120px)}100%{transform:translateX(480px)}}
 .cyh .cl{animation:cyCloud 38s linear infinite}.cyh .cl2{animation:cyCloud 52s linear infinite;animation-delay:-20s}
@@ -1400,6 +1417,90 @@ function art(lv,name){var nm=cesc(name||'محلي');if(CFG.img&&CFG.img[lv])retu
   +'<g clip-path="url(#cyc)"><rect class="sh" x="0" y="44" width="30" height="132" fill="#fff" opacity=".14" transform="skewX(-20)"/></g>'}
  return '<svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg">'+defs+bg+b+'</svg>'}
 
+/* ---------- تصميم المحل (معرض هواتف ليلي متحرك) ---------- */
+var PHC=[['#2b1f4a','#9b6bff'],['#10243d','#4fa8ff'],['#3a2a12','#ffd36b'],['#e9e4dc','#bfb6a8'],['#1a1a1a','#6b6b6b'],['#3d1530','#ff7ab6']];
+function hsh(s){s=String(s||'');var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return Math.abs(h)}
+function shopArt(S,name){
+ var nm=cesc(name||'محلي'),len=Math.max(3,(name||'').length),fs=Math.max(12,Math.min(30,190/(len*.56)));
+ var ph=S.L.filter(function(x){return x.k==='ph'}),cars=S.L.filter(function(x){return x.k==='car'}),bal=S.L.filter(function(x){return x.k==='bal'});
+ var key='cy_ph_'+((CU&&CU.uid)||''),raw=null;try{raw=localStorage.getItem(key)}catch(e){}
+ var prev=raw===null?0:(+raw||0);if(ph.length>prev)try{localStorage.setItem(key,ph.length)}catch(e){}
+ // أماكن العرض: الكاونتر أولاً ثم الرفوف
+ var slots=[];
+ for(var i=0;i<5;i++)slots.push({x:204+i*11.6,y:154,c:1});
+ [[110,0],[274,1]].forEach(function(u){for(var r=0;r<4;r++)for(var c=0;c<5;c++)slots.push({x:u[0]+c*15.6,y:113+r*18,c:0})});
+ var CAP=slots.length;
+ var phone=function(s,i,d){var col=PHC[hsh(d.o.id||i)%PHC.length],isNew=i>=prev,w=s.c?8.5:9.5,h=s.c?14:15;
+  return '<g class="'+(isNew?'pop':'')+'" style="animation-delay:'+(isNew?(.15*(i-prev)+.3):0)+'s"><rect x="'+s.x+'" y="'+s.y+'" width="'+w+'" height="'+h+'" rx="1.6" fill="#0c0a09" stroke="'+col[1]+'" stroke-width=".5"/><rect x="'+(s.x+1)+'" y="'+(s.y+1.3)+'" width="'+(w-2)+'" height="'+(h-2.6)+'" rx="1" fill="url(#ps'+(hsh(d.o.id||i)%PHC.length)+')"/>'
+   +(s.c?'<rect x="'+(s.x+2)+'" y="'+(s.y+h)+'" width="'+(w-4)+'" height="2.4" fill="#d9b25a"/>':'')+(isNew?'<circle cx="'+(s.x+w/2)+'" cy="'+(s.y+h/2)+'" r="9" fill="none" stroke="#ffe08a" stroke-width="1" class="burst"/>':'')+'</g>'};
+ var empty=function(s){var w=s.c?8.5:9.5,h=s.c?14:15;return '<rect x="'+s.x+'" y="'+s.y+'" width="'+w+'" height="'+h+'" rx="1.6" fill="rgba(255,220,150,.04)" stroke="rgba(232,185,74,.22)" stroke-width=".5" stroke-dasharray="1.5 1.2"/>'};
+ var car=function(x,y,s,c,isNew){return '<g class="'+(isNew?'drive':'')+'"><g transform="translate('+x+','+y+') scale('+s+')"><ellipse cx="30" cy="20" rx="32" ry="3" fill="rgba(0,0,0,.45)"/><path d="M0 14 Q2 6 12 5 L20 0 L38 0 L48 6 Q58 7 60 14 L60 18 L0 18Z" fill="'+c+'"/><path d="M22 2 L36 2 L44 7 L16 7Z" fill="#9cc9ff" opacity=".8"/><rect x="56" y="10" width="4" height="3" rx="1" fill="#ffe08a"/><rect x="0" y="10" width="3" height="3" rx="1" fill="#ff5a4a"/><circle cx="14" cy="18" r="5" fill="#0d0b0a"/><circle cx="46" cy="18" r="5" fill="#0d0b0a"/><circle cx="14" cy="18" r="2" fill="#9a9a9a"/><circle cx="46" cy="18" r="2" fill="#9a9a9a"/></g></g>'};
+ var leaves=function(cx,by){var o='';[[-62,20],[-40,25],[-18,28],[0,30],[18,28],[40,25],[62,20]].forEach(function(l,k){var a=l[0]*Math.PI/180,mx=cx+Math.sin(a)*l[1]/2,my=by-Math.cos(a)*l[1]/2;o+='<ellipse cx="'+mx.toFixed(1)+'" cy="'+my.toFixed(1)+'" rx="3.4" ry="'+(l[1]/2)+'" transform="rotate('+l[0]+' '+mx.toFixed(1)+' '+my.toFixed(1)+')" fill="'+(k%2?'#6aa834':'#4f8a26')+'" stroke="#2f5a14" stroke-width=".5"/><line x1="'+cx+'" y1="'+by+'" x2="'+(cx+Math.sin(a)*l[1]*.9).toFixed(1)+'" y2="'+(by-Math.cos(a)*l[1]*.9).toFixed(1)+'" stroke="#9fd06a" stroke-width=".35" opacity=".7"/>'});return o};
+ var g='<defs>'
+  +'<linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0d26"/><stop offset="1" stop-color="#2b2350"/></linearGradient>'
+  +'<linearGradient id="mb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#26211d"/><stop offset=".5" stop-color="#151210"/><stop offset="1" stop-color="#211b17"/></linearGradient>'
+  +'<linearGradient id="gd2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1c2"/><stop offset=".45" stop-color="#f0c467"/><stop offset="1" stop-color="#a8742a"/></linearGradient>'
+  +'<linearGradient id="in" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3523"/><stop offset=".35" stop-color="#22180f"/><stop offset="1" stop-color="#140e09"/></linearGradient>'
+  +'<linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a221c"/><stop offset="1" stop-color="#0f0c0a"/></linearGradient>'
+  +'<linearGradient id="sw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d6a72"/><stop offset="1" stop-color="#3a3840"/></linearGradient>'
+  +'<linearGradient id="pp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9a2ff"/><stop offset=".55" stop-color="#7a3fd8"/><stop offset="1" stop-color="#2e0f66"/></linearGradient>'
+  +'<linearGradient id="gls" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
+  +'<radialGradient id="cone" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#ffd98a" stop-opacity=".45"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>'
+  +'<radialGradient id="warm" cx=".5" cy=".2" r=".8"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".35"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient>'
+  +PHC.map(function(c,i){return '<linearGradient id="ps'+i+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+c[1]+'"/><stop offset="1" stop-color="'+c[0]+'"/></linearGradient>'}).join('')
+  +'<filter id="gw" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
+  +'<filter id="gw2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>'
+  +'<clipPath id="glc"><rect x="100" y="88" width="260" height="117"/></clipPath></defs>';
+ // السماء والمبنى
+ g+='<rect width="400" height="250" fill="url(#sk)"/>'+[[30,14],[70,6],[372,20],[350,8],[12,40]].map(function(s,i){return '<circle class="tw" style="animation-delay:'+i*.7+'s" cx="'+s[0]+'" cy="'+s[1]+'" r=".8" fill="#fff"/>'}).join('')
+  +'<rect x="0" y="40" width="22" height="175" fill="#14121a"/><rect x="378" y="30" width="22" height="185" fill="#14121a"/>'
+  +'<rect x="20" y="10" width="360" height="205" fill="url(#mb)"/>'
+  +'<path d="M30 50 q20 10 35 4 t30 14 M300 40 q15 12 30 6 t40 10 M40 150 q12 -6 22 4 M352 120 q10 8 18 2" stroke="#4a4038" stroke-width=".6" fill="none" opacity=".7"/>'
+  +'<rect x="20" y="10" width="360" height="4" fill="#0e0c0b"/>';
+ // الإضاءة العلوية
+ g+=[120,200,280].map(function(x){return '<path d="M'+(x-4)+' 14 L'+(x-22)+' 60 L'+(x+22)+' 60 L'+(x+4)+' 14Z" fill="url(#cone)" class="cone"/><rect x="'+(x-6)+'" y="11" width="12" height="4" rx="1" fill="#2a2420"/><rect x="'+(x-4)+'" y="14.5" width="8" height="1.2" fill="#fff3c2" filter="url(#gw)"/>'}).join('');
+ // اللافتة
+ g+='<rect x="92" y="28" width="236" height="52" rx="2" fill="#0b0908" stroke="url(#gd2)" stroke-width="1"/>'
+  +'<g transform="translate(110,34) rotate(-12)"><rect width="16" height="30" rx="3" fill="#120e14" stroke="url(#gd2)" stroke-width="1.4"/><rect x="2" y="3" width="12" height="23" rx="1.5" fill="url(#pp)" opacity=".8"/></g>'
+  +'<text x="222" y="'+(56+fs*.18)+'" text-anchor="middle" direction="rtl" font-family="Tajawal,Tahoma,sans-serif" font-weight="800" font-size="'+fs.toFixed(1)+'" fill="url(#gd2)" filter="url(#gw)">'+nm+'</text>'
+  +'<path d="M140 72 Q230 62 316 70" stroke="url(#gd2)" stroke-width="1.4" fill="none" opacity=".9"/>';
+ // شرائط LED
+ g+='<g class="led"><rect x="20" y="82" width="360" height="1.6" fill="#ffd27a" filter="url(#gw)"/><rect x="20" y="25" width="70" height="1.2" fill="#ffd27a" filter="url(#gw)"/><rect x="330" y="25" width="50" height="1.2" fill="#ffd27a" filter="url(#gw)"/><rect x="92" y="208" width="270" height="1.2" fill="#ffd27a" filter="url(#gw)"/></g>';
+ // البوستر الجانبي
+ g+='<rect x="29" y="92" width="58" height="108" rx="3" fill="#ffcf7a" opacity=".55" filter="url(#gw2)" class="led"/><rect x="30" y="93" width="56" height="106" rx="3" fill="url(#pp)" stroke="#ffd27a" stroke-width="1"/>'
+  +'<path d="M30 160 Q55 130 86 150 L86 199 L30 199Z" fill="#5a22b8" opacity=".55"/><path d="M30 120 Q60 140 86 110" stroke="#e6ccff" stroke-width=".8" fill="none" opacity=".6"/>'
+  +'<g transform="translate(42,104)"><rect width="30" height="56" rx="6" fill="#b48cf0" stroke="#e8d9ff" stroke-width=".8"/><rect x="3" y="3" width="15" height="17" rx="4" fill="#8457cf"/><circle cx="8" cy="8" r="3" fill="#1a1022" stroke="#cdb6f5" stroke-width=".6"/><circle cx="14" cy="11" r="3" fill="#1a1022" stroke="#cdb6f5" stroke-width=".6"/><circle cx="8" cy="15" r="3" fill="#1a1022" stroke="#cdb6f5" stroke-width=".6"/></g>';
+ // الداخل
+ g+='<rect x="100" y="88" width="260" height="117" fill="url(#in)"/><rect x="100" y="88" width="260" height="60" fill="url(#warm)"/>'
+  +[118,140,162,184,206,228,250,272,294,316,338].map(function(x,i){return '<circle cx="'+x+'" cy="'+(i%2?95:98)+'" r="1.1" fill="#fff3c2" filter="url(#gw)"/>'}).join('')
+  +'<g class="ring"><ellipse cx="231" cy="103" rx="24" ry="3.4" fill="none" stroke="#ffd27a" stroke-width="1.6" filter="url(#gw)"/><ellipse cx="231" cy="109" rx="14" ry="2.2" fill="none" stroke="#ffd27a" stroke-width="1.3" filter="url(#gw)"/></g>'
+  +'<rect x="196" y="114" width="70" height="72" fill="#3a2414"/>'+Array.from({length:14}).map(function(_,i){return '<rect x="'+(197+i*5)+'" y="114" width="2.4" height="72" fill="#5a3a22"/>'}).join('')
+  +'<g transform="rotate(14 231 140)" class="ring"><rect x="222" y="124" width="18" height="32" rx="3.5" fill="none" stroke="#ffd27a" stroke-width="1.6" filter="url(#gw)"/></g>';
+ // الرفوف
+ [[106,0],[270,1]].forEach(function(u){var x=u[0];g+='<rect x="'+x+'" y="108" width="84" height="80" fill="#1a120c"/>';for(var r=0;r<4;r++){var y=128+r*18;g+='<rect x="'+x+'" y="'+y+'" width="84" height="1.6" fill="#c99b4a"/><rect x="'+x+'" y="'+(y-1.2)+'" width="84" height="1" fill="#ffd27a" opacity=".6" filter="url(#gw)"/>'}g+='<rect x="'+x+'" y="108" width="84" height="80" fill="none" stroke="#3a2a1c"/>'});
+ // الكاونتر
+ g+='<rect x="198" y="168" width="66" height="4" fill="#efe6d6"/><rect x="198" y="171" width="66" height="1.2" fill="#ffd27a" filter="url(#gw)"/><rect x="200" y="172" width="62" height="20" fill="#120d09"/><rect x="200" y="190" width="62" height="2" fill="#d9b25a"/><rect x="214" y="175" width="1" height="15" fill="#d9b25a" opacity=".6"/><rect x="247" y="175" width="1" height="15" fill="#d9b25a" opacity=".6"/>';
+ // المنتجات
+ var shown=ph.slice(0,CAP);
+ slots.forEach(function(s,i){g+=i<shown.length?phone(s,i,shown[i]):empty(s)});
+ if(bal.length)g+='<g>'+bal.slice(0,6).map(function(d,i){return '<rect x="'+(268+i*7)+'" y="190" width="6" height="9" rx="1" fill="'+['#d62828','#e8b94a','#4fa8ff'][i%3]+'" stroke="#fff" stroke-width=".3"/>'}).join('')+'</g>';
+ // الأرضية والزجاج
+ g+='<rect x="100" y="192" width="260" height="13" fill="url(#fl)"/><path d="M100 198 H360 M150 192 L140 205 M230 192 L230 205 M310 192 L320 205" stroke="#3a3028" stroke-width=".5"/>'
+  +'<g clip-path="url(#glc)"><rect class="shn" x="60" y="80" width="40" height="140" fill="url(#gls)" transform="skewX(-18)"/></g>'
+  +'<rect x="98" y="88" width="4" height="117" fill="#0a0908"/><rect x="190" y="88" width="3" height="117" fill="#0a0908"/><rect x="268" y="88" width="3" height="117" fill="#0a0908"/><rect x="358" y="88" width="4" height="117" fill="#0a0908"/><rect x="100" y="86" width="260" height="3" fill="#0a0908"/>'
+  +'<rect x="186" y="140" width="2" height="18" rx="1" fill="#d9b25a"/><rect x="273" y="140" width="2" height="18" rx="1" fill="#d9b25a"/>';
+ if(!ph.length)g+='<g><line x1="222" y1="118" x2="214" y2="128" stroke="#d9b25a" stroke-width=".6"/><line x1="240" y1="118" x2="248" y2="128" stroke="#d9b25a" stroke-width=".6"/><rect x="204" y="127" width="54" height="16" rx="3" fill="#0b0908" stroke="#d9b25a" stroke-width=".8"/><text x="231" y="138" text-anchor="middle" direction="rtl" font-family="Tajawal,Tahoma" font-weight="800" font-size="7.5" fill="#ffd27a" class="led">قريباً الافتتاح</text></g>';
+ // النباتات
+ g+='<g class="sway">'+leaves(80,190)+'</g><path d="M72 188 h16 l-2 26 h-12z" fill="#16120f" stroke="#d9b25a" stroke-width=".8"/><rect x="71" y="187" width="18" height="3" fill="url(#gd2)"/>'
+  +'<g class="sway" style="animation-delay:-1.5s">'+leaves(370,190)+'</g><path d="M362 188 h16 l-2 26 h-12z" fill="#16120f" stroke="#d9b25a" stroke-width=".8"/><rect x="361" y="187" width="18" height="3" fill="url(#gd2)"/>';
+ // الرصيف والشارع
+ g+='<rect x="0" y="214" width="400" height="14" fill="url(#sw)"/>'+Array.from({length:11}).map(function(_,i){return '<line x1="'+(i*40)+'" y1="214" x2="'+(i*40-8)+'" y2="228" stroke="#2c2a30" stroke-width=".6"/>'}).join('')+'<line x1="0" y1="221" x2="400" y2="221" stroke="#2c2a30" stroke-width=".5"/>'
+  +'<rect x="0" y="228" width="400" height="22" fill="#111014"/><rect x="0" y="228" width="400" height="22" fill="url(#warm)" opacity=".5"/>';
+ var cprev=0,ck='cy_car_'+((CU&&CU.uid)||'');try{cprev=+(localStorage.getItem(ck)||0);if(cars.length>cprev)localStorage.setItem(ck,cars.length)}catch(e){}
+ g+=cars.slice(0,4).map(function(d,i){return car(30+i*92,229,.62,['#c0392b','#ecf0f1','#e8b94a','#1f2a44'][hsh(d.o.id||i)%4],i>=cprev)}).join('');
+ if(ph.length>CAP)g+='<rect x="300" y="92" width="54" height="14" rx="7" fill="#0b0908" stroke="#d9b25a" stroke-width=".7"/><text x="327" y="102" text-anchor="middle" font-family="Tajawal,Tahoma" font-weight="800" font-size="8" fill="#ffd27a">+'+(ph.length-CAP)+' بالمخزن</text>';
+ return '<svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" class="shop">'+g+'</svg>'}
+
 /* ---------- الواجهة ---------- */
 function stat(t,v,cls,cur){return '<div class="cys '+(cls||'')+'"><small>'+t+'</small><b>'+(cur===false?cf(v):cf(v)+' <span>د.ع</span>')+'</b></div>'}
 function pcard(x){var o=x.o,im=o.d.img?'style="background-image:url(\''+o.d.img+'\')"':'',pct=Math.round(x.paid/x.m*100);
@@ -1414,7 +1515,7 @@ function rCity(){var s=$c('city');if(!s||!s.classList.contains('on'))return;var 
  else prog='<div class="cypb"><small><span>🏆 وصلت لأعلى مرحلة</span><span>100%</span></small><div class="bar"><i style="width:100%"></i></div></div>';
  var L=S.L.filter(function(x){return x.k===CTAB}),tabs=[['ph','📱 الهواتف',S.ph],['car','🚗 السيارات',S.car]];if(S.bal)tabs.push(['bal','💳 الأرصدة',S.bal]);
  s.innerHTML='<div class="cyt"><h2>مركز الاستثمار</h2><small>MILYAR CITY</small></div>'
-  +'<div class="cyh">'+art(S.lv,sn)+'<div class="cyhi">'
+  +'<div class="cyh">'+(CFG.img&&CFG.img[S.lv]?art(S.lv,sn):shopArt(S,sn))+'<div class="cyhi">'
    +(EDIT?'<div class="cyform"><input id="cysn" maxlength="30" value="'+cesc(sn)+'" placeholder="اسم محلك"><button data-a="cysave">حفظ</button></div>'
      :'<div class="cyn"><b>'+cesc(sn)+'</b><button class="cyed" data-a="cyedit" aria-label="تعديل الاسم">✎</button></div>')
    +'<span class="cylv">المرحلة '+(S.lv+1)+' · '+T[S.lv].n+'</span>'+prog+'</div></div>'
