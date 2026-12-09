@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><script>(function(){var V="1796818188";try{fetch("version.json?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var u=new URL(location.href);if(u.searchParams.get("v")===j.v)return;u.searchParams.set("v",j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
+<head><script>(function(){var V="1796818545";try{fetch("version.json?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var u=new URL(location.href);if(u.searchParams.get("v")===j.v)return;u.searchParams.set("v",j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
 <meta charset="utf-8">
 <title>المليار</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1275,7 +1275,7 @@ A.awsave=async function(){if(busy)return;if(!awKyc())return;var m=AWM,ed=!!(AW&&
  o.acc=acc;o.img=AWIMG;busy=true;try{await setDoc(doc(db,'autoWd',U.uid),o);A.cl();toast(ed?'تم حفظ التعديلات ✅':'تم تفعيل السحب التلقائي ✅')}catch(e){fail(e)}busy=false};
 A.awoff=async function(){if(busy)return;busy=true;try{await updateDoc(doc(db,'autoWd',U.uid),{on:false,ts:new Date()});A.cl();toast('تم إيقاف السحب التلقائي')}catch(e){fail(e)}busy=false};
 </script>
-<!-- ============ قسم التسلية: لعبة «جيش المليار» ============ -->
+<!-- ============ قسم التسلية (ألعاب + ترتيب) ============ -->
 <style>
 .i-fun{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10a5 5 0 0 1 5 5v2.5a3.5 3.5 0 0 1-6.3 2.1L14.5 15h-5l-1.2 1.6A3.5 3.5 0 0 1 2 14.5V12a5 5 0 0 1 5-5z'/%3E%3Cpath d='M7.5 10v4M5.5 12h4'/%3E%3Ccircle cx='15.5' cy='11' r='.6' fill='black'/%3E%3Ccircle cx='17.5' cy='13' r='.6' fill='black'/%3E%3C/svg%3E")}
 #nav{gap:2px!important;padding-left:6px!important;padding-right:6px!important}
@@ -1290,6 +1290,11 @@ A.awoff=async function(){if(busy)return;busy=true;try{await updateDoc(doc(db,'au
 .gmtile b{display:block;font-size:15px;color:#f6e8c8;padding:8px 6px 2px}.gmtile small{display:block;font-size:11.5px;color:#cdbb9f;padding:0 6px 10px}
 .gmtile .bdg{position:absolute;top:8px;inset-inline-start:8px;background:rgba(20,12,6,.85);border:1px solid rgba(216,178,90,.5);color:#f0cd7a;border-radius:99px;padding:2px 9px;font-size:11px;font-weight:800}
 .gmtile.soon{opacity:.75}
+.gmrank{display:flex;align-items:center;gap:12px;padding:14px;margin-bottom:16px;border-radius:20px;border:1px solid #e8b94a;cursor:pointer;background:radial-gradient(circle at 100% 0,rgba(232,185,74,.25),transparent 50%),linear-gradient(160deg,rgba(255,255,255,.05),rgba(0,0,0,.2))}
+.gmrank:active{transform:scale(.98)}.gmrank .ic{font-size:30px}.gmrank div{flex:1}.gmrank b{display:block;font-size:17px;color:#f0cd7a}.gmrank small{color:#cdbb9f;font-size:12.5px}.gmrank .ch{color:#e8c46b;font-size:22px}
+.gmchips{display:flex;gap:8px;overflow-x:auto;margin-bottom:14px}.gmchips button{flex:none;padding:8px 16px;border-radius:99px;border:1px solid rgba(216,178,90,.45);background:rgba(255,255,255,.03);color:#f6e8c8;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer}.gmchips button.on{background:linear-gradient(135deg,#f0d283,#b48a34);color:#2a1a11;border-color:transparent}
+.gmhow{margin:0 0 14px;padding:12px 30px 12px 14px;border:1px solid rgba(216,178,90,.35);border-radius:18px;background:rgba(0,0,0,.18);color:#e9dcc3;font-size:14px;line-height:1.8}.gmhow li{margin-bottom:4px}
+.gmpr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px solid rgba(216,178,90,.2)}.gmpr:last-of-type{border-bottom:0}.gmpr span{color:#e9dcc3;font-size:14px;font-weight:700}.gmpr b{display:inline!important;font-size:16px!important;margin:0!important}
 .gmbar{display:flex;align-items:center;gap:10px;margin:2px 0 14px}.gmbar h2{flex:1;margin:0;font-size:20px;color:#f6e8c8}
 .gmbk2{width:40px;height:40px;border-radius:50%;border:1px solid rgba(216,178,90,.45);background:rgba(216,178,90,.1);color:#e8c46b;font-size:22px;font-family:inherit;cursor:pointer;line-height:1}
 .gmt{display:flex;align-items:center;justify-content:center;margin:2px 0 14px}.gmt h2{margin:0;font-size:22px;color:#f6e8c8}
@@ -1337,7 +1342,7 @@ const gtoast=function(m){try{window.toast(m)}catch(e){}};
 function wkNow(){return Math.floor((Date.now()+10800000-172800000)/604800000)}
 function wkEnd(){return (wkNow()+1)*604800000-10800000+172800000}
 
-var GM={on:true,prize:'',win:null},GU=null,GNAME='',GBAN=false,GMY=null,GLB=[],gUn=[],lbUn=null,lbWk=-1,gTick=0;
+var GM={on:true,prizes:{},wins:{}},GU=null,GNAME='',GBAN=false,GLB=[],gUn=[],lbUn=null,lbWk=-1,gTick=0;
 
 /* ---------- واجهة القسم ---------- */
 (function(){
@@ -1354,46 +1359,61 @@ var _go=window.go;window.go=go=function(v){var r=_go.apply(this,arguments);if(v=
 
 function gVis(){var b=$g('gmnav');if(b)b.style.display=GM.on?'':'none';if(!GM.on&&$g('fun')&&$g('fun').classList.contains('on'))window.go('home')}
 
-var FV=null;
-var GAMES=[{id:'army',n:'جيش المليار',d:'اهدم قلعة الخصم'},{id:'s1',n:'سباق الذهب',d:'قريباً',e:'🏎️'},{id:'s2',n:'تحدي الذاكرة',d:'قريباً',e:'🧠'},{id:'s3',n:'ألغاز المليار',d:'قريباً',e:'🧩'}];
+var FV=null,RKG='cannon';
+var GAMES=[{id:'cannon',n:'مدفع الهجوم',d:'اهدم قلعة الخصم',live:1,
+  how:['اسحب المدفع يمين ويسار وثبّت إصبعك حتى يرمي جنود.','عبّر جنودك من البوابات البنفسجية (×2، ×3، +1) حتى يتضاعفون.','تجنّب الحواجز الحمراء المتحركة، تموّت أي جندي يمر بيها.','اكسر جيش الخصم والعمالقة قبل ما يوصلون لمدفعك. عندك 10 قلوب بس.','اهدم القلعة حتى تنتقل لمستوى أصعب. كل 40 رمية يطلعلك جندي بطل.','تجمع نقاط من كل عدو تكسره وكل ضربة بالقلعة وكل مستوى تخلصه.']},
+ {id:'s1',n:'سباق الذهب',d:'قريباً',e:'🏎️'},{id:'s2',n:'تحدي الذاكرة',d:'قريباً',e:'🧠'},{id:'s3',n:'ألغاز المليار',d:'قريباً',e:'🧩'}];
+function gName(id){var g=GAMES.find(function(x){return x.id===id});return g?g.n:id}
+function lbOf(g){var wk=wkNow();return GLB.filter(function(x){return x.wk===wk&&x.g===g}).sort(function(a,b){return b.best-a.best})}
+function wkLeft(){var left=Math.max(0,wkEnd()-Date.now());return Math.floor(left/864e5)+' يوم و'+Math.floor(left%864e5/36e5)+' ساعة و'+Math.floor(left%36e5/6e4)+' دقيقة'}
+function pzOf(g){var p=(GM.prizes||{})[g]||[];return [p[0]||'',p[1]||'',p[2]||'']}
+function winOf(g){var w=(GM.wins||{})[g];return w&&wkNow()-(+w.wk)<=1?w:null}
+function lbRows(L,n){return L.slice(0,n).map(function(x,i){return '<div class="gmr'+(GU&&x.uid===GU.uid?' me':'')+'"><span class="rk">'+(i<3?['🥇','🥈','🥉'][i]:i+1)+'</span><span class="nm">'+gesc(x.n||'لاعب')+'</span><span class="sc">'+gfmt(x.best)+'</span></div>'}).join('')||'<div class="gmemp">لسا محد لعب هذا الأسبوع، كن أول المتصدرين 🔥</div>'}
+function winBox(g){var w=winOf(g);return w?'<div class="gmwin">🏆 فائز '+(+w.wk===wkNow()?'هذا الأسبوع':'الأسبوع الماضي')+': <b>'+gesc(w.n)+'</b> بنتيجة <b>'+gfmt(w.s)+'</b>'+(w.prize?'<br>الجائزة: '+gesc(w.prize):'')+'</div>':''}
 function rFun(){var s=$g('fun');if(!s||!s.classList.contains('on'))return;
- var wk=wkNow(),L=GLB.filter(function(x){return x.wk===wk}).sort(function(a,b){return b.best-a.best}),
-  mi=GU?L.findIndex(function(x){return x.uid===GU.uid}):-1,my=mi>=0?L[mi].best:0,
-  left=Math.max(0,wkEnd()-Date.now()),dd=Math.floor(left/864e5),hh=Math.floor(left%864e5/36e5),mm=Math.floor(left%36e5/6e4),
-  w=GM.win&&wk-(+GM.win.wk)<=1?GM.win:null,
-  pz='<div class="gmpz"><small>🎁 جائزة الأسبوع لأعلى نتيجة بـ«جيش المليار»</small><b>'+(GM.prize?gesc(GM.prize):'تعلنها الإدارة قريباً')+'</b><small>ينتهي الأسبوع بعد '+dd+' يوم و'+hh+' ساعة و'+mm+' دقيقة</small></div>',
-  wn=w?'<div class="gmwin">🏆 فائز '+(+w.wk===wk?'هذا الأسبوع':'الأسبوع الماضي')+': <b>'+gesc(w.n)+'</b> بنتيجة <b>'+gfmt(w.s)+'</b>'+(w.prize?'<br>الجائزة: '+gesc(w.prize):'')+'</div>':'';
- if(FV!=='army'){
-  s.innerHTML='<div class="gmt"><h2>التسلية</h2></div>'+wn+pz
-   +'<div class="gmh3">الألعاب</div><div class="gmg">'+GAMES.map(function(g){return g.id==='army'
-     ?'<div class="gmtile" data-a="gmopen" data-v="army"><span class="bdg">🔥 جديدة</span><canvas id="gmpv" width="400" height="400"></canvas><b>'+g.n+'</b><small>'+g.d+'</small></div>'
+ if(FV==='rank'){var lv=GAMES.filter(function(g){return g.live}),L=lbOf(RKG),mi=GU?L.findIndex(function(x){return x.uid===GU.uid}):-1;
+  s.innerHTML='<div class="gmbar"><button class="gmbk2" data-a="gmback" aria-label="رجوع">›</button><h2>الترتيب</h2></div>'
+   +'<div class="gmchips">'+lv.map(function(g){return '<button class="'+(g.id===RKG?'on':'')+'" data-a="gmrk" data-v="'+g.id+'">'+g.n+'</button>'}).join('')+'</div>'
+   +winBox(RKG)
+   +'<div class="gmme"><div><small>نقاطك هذا الأسبوع</small><b>'+gfmt(mi>=0?L[mi].best:0)+'</b></div><div><small>ترتيبك</small><b>'+(mi>=0?'#'+(mi+1):'—')+'</b></div></div>'
+   +'<div class="gmh3">المتصدرون بـ«'+gName(RKG)+'» ('+L.length+' لاعب)</div>'+lbRows(L,20)
+   +'<div class="gmnote">الترتيب أسبوعي ويتصفّر كل سبت · باقي '+wkLeft()+'</div>';return}
+ var G0=GAMES.find(function(g){return g.id===FV&&g.live});
+ if(!G0){
+  s.innerHTML='<div class="gmt"><h2>التسلية</h2></div>'
+   +'<div class="gmrank" data-a="gmopen" data-v="rank"><span class="ic">🏆</span><div><b>الترتيب</b><small>شوف منو متصدر بكل لعبة وشكد نقاطه</small></div><span class="ch">‹</span></div>'
+   +'<div class="gmh3">الألعاب</div><div class="gmg">'+GAMES.map(function(g){return g.live
+     ?'<div class="gmtile" data-a="gmopen" data-v="'+g.id+'"><span class="bdg">🔥 جديدة</span><canvas id="gmpv" width="400" height="400"></canvas><b>'+g.n+'</b><small>'+g.d+'</small></div>'
      :'<div class="gmtile soon" data-a="gmsoon"><span class="bdg">قريباً</span><div class="em">'+g.e+'</div><b>'+g.n+'</b><small>'+g.d+'</small></div>'}).join('')+'</div>';
   drawPreview(1);return}
- s.innerHTML='<div class="gmbar"><button class="gmbk2" data-a="gmback" aria-label="رجوع">›</button><h2>جيش المليار</h2></div>'
-  +'<div class="gmc"><canvas id="gmpv" width="720" height="500"></canvas><div class="gmci"><p>اسحب المدفع يمين ويسار وثبّت إصبعك حتى يرمي جنودك. عبّر الجنود من بوابات المضاعفة، وتجنّب الحواجز الحمراء، ودافع عن مدفعك من موجات الهجوم والعمالقة. عندك 10 قلوب بس!</p><button class="gmplay" data-a="gmplay">▶ العب الآن</button></div></div>'
-  +wn+pz
-  +'<div class="gmme"><div><small>أعلى نتيجة إلك هذا الأسبوع</small><b>'+gfmt(my)+'</b></div><div><small>ترتيبك</small><b>'+(mi>=0?'#'+(mi+1):'—')+'</b></div></div>'
-  +'<div class="gmh3">المتصدرون هذا الأسبوع</div>'
-  +(L.slice(0,10).map(function(x,i){return '<div class="gmr'+(GU&&x.uid===GU.uid?' me':'')+'"><span class="rk">'+(i<3?['🥇','🥈','🥉'][i]:i+1)+'</span><span class="nm">'+gesc(x.n||'لاعب')+'</span><span class="sc">'+gfmt(x.best)+'</span></div>'}).join('')||'<div class="gmemp">لسا محد لعب هذا الأسبوع، كن أول المتصدرين 🔥</div>')
-  +'<div class="gmnote">القائمة تتصفّر كل سبت. الإدارة تراجع النتائج وتسلّم الجائزة لصاحب أعلى نتيجة.</div>';
+ var L2=lbOf(G0.id),mi2=GU?L2.findIndex(function(x){return x.uid===GU.uid}):-1,pz=pzOf(G0.id),hasPz=pz[0]||pz[1]||pz[2];
+ s.innerHTML='<div class="gmbar"><button class="gmbk2" data-a="gmback" aria-label="رجوع">›</button><h2>'+G0.n+'</h2></div>'
+  +'<div class="gmc"><canvas id="gmpv" width="720" height="500"></canvas></div>'
+  +'<div class="gmh3">📜 طريقة اللعب</div><ol class="gmhow">'+G0.how.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ol>'
+  +'<div class="gmh3">🎁 الجوائز الأسبوعية</div><div class="gmpz">'
+   +(hasPz?[['🥇','المركز الأول'],['🥈','المركز الثاني'],['🥉','المركز الثالث']].map(function(r,i){return pz[i]?'<div class="gmpr"><span>'+r[0]+' '+r[1]+'</span><b>'+gesc(pz[i])+'</b></div>':''}).join(''):'<b>الجوائز تعلنها الإدارة قريباً</b>')
+   +'<small style="margin-top:8px">أعلى نقاط بالأسبوع تفوز · ينتهي الأسبوع بعد '+wkLeft()+'</small></div>'
+  +winBox(G0.id)
+  +'<div class="gmme"><div><small>أعلى نقاط إلك هذا الأسبوع</small><b>'+gfmt(mi2>=0?L2[mi2].best:0)+'</b></div><div><small>ترتيبك</small><b>'+(mi2>=0?'#'+(mi2+1):'—')+'</b></div></div>'
+  +'<button class="gmplay" data-a="gmplay">▶ ابدأ اللعب</button>'
+  +'<div class="gmnote">الإدارة تراجع النتائج وتسلّم الجوائز للفائزين.</div>';
  drawPreview(0);
 }
 
 /* ---------- البيانات ---------- */
-onAuthStateChanged(auth,function(u){gUn.forEach(function(f){try{f()}catch(e){}});gUn=[];lbStop();GU=u||null;GMY=null;GLB=[];
+onAuthStateChanged(auth,function(u){gUn.forEach(function(f){try{f()}catch(e){}});gUn=[];lbStop();GU=u||null;GLB=[];
  if(!u)return;
- gUn.push(onSnapshot(doc(db,'config','game'),function(s){var d=s.data()||{};GM={on:d.on!==false,prize:d.prize||'',win:d.win||null};gVis();rFun()},function(){}));
+ gUn.push(onSnapshot(doc(db,'config','game'),function(s){var d=s.data()||{};GM={on:d.on!==false,prizes:d.prizes||{},wins:d.wins||{}};gVis();rFun()},function(){}));
  gUn.push(onSnapshot(doc(db,'users',u.uid),function(s){var d=s.data()||{};GNAME=d.name||'';GBAN=!!d.ban},function(){}));
- gUn.push(onSnapshot(doc(db,'gscores',u.uid),function(s){GMY=s.exists()?s.data():null},function(){}));
 });
 function lbStart(){var wk=wkNow();if(lbUn&&lbWk===wk)return;lbStop();if(!GU)return;lbWk=wk;
  lbUn=onSnapshot(query(collection(db,'gscores'),where('wk','==',wk)),function(s){GLB=s.docs.map(function(d){var x=d.data();x.id=d.id;return x});rFun()},function(e){console.warn('gscores',e.code)});
  clearInterval(gTick);gTick=setInterval(function(){if(wkNow()!==lbWk)lbStart();rFun()},30000)}
 function lbStop(){if(lbUn){try{lbUn()}catch(e){}}lbUn=null;lbWk=-1;clearInterval(gTick)}
-
-async function gSave(sc){sc=Math.floor(sc);if(!GU||GBAN||sc<=0)return {saved:false};var wk=wkNow();
- if(GMY&&GMY.wk===wk&&GMY.best>=sc)return {saved:false,best:GMY.best};
- try{await setDoc(doc(db,'gscores',GU.uid),{uid:GU.uid,n:GNAME,best:sc,wk:wk,ts:serverTimestamp()});GMY={best:sc,wk:wk};return {saved:true,best:sc}}
+function myBest(g){var wk=wkNow(),m=GU&&GLB.find(function(x){return x.g===g&&x.uid===GU.uid&&x.wk===wk});return m?m.best:0}
+async function gSave(g,sc){sc=Math.floor(sc);if(!GU||GBAN||sc<=0)return {saved:false};var wk=wkNow(),mb=myBest(g);
+ if(mb>=sc)return {saved:false,best:mb};
+ try{await setDoc(doc(db,'gscores',g+'_'+GU.uid),{uid:GU.uid,g:g,n:GNAME,best:sc,wk:wk,ts:serverTimestamp()});return {saved:true,best:sc}}
  catch(e){console.warn('save',e.code);return {saved:false,err:1}}}
 
 /* ---------- محرك اللعبة ---------- */
@@ -1537,9 +1557,9 @@ function gStart(){var p=$g('gmp');p.classList.add('on');$g('gmov').classList.rem
 function gClose(){cancelAnimationFrame(raf);beatStop();G=null;$g('gmp').classList.remove('on');document.body.style.overflow='';rFun()}
 async function gameOver(){var sc=G?G.score:0,lv=G?G.L:1;var box=$g('gmbox');$g('gmov').classList.add('on');
  box.innerHTML='<h3>انتهت اللعبة</h3><div class="big">'+gfmt(sc)+'</div><p>وصلت للمستوى '+lv+' · جاري حفظ النتيجة...</p>';
- var r=await gSave(sc),best=Math.max(r.best||0,sc);var msg=r.saved?'🎉 رقم قياسي جديد إلك هذا الأسبوع!':r.err?'تعذّر حفظ النتيجة، تأكد من الإنترنت':'أعلى نتيجة إلك هذا الأسبوع: '+gfmt(GMY&&GMY.wk===wkNow()?GMY.best:best);
+ var r=await gSave('cannon',sc);var msg=r.saved?'🎉 رقم قياسي جديد إلك هذا الأسبوع!':r.err?'تعذّر حفظ النتيجة، تأكد من الإنترنت':'أعلى نقاط إلك هذا الأسبوع: '+gfmt(Math.max(r.best||0,myBest('cannon')));
  if(!G||G.st!=='over')return;
- box.innerHTML='<h3>انتهت اللعبة</h3><div class="big">'+gfmt(sc)+'</div><p>وصلت للمستوى '+lv+'<br>'+msg+'</p><button class="gmplay" data-a="gmplay">↻ العب مرة ثانية</button><button class="gm2" data-a="gmclose">رجوع للتسلية</button>'}
+ box.innerHTML='<h3>انتهت اللعبة</h3><div class="big">'+gfmt(sc)+'</div><p>وصلت للمستوى '+lv+'<br>'+msg+'</p><button class="gmplay" data-a="gmplay">↻ العب مرة ثانية</button><button class="gm2" data-a="gmclose">رجوع</button><button class="gm2" style="margin-top:8px" data-a="gmtorank">🏆 شوف الترتيب</button>'}
 (function(){var p=$g('gmp');if(!p)return;
  function pos(e){var r=p.getBoundingClientRect();return e.clientX-r.left}
  p.addEventListener('pointerdown',function(e){if(!G||G.st==='over'||e.target.closest('button,.gmov'))return;G.fire=true;G.tx=pos(e);try{p.setPointerCapture(e.pointerId)}catch(x){}});
@@ -1564,6 +1584,8 @@ A.gmquit=function(){if(!G)return gClose();if(G.st==='over')return gClose();G.st=
 A.gmclose=function(){gClose()};
 A.gmopen=function(v){FV=v;rFun();window.scrollTo(0,0)};
 A.gmback=function(){FV=null;rFun();window.scrollTo(0,0)};
+A.gmrk=function(v){RKG=v;rFun()};
+A.gmtorank=function(){gClose();RKG='cannon';FV='rank';rFun();window.scrollTo(0,0)};
 A.gmsoon=function(){gtoast('هاي اللعبة جاية قريباً 🎮')};
 A.gmmute=function(){MUTE=!MUTE;try{localStorage.setItem('gm_mute',MUTE?'1':'0')}catch(e){}$g('gmmu').textContent=MUTE?'🔇':'🔊';if(!MUTE){ac();if(G&&!BEAT)beatStart()}};
 gVis();

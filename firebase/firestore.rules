@@ -246,23 +246,26 @@ service cloud.firestore {
       allow delete: if own(uid) || isAdmin();
     }
 
-    // ---- قسم التسلية: أعلى نتيجة لكل لاعب بالأسبوع (الأسبوع يبدأ السبت بتوقيت بغداد) ----
-    match /gscores/{uid} {
+    // ---- قسم التسلية: أعلى نقاط لكل لاعب بكل لعبة بالأسبوع (المستند = اللعبة_رقم المستخدم) ----
+    match /gscores/{id} {
       allow read: if signedIn();
-      allow create: if own(uid) && gsOk(uid);
-      allow update: if own(uid) && gsOk(uid)
+      allow create: if gsOk(id);
+      allow update: if gsOk(id)
         && (resource.data.wk != request.resource.data.wk || request.resource.data.best > resource.data.best);
       allow delete: if isAdmin();
     }
-    function gsOk(uid) {
-      return request.resource.data.keys().hasOnly(['uid', 'n', 'best', 'wk', 'ts'])
-        && request.resource.data.uid == uid
+    function gsOk(id) {
+      return signedIn()
+        && request.resource.data.keys().hasOnly(['uid', 'g', 'n', 'best', 'wk', 'ts'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.g is string && request.resource.data.g.size() > 0 && request.resource.data.g.size() <= 20
+        && id == request.resource.data.g + '_' + request.auth.uid
         && request.resource.data.best is int
         && request.resource.data.best > 0 && request.resource.data.best <= 3000000
         && request.resource.data.wk == math.floor((request.time.toMillis() + 10800000 - 172800000) / 604800000)
         && request.resource.data.ts == request.time
-        && request.resource.data.n == userDoc(uid).get('name', '')
-        && userDoc(uid).ban == false
+        && request.resource.data.n == userDoc(request.auth.uid).get('name', '')
+        && userDoc(request.auth.uid).ban == false
         && (!exists(/databases/$(db)/documents/config/game) || get(/databases/$(db)/documents/config/game).data.get('on', true) != false);
     }
 
