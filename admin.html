@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><script>(function(){var V="1796738004";try{fetch("version.json?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var u=new URL(location.href);if(u.searchParams.get("v")===j.v)return;u.searchParams.set("v",j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><title>المليار – لوحة الإدارة</title>
+<html lang="ar" dir="rtl"><head><script>(function(){var V="1796817477";try{fetch("version.json?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var u=new URL(location.href);if(u.searchParams.get("v")===j.v)return;u.searchParams.set("v",j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><title>المليار – لوحة الإدارة</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--g:#e8c46b;--g2:#f6dd9a;--tx:#f6e8c8;--mut:#cdbb9f;--bd:rgba(216,178,90,.38);--ok:#8fdc7f;--wt:#e8b94a;--bad:#e58a7b}
@@ -618,12 +618,37 @@ var kyNmDone=false;setInterval(function(){if(!ADMIN){kyNmDone=false;return}if(ky
  if(n)b.commit().then(function(){log('تحديث أسماء '+n+' حساب موثّق حسب الهوية')}).catch(function(e){console.warn('kyName',e)})},2500);
 var _rsAW=rSet;rSet=function(){_rsAW();var on=SET.awOn!==false,A_=AWU||{},n=Object.keys(A_).filter(function(k){return A_[k].on}).length;
  $('p_set').insertAdjacentHTML('afterbegin','<div class="h3">السحب التلقائي للأقساط</div><div class="card"><div class="row"><div class="sp"><b>السماح للمستثمر بتفعيل السحب التلقائي</b><div class="sub">'+(on?'مفعّل: القسط اللي تدفعه للمفعّلين يتحول طلب سحب تلقائي لمحفظتهم':'متوقف: ما يطلع الخيار، والأقساط تنضاف للرصيد عادي')+' · المفعّلين حالياً: '+n+'</div></div><button class="sw'+(on?' on':'')+'" data-a="awtg2"><i></i></button></div></div>')};
+/* ===== قسم التسلية (لعبة جيش المليار) ===== */
+var GMC={on:true,prize:'',win:null},GSC=[],gmUn=[],gmOn=false;
+function gwk(){return Math.floor((Date.now()+10800000-172800000)/604800000)}
+setInterval(function(){
+ if(ADMIN&&!gmOn){gmOn=true;
+  gmUn.push(onSnapshot(doc(db,'config','game'),function(s){var d=s.data()||{};GMC={on:d.on!==false,prize:d.prize||'',win:d.win||null};rra()},function(e){}));
+  gmUn.push(onSnapshot(collection(db,'gscores'),function(s){GSC=s.docs.map(function(d){var x=d.data();x.id=d.id;return x});rra()},function(e){console.warn('gscores',e.code)}))}
+ else if(!ADMIN&&gmOn){gmUn.forEach(function(f){try{f()}catch(e){}});gmUn=[];gmOn=false;GSC=[]}},1500);
+var _rsG=rSet;rSet=function(){_rsG();var p=$('p_set');if(!p)return;var wk=gwk(),L=GSC.filter(function(x){return x.wk===wk}).sort(function(a,b){return b.best-a.best}),w=GMC.win;
+ p.insertAdjacentHTML('beforeend','<div class="h3">قسم التسلية</div><div class="card"><div class="row"><div class="ic">🎮</div><div class="sp"><b>إظهار قسم التسلية بالتطبيق</b><div class="sub">'+(GMC.on?'ظاهر للمستخدمين بجنب المتجر':'مخفي عن المستخدمين')+'</div></div><button class="sw'+(GMC.on?' on':'')+'" data-a="gmtg"><i></i></button></div>'
+  +'<label class="fl">جائزة الأسبوع (تظهر للاعبين)</label><input id="gm_pz" maxlength="80" placeholder="مثلاً: 25,000 د.ع رصيد" value="'+tke(GMC.prize)+'"><button class="btn" style="margin-top:8px" data-a="gmpz">حفظ الجائزة</button>'
+  +(w?'<div class="sub" style="margin-top:10px;line-height:1.8">🏆 الفائز المعلن: <b>'+tke(w.n)+'</b> بنتيجة '+fmt(w.s||0)+(w.prize?' · '+tke(w.prize):'')+'</div><button class="btn s g" style="margin-top:6px" data-a="gmwx">إخفاء إعلان الفائز</button>':'')
+  +'<div class="sub" style="margin-top:10px;line-height:1.7">الأسبوع يبدأ كل سبت وقائمة المتصدرين تتصفّر تلقائياً. الجائزة تسلّمها انت يدوياً (مثلاً بإضافة رصيد من صفحة المستخدم).</div></div>'
+  +'<div class="h3">متصدرو اللعبة هذا الأسبوع ('+L.length+' لاعب)</div>'
+  +(L.slice(0,30).map(function(x,i){return '<div class="card"><div class="row"><div class="ic">'+(i<3?['🥇','🥈','🥉'][i]:(i+1))+'</div><div class="sp"><b>'+tke(x.n||nameOf(x.uid))+'</b><div class="sub">النتيجة: '+fmt(x.best||0)+'</div></div></div><div class="acts"><button class="btn s g" data-a="gmwin" data-v="'+x.id+'">إعلان فائز</button><button class="btn s r" data-a="gmdel" data-v="'+x.id+'">حذف النتيجة</button></div></div>'}).join('')||'<div class="emp">لسا محد لعب هذا الأسبوع</div>'))};
+A.gmtg=function(){save(function(){return setDoc(doc(db,'config','game'),{on:!GMC.on},{merge:true})},GMC.on?'تم إخفاء قسم التسلية':'قسم التسلية ظاهر للمستخدمين')};
+A.gmpz=function(){var v=($('gm_pz').value||'').trim();save(function(){return setDoc(doc(db,'config','game'),{prize:v},{merge:true})},'تم حفظ الجائزة ✅')};
+A.gmwx=function(){save(function(){return setDoc(doc(db,'config','game'),{win:deleteField()},{merge:true})},'تم إخفاء إعلان الفائز')};
+A.gmwin=function(v){var x=GSC.find(function(s){return s.id===v});if(!x)return;sheet('<h3>إعلان الفائز؟</h3><div class="sub" style="margin-bottom:10px;line-height:1.8">راح يظهر <b>'+tke(x.n||nameOf(x.uid))+'</b> فائز الأسبوع بنتيجة '+fmt(x.best||0)+' بقسم التسلية، ويوصله إشعار. الجائزة تسلّمها انت يدوياً.</div><button class="btn" data-a="gmwin2" data-v="'+v+'">إعلان</button><button class="btn g" style="margin-top:8px" data-a="ovc">إلغاء</button>')};
+A.gmwin2=function(v){var x=GSC.find(function(s){return s.id===v});if(!x)return;var n=x.n||nameOf(x.uid);
+ save(async function(){await setDoc(doc(db,'config','game'),{win:{uid:x.uid,n:n,s:x.best||0,wk:x.wk,prize:GMC.prize||'',ts:new Date()}},{merge:true});
+  await addDoc(collection(db,'notifs'),{uid:x.uid,t:'🏆 مبروك! فزت بجائزة الأسبوع',m:'جبت أعلى نتيجة بلعبة جيش المليار ('+fmt(x.best||0)+')'+(GMC.prize?' وربحت: '+GMC.prize:'')+'. الإدارة راح تسلّمك الجائزة.',ts:new Date(),man:1});
+  closeS();log('إعلان فائز لعبة: '+n)},'تم إعلان الفائز ✅')};
+A.gmdel=function(v){save(function(){return deleteDoc(doc(db,'gscores',v))},'تم حذف النتيجة')};
 /* ===== تقسيم الإعدادات إلى أقسام ===== */
 var SSEC=-1;
 var SGR=[['💰','المالية والسحب',['الحدود والعمولة','شروط السحب','السحب التلقائي'],'العمولة والحدود وشرط التوثيق'],
  ['💳','وسائل الدفع',['وسائل الدفع','واتساب الإيداع','إيداع مباشر عبر تلكرام'],'الوسائل والوكلاء وواتساب وتلكرام'],
  ['👥','المستثمرون والإحالات',['حد المستثمرين','أقسام حسابي'],'حد العدد والإحالات والتوثيق'],
  ['🎡','المسابقات',['مسابقة المليار','مرحلة السحب','المشاركون','مسابقات المهام','طلبات المهام'],'مسابقة المليار ومسابقات المهام'],
+ ['🎮','قسم التسلية',['قسم التسلية','متصدرو اللعبة'],'اللعبة وجائزة الأسبوع والمتصدرين'],
  ['📢','الإعلانات والدعم',['شريط الإعلانات','إشعارات رسائل الدعم','روابط الدعم'],'الشريط وروابط الدعم'],
  ['🗂️','إخفاء الطلبات المنتهية',['إخفاء الطلبات المنتهية'],'تنظيف قائمة الطلبات'],
  ['🔐','الأمان والأدوات',['الأمان','أدوات'],'كلمة المرور والخروج والتهيئة']];
