@@ -260,6 +260,12 @@ service cloud.firestore {
             && userDoc(uid).ban == false);
     }
 
+    // ---- هدايا مراحل مركز الاستثمار (تسلّمها الإدارة) ----
+    match /cityGifts/{uid} {
+      allow read: if own(uid) || isAdmin();
+      allow write: if isAdmin();
+    }
+
     // ---- دردشة الدعم ----
     match /chats/{uid}/msgs/{id} {
       allow read: if own(uid) || isAdmin();

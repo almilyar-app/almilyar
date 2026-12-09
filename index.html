@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><script>(function(){var V="1796824674";try{fetch("version.json?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var u=new URL(location.href);if(u.searchParams.get("v")===j.v)return;u.searchParams.set("v",j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
+<head><script>(function(){var V="1796825453";try{fetch("version.json?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var u=new URL(location.href);if(u.searchParams.get("v")===j.v)return;u.searchParams.set("v",j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
 <meta charset="utf-8">
 <title>المليار</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1295,6 +1295,8 @@ A.awoff=async function(){if(busy)return;busy=true;try{await updateDoc(doc(db,'au
 .cyrq{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}.cyrq .ck{width:22px;height:22px;flex:none;border-radius:50%;border:2px solid rgba(216,178,90,.5);display:grid;place-items:center;font-size:13px;font-weight:800;color:#2a1a11;margin-top:1px}
 .cyrq.ok .ck{background:#3ddc4a;border-color:#3ddc4a}.cyrq div{flex:1}.cyrq b{display:block;font-size:14.5px;color:#f6e8c8}.cyrq small{display:block;color:#a8957b;font-size:12px;margin:2px 0 6px}.cyrq.ok small{color:#7fe08a}
 .cyrq .bar{height:6px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden}.cyrq .bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#b48a34,#ffe08a)}.cyrq.ok .bar i{background:#3ddc4a}
+.cyrw{margin-top:4px;padding:8px 10px;border-radius:12px;background:rgba(232,185,74,.1);border:1px dashed rgba(232,185,74,.5);color:#e9dcc3;font-size:12.5px}.cyrw b{color:#f0cd7a}
+.cystg small.rwd{display:block;color:#f0cd7a;margin-top:2px}
 .cyform{display:flex;gap:8px;margin-top:8px}.cyform input{flex:1;height:42px;border-radius:14px;border:1px solid rgba(216,178,90,.5);background:#120a05;color:#f6e8c8;padding:0 12px;font-family:inherit;font-size:15px}
 .cyform button{height:42px;padding:0 16px;border-radius:14px;border:0;background:linear-gradient(135deg,#f0d283,#b48a34);color:#2a1a11;font-family:inherit;font-weight:800;cursor:pointer}
 .cyg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
@@ -1390,7 +1392,7 @@ const cf=function(n){return Math.round(n||0).toLocaleString('en-US')};
 const ctoast=function(m){try{window.toast(m)}catch(e){}};
 
 var STG=[{n:'أرض فارغة',d:0,c:0},{n:'محل صغير',d:1,c:1},{n:'محل تجاري متطور',d:3,c:2000000},{n:'معرض هواتف',d:5,c:5000000},{n:'معرض سيارات',d:8,c:10000000},{n:'مركز تجاري متكامل',d:12,c:25000000}];
-var CFG={on:true,lv:null,img:{}},CU=null,CNAME='',CBAN=false,MYC=null,ALL=[],cUn=[],allUn=null,CV=null,CTAB='ph',RKM='cap',EDIT=false,lastSig='',lastW='',cTick=0;
+var GIFT={},CFG={on:true,lv:null,img:{}},CU=null,CNAME='',CBAN=false,MYC=null,ALL=[],cUn=[],allUn=null,CV=null,CTAB='ph',RKM='cap',EDIT=false,lastSig='',lastW='',cTick=0;
 function stg(){var L=CFG.lv||[];return STG.map(function(s,i){var x=L[i]||{},c=x.c!=null?+x.c:s.c;return {n:s.n,c:i?Math.max(1,c):0}})}
 
 /* ---------- القسم والزر ---------- */
@@ -1406,10 +1408,10 @@ function own(){try{return (window.OWN||OWN||[]).filter(function(o){return o&&o.d
 function kindOf(o){var k=(o.d.kind||'')+'';if(k.indexOf('سيار')>=0)return 'car';if(k.indexOf('رصيد')>=0)return 'bal';return 'ph'}
 function deal(o){var m=M(o.d),capital=cap(o),total=totalOf(o),paid=Math.min(o.fin?m:o.paid||0,m),got=o.fin?total:recv(o,paid),profit=Math.max(0,total-capital),real=Math.min(profit,Math.max(0,got-capital));
  return {o:o,k:kindOf(o),m:m,paid:paid,capital:capital,total:total,got:got,left:Math.max(0,total-got),profit:profit,real:real,exp:profit-real,next:(!o.fin&&paid<m)?instOf(o,paid+1):0,fin:!!o.fin}}
-function stats(){var L=own().map(deal),S={cap:0,real:0,exp:0,sales:0,got:0,left:0,ph:0,car:0,bal:0,deals:L.length,done:0,L:L};
- L.forEach(function(x){S.out=(S.out||0)+Math.max(0,x.capital-x.got);S.cap+=x.capital;S.real+=x.real;S.exp+=x.exp;S.sales+=x.total;S.got+=x.got;S.left+=x.left;S[x.k]++;if(x.fin)S.done++});
+function stats(){var gid=GIFT.g6&&GIFT.g6.sub,L=own().map(deal),S={capLv:0,cap:0,real:0,exp:0,sales:0,got:0,left:0,ph:0,car:0,bal:0,deals:L.length,done:0,L:L};
+ L.forEach(function(x){S.out=(S.out||0)+Math.max(0,x.capital-x.got);S.cap+=x.capital;if(x.o.id!==gid)S.capLv+=x.capital;S.real+=x.real;S.exp+=x.exp;S.sales+=x.total;S.got+=x.got;S.left+=x.left;S[x.k]++;if(x.fin)S.done++});
  S.net=(S.out||0)+S.real;  // رأس المال الباقي عند العملاء + الأرباح المحققة
- var T=stg(),lv=0;T.forEach(function(t,i){if(S.cap>=t.c)lv=i});if(window.CY_LV!=null)lv=window.CY_LV;S.lv=lv;S.T=T;return S}
+ var T=stg(),lv=0;T.forEach(function(t,i){if(i<2?(i===0||S.deals>0):S.capLv>=t.c)lv=i});if(window.CY_LV!=null)lv=window.CY_LV;S.lv=lv;S.T=T;return S}
 
 /* ---------- رسم المحل حسب المرحلة ---------- */
 function art(lv,name){var nm=cesc(name||'محلي');if(CFG.img&&CFG.img[lv])return '<svg viewBox="0 0 360 220"><image href="'+CFG.img[lv]+'" x="0" y="0" width="360" height="220" preserveAspectRatio="xMidYMid slice"/><rect x="90" y="8" width="180" height="26" rx="13" fill="rgba(20,12,6,.75)"/><text x="180" y="26" text-anchor="middle" font-family="Tajawal,Tahoma" font-weight="800" font-size="14" fill="#f0cd7a">'+nm+'</text></svg>';
@@ -1478,9 +1480,9 @@ function pcard(x){var o=x.o,im=o.d.img?'style="background-image:url(\''+o.d.img+
 function rCity(){var s=$c('city');if(!s||!s.classList.contains('on'))return;var S=stats(),T=S.T;
  if(CV==='rank')return rRank(s,S);
  var sn=(MYC&&MYC.sn)||defName(),nx=T[S.lv+1],prog='';
- if(nx){var ok=S.cap>=nx.c,pp=Math.min(1,S.cap/nx.c);
-  prog='<div class="cypb"><div class="cyq">للترقية إلى «'+nx.n+'» تحتاج:</div><div class="cyrq'+(ok?' ok':'')+'"><span class="ck">'+(ok?'✓':'')+'</span><div><b>استثمارات بقيمة '+cf(nx.c)+' د.ع</b><small>عندك '+cf(S.cap)+' · باقيلك '+cf(Math.max(0,nx.c-S.cap))+' د.ع</small><div class="bar"><i style="width:'+Math.round(pp*100)+'%"></i></div></div></div></div>'}
- else prog='<div class="cypb"><div class="cyq">🏆 وصلت لأعلى مرحلة</div><div class="cyrq ok"><span class="ck">👑</span><div><b>سحوباتك بدون عمولة</b><small>ميزة خاصة لأصحاب المراكز التجارية المتكاملة</small></div></div></div>';
+ if(nx){var ok=S.capLv>=nx.c,pp=Math.min(1,S.capLv/nx.c),rw=RWD[S.lv+1];
+  prog='<div class="cypb"><div class="cyq">للترقية إلى «'+nx.n+'» تحتاج:</div><div class="cyrq'+(ok?' ok':'')+'"><span class="ck">'+(ok?'✓':'')+'</span><div><b>استثمارات بقيمة '+cf(nx.c)+' د.ع</b><small>عندك '+cf(S.capLv)+' · باقيلك '+cf(Math.max(0,nx.c-S.capLv))+' د.ع</small><div class="bar"><i style="width:'+Math.round(pp*100)+'%"></i></div></div></div>'+(rw?'<div class="cyrw">'+rw[0]+' مكافأة المرحلة: <b>'+rw[1]+'</b></div>':'')+'</div>'}
+ else prog='<div class="cypb"><div class="cyq">🏆 وصلت لأعلى مرحلة، وحصلت على كل المكافآت</div></div>';
  var L=S.L.filter(function(x){return x.k===CTAB}),tabs=[['ph','📱 الهواتف',S.ph],['car','🚗 السيارات',S.car]];if(S.bal)tabs.push(['bal','💳 الأرصدة',S.bal]);
  s.innerHTML='<div class="cyt"><h2>مركز الاستثمار</h2><small>MILYAR CITY</small></div>'
   +'<div class="cyh">'+(CFG.img&&CFG.img[S.lv]?art(S.lv,sn):shopArt(S,sn))+'<div class="cyhi">'
@@ -1496,8 +1498,10 @@ function rCity(){var s=$c('city');if(!s||!s.classList.contains('on'))return;var 
   +'<div class="cychips">'+tabs.map(function(t){return '<button class="'+(CTAB===t[0]?'on':'')+'" data-a="cytab" data-v="'+t[0]+'">'+t[1]+' ('+t[2]+')</button>'}).join('')+'</div>'
   +(L.length?L.map(pcard).join(''):'<div class="cyemp">'+(S.deals?'ما عندك منتجات بهذا القسم بعد.':'محلك لسا أرض فارغة 🏗️<br>اشترِ أول صفقة (هاتف أو سيارة) وراح تنضاف هنا تلقائياً ويتحول أرضك لمحل.')+'<br><button class="cybtn" data-a="go" data-v="inv">تصفح الصفقات</button></div>')
   +'<div class="cyh3">مراحل التطوير</div>'
-  +T.map(function(t,i){var ok=i<=S.lv;return '<div class="cystg'+(ok?' ok':'')+(i===S.lv?' cur':'')+'"><span class="n">'+(i+1)+'</span><div><b>'+t.n+'</b><small>'+(i===0?'نقطة البداية':i===1?'أول صفقة (هاتف أو سيارة)':'استثمارات بقيمة '+cf(t.c)+' د.ع'+(i===T.length-1?' · 👑 سحب بدون عمولة':''))+'</small></div><span class="lk">'+(ok?'✅':'🔒')+'</span></div>'}).join('');
+  +T.map(function(t,i){var ok=i<=S.lv;return '<div class="cystg'+(ok?' ok':'')+(i===S.lv?' cur':'')+'"><span class="n">'+(i+1)+'</span><div><b>'+t.n+'</b><small>'+(i===0?'نقطة البداية':i===1?'أول صفقة (هاتف أو سيارة)':'استثمارات بقيمة '+cf(t.c)+' د.ع')+'</small>'+(RWD[i]?'<small class="rwd">'+RWD[i][0]+' '+RWD[i][1]+(ok?' · '+gst(i):'')+'</small>':'')+'</div><span class="lk">'+(ok?'✅':'🔒')+'</span></div>'}).join('');
 }
+var RWD={3:['👑','سحب بدون عمولة'],4:['🎁','هدية 1,000,000 د.ع'],5:['🎁','صفقة هدية لمدة 10 أشهر']};
+function gst(i){if(i===3)return '✅ مفعّلة';var g=i===4?GIFT.g5:GIFT.g6;return g?'✅ استلمتها':'⏳ الإدارة راح تسلّمك ياها'}
 var RKMS=[['cap','حجم النشاط'],['done','العمليات المكتملة'],['prof','الأرباح المحققة'],['lv','مستوى التطوير']];
 function rRank(s,S){var key=RKM,L=ALL.filter(function(x){return (x.deals||0)>0}).slice().sort(function(a,b){return (b[key]||0)-(a[key]||0)||(b.cap||0)-(a.cap||0)}),mi=CU?L.findIndex(function(x){return x.uid===CU.uid}):-1,T=stg();
  s.innerHTML='<div class="cybar"><button class="cybk" data-a="cyback" aria-label="رجوع">›</button><h2>ترتيب المحلات</h2></div>'
@@ -1513,6 +1517,7 @@ onAuthStateChanged(auth,function(u){cUn.forEach(function(f){try{f()}catch(e){}})
  if(!u)return;
  cUn.push(onSnapshot(doc(db,'config','city'),function(s){var d=s.data()||{};CFG={on:d.on!==false,lv:d.lv||null,img:d.img||{}};cVis();rCity();sync()},function(){}));
  cUn.push(onSnapshot(doc(db,'users',u.uid),function(s){var d=s.data()||{};CNAME=d.name||'';CBAN=!!d.ban},function(){}));
+ cUn.push(onSnapshot(doc(db,'cityGifts',u.uid),function(s){GIFT=s.exists()?s.data():{};rCity()},function(){}));
  cUn.push(onSnapshot(doc(db,'cities',u.uid),function(s){MYC=s.exists()?s.data():null;rCity()},function(){}));
 });
 function allStart(){if(allUn||!CU)return;allUn=onSnapshot(collection(db,'cities'),function(s){ALL=s.docs.map(function(d){var x=d.data();x.uid=d.id;return x});if(CV==='rank')rCity()},function(e){console.warn('cities',e.code)})}
@@ -1525,10 +1530,10 @@ var LN=isNight();setInterval(function(){if(isNight()!==LN){LN=isNight();rCity()}
 setInterval(function(){var sig=JSON.stringify(own().map(function(o){return [o.id,o.paid,o.fin,(o.adds||[]).length]}));if(sig!==lastSig){lastSig=sig;rCity();sync()}else if(CNAME&&!lastW)sync()},2500);
 
 /* ---------- ميزة المستوى الأخير: سحب بدون عمولة ---------- */
-function isVip(){try{var S=stats();return S.lv>=S.T.length-1}catch(e){return false}}
+function isVip(){try{return stats().lv>=3}catch(e){return false}}
 window.cyVip=isVip;
 (function(){var _wn=window.wnet;if(_wn)window.wnet=wnet=function(a){return isVip()?[0,a]:_wn(a)};
- var _rw=window.rw;if(_rw)window.rw=rw=function(){var r=_rw.apply(this,arguments);try{if(isVip()&&$c('wfee'))$c('wfee').textContent='0 د.ع (معفى 👑 المستوى الأخير)'}catch(e){}return r}})();
+ var _rw=window.rw;if(_rw)window.rw=rw=function(){var r=_rw.apply(this,arguments);try{if(isVip()&&$c('wfee'))$c('wfee').textContent='0 د.ع (معفى 👑 من مرحلة معرض الهواتف)'}catch(e){}return r}})();
 /* ---------- الأزرار ---------- */
 var A=window.A;
 A.cyedit=function(){EDIT=true;rCity();setTimeout(function(){var i=$c('cysn');if(i)i.focus()},50)};
