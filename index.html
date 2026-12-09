@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><script>(function(){var V="1796822161";try{fetch("version.json?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var u=new URL(location.href);if(u.searchParams.get("v")===j.v)return;u.searchParams.set("v",j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
+<head><script>(function(){var V="1796822475";try{fetch("version.json?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var u=new URL(location.href);if(u.searchParams.get("v")===j.v)return;u.searchParams.set("v",j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
 <meta charset="utf-8">
 <title>المليار</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1369,7 +1369,7 @@ function stg(){var L=CFG.lv||[];return STG.map(function(s,i){var x=L[i]||{};retu
 /* ---------- القسم والزر ---------- */
 (function(){var uv=$c('uv'),nav=$c('nav');if(!uv||!nav)return;
  var sec=document.createElement('section');sec.className='page';sec.id='city';uv.insertBefore(sec,nav);
- var shopB=nav.querySelector('[data-v="shop"]'),b=document.createElement('button');b.dataset.a='go';b.dataset.v='city';b.id='cynav';b.innerHTML='<i class="ni i-city"></i>المدينة';
+ var shopB=nav.querySelector('[data-v="shop"]'),b=document.createElement('button');b.dataset.a='go';b.dataset.v='city';b.id='cynav';b.innerHTML='<i class="ni i-city"></i>محلي';
  if(shopB)shopB.after(b);else nav.appendChild(b)})();
 var _go=window.go;window.go=go=function(v){var r=_go.apply(this,arguments);if(v==='city'){CV=null;EDIT=false;document.body.classList.add('invp');allStart();rCity()}else allStop();return r};
 function cVis(){var b=$c('cynav');if(b)b.style.display=CFG.on?'':'none';if(!CFG.on&&$c('city')&&$c('city').classList.contains('on'))window.go('home')}
@@ -1529,7 +1529,7 @@ function rCity(){var s=$c('city');if(!s||!s.classList.contains('on'))return;var 
    +stat('الأقساط المحصّلة',S.got,'g')+stat('الأقساط المتبقية على العملاء',S.left,'r')
    +'<div class="cys"><small>الهواتف</small><b>'+S.ph+'</b></div><div class="cys"><small>السيارات</small><b>'+S.car+'</b></div></div>'
   +'<div class="cynote">الأرباح المحققة = اللي استلمته فعلياً فوق رأس مالك. الأقساط المتبقية مستحقة على العملاء وما تنحسب أرباح لحد ما تستلمها. صافي القيمة = رأس المال اللي باقي عند العملاء + الأرباح المحققة.</div>'
-  +'<div class="cyrank" data-a="cyrank"><span class="ic">🏆</span><div><b>ترتيب المدن</b><small>شوف أقوى المحلات والمعارض بالتطبيق</small></div><span class="ch">‹</span></div>'
+  +'<div class="cyrank" data-a="cyrank"><span class="ic">🏆</span><div><b>ترتيب المحلات</b><small>شوف أقوى المحلات والمعارض بالتطبيق</small></div><span class="ch">‹</span></div>'
   +'<div class="cyh3">منتجات محلك <small>'+S.deals+' صفقة</small></div>'
   +'<div class="cychips">'+tabs.map(function(t){return '<button class="'+(CTAB===t[0]?'on':'')+'" data-a="cytab" data-v="'+t[0]+'">'+t[1]+' ('+t[2]+')</button>'}).join('')+'</div>'
   +(L.length?L.map(pcard).join(''):'<div class="cyemp">'+(S.deals?'ما عندك منتجات بهذا القسم بعد.':'محلك لسا أرض فارغة 🏗️<br>اشترِ أول صفقة (هاتف أو سيارة) وراح تنضاف هنا تلقائياً ويتحول أرضك لمحل.')+'<br><button class="cybtn" data-a="go" data-v="inv">تصفح الصفقات</button></div>')
@@ -1538,7 +1538,7 @@ function rCity(){var s=$c('city');if(!s||!s.classList.contains('on'))return;var 
 }
 var RKMS=[['cap','حجم النشاط'],['done','العمليات المكتملة'],['prof','الأرباح المحققة'],['lv','مستوى التطوير']];
 function rRank(s,S){var key=RKM,L=ALL.filter(function(x){return (x.deals||0)>0}).slice().sort(function(a,b){return (b[key]||0)-(a[key]||0)||(b.cap||0)-(a.cap||0)}),mi=CU?L.findIndex(function(x){return x.uid===CU.uid}):-1,T=stg();
- s.innerHTML='<div class="cybar"><button class="cybk" data-a="cyback" aria-label="رجوع">›</button><h2>ترتيب المدن</h2></div>'
+ s.innerHTML='<div class="cybar"><button class="cybk" data-a="cyback" aria-label="رجوع">›</button><h2>ترتيب المحلات</h2></div>'
   +'<div class="cychips">'+RKMS.map(function(m){return '<button class="'+(m[0]===key?'on':'')+'" data-a="cyrkm" data-v="'+m[0]+'">'+m[1]+'</button>'}).join('')+'</div>'
   +'<div class="cyg"><div class="cys"><small>ترتيبك</small><b>'+(mi>=0?'#'+(mi+1):'—')+'</b></div><div class="cys"><small>مرحلتك</small><b style="direction:rtl">'+T[S.lv].n+'</b></div></div>'
   +(L.slice(0,30).map(function(x,i){var v=key==='lv'?T[Math.min(5,x.lv||0)].n:key==='done'?cf(x.done)+' صفقة':cf(x[key])+' د.ع';
