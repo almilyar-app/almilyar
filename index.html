@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><script>(function(){var V="1796823462";try{fetch("version.json?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var u=new URL(location.href);if(u.searchParams.get("v")===j.v)return;u.searchParams.set("v",j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
+<head><script>(function(){var V="1796823656";try{fetch("version.json?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var u=new URL(location.href);if(u.searchParams.get("v")===j.v)return;u.searchParams.set("v",j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
 <meta charset="utf-8">
 <title>المليار</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1482,6 +1482,22 @@ function shopArt(S,name){
  g+='<rect x="0" y="206" width="400" height="16" fill="'+(N?'#8e7f6e':'#e9d8bc')+'"/>'+Array.from({length:14}).map(function(_,i){return '<line x1="'+(i*30)+'" y1="206" x2="'+(i*30-5)+'" y2="222" stroke="'+(N?'#7a6c5d':'#d6c09c')+'" stroke-width=".7"/>'}).join('')
   +'<rect x="0" y="221" width="400" height="3" fill="'+(N?'#6e6052':'#c7ad84')+'"/><rect x="0" y="224" width="400" height="26" fill="'+(N?'#3a3030':'#7d6a5a')+'"/>'
   +[0,1,2,3,4,5,6,7].map(function(i){return '<rect x="'+(i*52+10)+'" y="236" width="26" height="2.4" rx="1.2" fill="'+(N?'#8e7f6e':'#e9d8bc')+'" opacity=".7"/>'}).join('');
+ // ما عنده صفقة: أرض فارغة بس
+ if(!S.deals){
+  g+='<path d="M70 206 L70 150 L330 150 L330 206Z" fill="'+(N?'#5c4a38':'#a8875e')+'"/><path d="M70 150 L330 150 L330 158 L70 158Z" fill="'+(N?'#4c3c2c':'#8f7049')+'" opacity=".6"/>'
+   +[[96,176,9],[150,190,6],[232,172,7],[290,192,10],[120,198,5],[270,164,5]].map(function(r){return '<ellipse cx="'+r[0]+'" cy="'+r[1]+'" rx="'+r[2]+'" ry="'+(r[2]*.45)+'" fill="'+(N?'#4c3c2c':'#93734c')+'"/>'}).join('')
+   +'<path d="M250 206 L268 190 L292 196 L304 206Z" fill="'+(N?'#6a5642':'#b99a6e')+'"/><path d="M84 206 L94 196 L108 206Z" fill="'+(N?'#6a5642':'#b99a6e')+'"/>'
+   +Array.from({length:14}).map(function(_,i){var x=70+i*20;return '<rect x="'+(x-1.5)+'" y="136" width="3" height="24" rx="1" fill="#7a4a26"/>'}).join('')
+   +'<rect x="70" y="140" width="260" height="2.4" fill="#8a5a32"/><rect x="70" y="150" width="260" height="2.4" fill="#8a5a32"/>'
+   +'<g><path d="M118 206 L124 190 L130 206Z" fill="#e8743b"/><rect x="121" y="196" width="6" height="2" fill="#fff"/><path d="M276 206 L282 190 L288 206Z" fill="#e8743b"/><rect x="279" y="196" width="6" height="2" fill="#fff"/></g>'
+   +palm(46,152,0)+palm(354,152,-1.5);
+  if(N)g+='<rect width="400" height="250" fill="#0b1030" opacity=".35"/>';
+  g+=''
+   +'<rect x="198" y="100" width="4" height="52" fill="#5a341a"/><rect x="140" y="88" width="120" height="34" rx="5" fill="#3a2414" stroke="url(#bgold)" stroke-width="1.6"'+(N?' filter="url(#bgw)"':'')+'/>'
+   +'<text x="200" y="102" text-anchor="middle" direction="rtl" font-family="Tajawal,Tahoma" font-weight="700" font-size="7.5" fill="#cdbb9f">أرض محجوزة باسم</text>'
+   +'<text x="200" y="116" text-anchor="middle" direction="rtl" font-family="Tajawal,Tahoma" font-weight="900" font-size="'+Math.min(12,fs).toFixed(1)+'" fill="url(#bgold)">'+nm+'</text>'
+;
+  return '<svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" class="shop'+(N?' night':'')+'">'+g+'</svg>'}
  // المبنى
  g+='<rect x="62" y="12" width="276" height="196" fill="url(#bwall)"/><rect x="58" y="8" width="284" height="7" rx="1.5" fill="url(#bwood)"/><rect x="58" y="14.5" width="284" height="1.4" fill="#e8b94a"/>'
   +'<rect x="62" y="70" width="276" height="7" fill="url(#bwood)"/><rect x="62" y="76" width="276" height="1.2" fill="#e8b94a"/>'
