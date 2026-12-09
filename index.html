@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><script>(function(){var V="1796823272";try{fetch("version.json?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var u=new URL(location.href);if(u.searchParams.get("v")===j.v)return;u.searchParams.set("v",j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
+<head><script>(function(){var V="1796823462";try{fetch("version.json?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var u=new URL(location.href);if(u.searchParams.get("v")===j.v)return;u.searchParams.set("v",j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
 <meta charset="utf-8">
 <title>المليار</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1460,7 +1460,7 @@ function shopArt(S,name){
  var lantern=function(x,y){return '<g class="lsw" style="transform-origin:'+x+'px '+(y-6)+'px"><line x1="'+x+'" y1="'+(y-6)+'" x2="'+x+'" y2="'+y+'" stroke="#6b4a2c" stroke-width=".8"/><path d="M'+(x-4)+' '+(y+2)+' L'+(x+4)+' '+(y+2)+' L'+(x+5.5)+' '+(y+12)+' L'+x+' '+(y+16)+' L'+(x-5.5)+' '+(y+12)+'Z" fill="'+(N?'#ffcf6b':'#e9c37a')+'" stroke="#8a5a2c" stroke-width=".8"'+(N?' filter="url(#bgw)"':'')+'/><path d="M'+(x-3)+' '+y+' L'+(x+3)+' '+y+' L'+(x+4)+' '+(y+2)+' L'+(x-4)+' '+(y+2)+'Z" fill="#8a5a2c"/><line x1="'+x+'" y1="'+(y+2)+'" x2="'+x+'" y2="'+(y+15)+'" stroke="#8a5a2c" stroke-width=".5"/>'+(N?'<circle cx="'+x+'" cy="'+(y+8)+'" r="16" fill="url(#bglo)" class="lamp"/>':'')+'</g>'};
  var car=function(x,c,isNew){return '<g class="'+(isNew?'drive':'')+'"><g transform="translate('+x+',227)"><ellipse cx="22" cy="16" rx="24" ry="2.4" fill="rgba(0,0,0,.25)"/><path d="M2 11 Q2 6 8 5.5 L14 1 Q16 0 20 0 L30 0 Q34 0 37 3.5 L41 5.5 Q46 6.5 46 11 L46 14 L2 14Z" fill="'+c+'"/><path d="M15 2 L22 2 L22 6 L11 6Z M24 2 L30 2 Q33 2 35 6 L24 6Z" fill="'+(N?'#ffe2a0':'#cfeaf5')+'"/><circle cx="12" cy="14" r="3.8" fill="#2a1d16"/><circle cx="36" cy="14" r="3.8" fill="#2a1d16"/><circle cx="12" cy="14" r="1.4" fill="#bbb"/><circle cx="36" cy="14" r="1.4" fill="#bbb"/><rect x="43" y="8" width="3" height="2.4" rx="1" fill="#fff1b0"/>'+(N?'<path d="M46 9 L66 5 L66 15Z" fill="#ffe2a0" opacity=".3"/>':'')+'</g></g>'};
  var g='<defs>'
-  +'<linearGradient id="bsky" x1="0" y1="0" x2="0" y2="1">'+(N?'<stop offset="0" stop-color="#0d1230"/><stop offset="1" stop-color="#33264f"/>':'<stop offset="0" stop-color="#f4c98e"/><stop offset="1" stop-color="#fcefdc"/>')+'</linearGradient>'
+  +'<linearGradient id="bsky" x1="0" y1="0" x2="0" y2="1">'+(N?'<stop offset="0" stop-color="#0d1230"/><stop offset="1" stop-color="#33264f"/>':'<stop offset="0" stop-color="#1e1109"/><stop offset=".6" stop-color="#3f2716"/><stop offset="1" stop-color="#6b4528"/>')+'</linearGradient>'
   +'<linearGradient id="bwall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3e3c6"/><stop offset="1" stop-color="#e6cfa6"/></linearGradient>'
   +'<linearGradient id="bwood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a4a26"/><stop offset="1" stop-color="#4f2e17"/></linearGradient>'
   +'<linearGradient id="bgold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0bf"/><stop offset=".5" stop-color="#e8b94a"/><stop offset="1" stop-color="#a8742a"/></linearGradient>'
@@ -1474,8 +1474,8 @@ function shopArt(S,name){
  // السماء والأفق
  g+='<rect width="400" height="250" fill="url(#bsky)"/>';
  if(N)g+='<circle cx="350" cy="30" r="11" fill="#fff4d0"/><circle cx="345" cy="27" r="11" fill="#211d45"/>'+[[24,18],[66,38],[118,10],[290,14],[386,50],[248,6],[150,28],[28,60],[320,58]].map(function(s,i){return '<circle class="tw" style="animation-delay:'+(i*.45)+'s" cx="'+s[0]+'" cy="'+s[1]+'" r="'+(i%3?.8:1.2)+'" fill="#fff"/>'}).join('');
- else g+='<circle cx="350" cy="34" r="26" fill="url(#bsun)"/><g class="cl" opacity=".9"><ellipse cx="40" cy="30" rx="20" ry="6" fill="#fff"/><ellipse cx="52" cy="26" rx="11" ry="6" fill="#fff"/></g><g class="cl2" opacity=".7"><ellipse cx="0" cy="54" rx="16" ry="5" fill="#fff"/></g>';
- var sk=N?'#2a2445':'#e6c594',sk2=N?'#221d3b':'#dbb47f';
+ else g+='<circle cx="350" cy="34" r="26" fill="url(#bsun)"/><g class="cl" opacity=".16"><ellipse cx="40" cy="30" rx="20" ry="6" fill="#fff"/><ellipse cx="52" cy="26" rx="11" ry="6" fill="#fff"/></g><g class="cl2" opacity=".12"><ellipse cx="0" cy="54" rx="16" ry="5" fill="#fff"/></g>';
+ var sk=N?'#2a2445':'#5a3b24',sk2=N?'#221d3b':'#4a2f1c';
  g+='<path d="M0 150 V112 H14 V98 Q22 84 30 98 V112 H44 V104 H56 V150Z" fill="'+sk+'"/><rect x="34" y="78" width="5" height="34" fill="'+sk2+'"/><path d="M32 78 Q36.5 68 41 78Z" fill="'+sk2+'"/>'
   +'<path d="M344 150 V108 H356 V96 Q372 74 388 96 V108 H400 V150Z" fill="'+sk+'"/><rect x="390" y="84" width="5" height="30" fill="'+sk2+'"/>';
  // الرصيف والشارع
@@ -1540,7 +1540,7 @@ function rCity(){var s=$c('city');if(!s||!s.classList.contains('on'))return;var 
  var sn=(MYC&&MYC.sn)||defName(),nx=T[S.lv+1],prog='';
  if(nx){var ok=S.cap>=nx.c,pp=Math.min(1,S.cap/nx.c);
   prog='<div class="cypb"><div class="cyq">للترقية إلى «'+nx.n+'» تحتاج:</div><div class="cyrq'+(ok?' ok':'')+'"><span class="ck">'+(ok?'✓':'')+'</span><div><b>استثمارات بقيمة '+cf(nx.c)+' د.ع</b><small>عندك '+cf(S.cap)+' · باقيلك '+cf(Math.max(0,nx.c-S.cap))+' د.ع</small><div class="bar"><i style="width:'+Math.round(pp*100)+'%"></i></div></div></div></div>'}
- else prog='<div class="cypb"><small><span>🏆 وصلت لأعلى مرحلة</span><span>100%</span></small><div class="bar"><i style="width:100%"></i></div></div>';
+ else prog='<div class="cypb"><div class="cyq">🏆 وصلت لأعلى مرحلة</div><div class="cyrq ok"><span class="ck">👑</span><div><b>سحوباتك بدون عمولة</b><small>ميزة خاصة لأصحاب المراكز التجارية المتكاملة</small></div></div></div>';
  var L=S.L.filter(function(x){return x.k===CTAB}),tabs=[['ph','📱 الهواتف',S.ph],['car','🚗 السيارات',S.car]];if(S.bal)tabs.push(['bal','💳 الأرصدة',S.bal]);
  s.innerHTML='<div class="cyt"><h2>مركز الاستثمار</h2><small>MILYAR CITY</small></div>'
   +'<div class="cyh">'+(CFG.img&&CFG.img[S.lv]?art(S.lv,sn):shopArt(S,sn))+'<div class="cyhi">'
@@ -1556,7 +1556,7 @@ function rCity(){var s=$c('city');if(!s||!s.classList.contains('on'))return;var 
   +'<div class="cychips">'+tabs.map(function(t){return '<button class="'+(CTAB===t[0]?'on':'')+'" data-a="cytab" data-v="'+t[0]+'">'+t[1]+' ('+t[2]+')</button>'}).join('')+'</div>'
   +(L.length?L.map(pcard).join(''):'<div class="cyemp">'+(S.deals?'ما عندك منتجات بهذا القسم بعد.':'محلك لسا أرض فارغة 🏗️<br>اشترِ أول صفقة (هاتف أو سيارة) وراح تنضاف هنا تلقائياً ويتحول أرضك لمحل.')+'<br><button class="cybtn" data-a="go" data-v="inv">تصفح الصفقات</button></div>')
   +'<div class="cyh3">مراحل التطوير</div>'
-  +T.map(function(t,i){var ok=i<=S.lv;return '<div class="cystg'+(ok?' ok':'')+(i===S.lv?' cur':'')+'"><span class="n">'+(i+1)+'</span><div><b>'+t.n+'</b><small>'+(i===0?'نقطة البداية':i===1?'أول صفقة (هاتف أو سيارة)':'استثمارات بقيمة '+cf(t.c)+' د.ع')+'</small></div><span class="lk">'+(ok?'✅':'🔒')+'</span></div>'}).join('');
+  +T.map(function(t,i){var ok=i<=S.lv;return '<div class="cystg'+(ok?' ok':'')+(i===S.lv?' cur':'')+'"><span class="n">'+(i+1)+'</span><div><b>'+t.n+'</b><small>'+(i===0?'نقطة البداية':i===1?'أول صفقة (هاتف أو سيارة)':'استثمارات بقيمة '+cf(t.c)+' د.ع'+(i===T.length-1?' · 👑 سحب بدون عمولة':''))+'</small></div><span class="lk">'+(ok?'✅':'🔒')+'</span></div>'}).join('');
 }
 var RKMS=[['cap','حجم النشاط'],['done','العمليات المكتملة'],['prof','الأرباح المحققة'],['lv','مستوى التطوير']];
 function rRank(s,S){var key=RKM,L=ALL.filter(function(x){return (x.deals||0)>0}).slice().sort(function(a,b){return (b[key]||0)-(a[key]||0)||(b.cap||0)-(a.cap||0)}),mi=CU?L.findIndex(function(x){return x.uid===CU.uid}):-1,T=stg();
@@ -1584,6 +1584,11 @@ async function sync(){if(!CU||CBAN||!CNAME)return;var S=stats(),o={uid:CU.uid,n:
 var LN=isNight();setInterval(function(){if(isNight()!==LN){LN=isNight();rCity()}},60000);
 setInterval(function(){var sig=JSON.stringify(own().map(function(o){return [o.id,o.paid,o.fin,(o.adds||[]).length]}));if(sig!==lastSig){lastSig=sig;rCity();sync()}else if(CNAME&&!lastW)sync()},2500);
 
+/* ---------- ميزة المستوى الأخير: سحب بدون عمولة ---------- */
+function isVip(){try{var S=stats();return S.lv>=S.T.length-1}catch(e){return false}}
+window.cyVip=isVip;
+(function(){var _wn=window.wnet;if(_wn)window.wnet=wnet=function(a){return isVip()?[0,a]:_wn(a)};
+ var _rw=window.rw;if(_rw)window.rw=rw=function(){var r=_rw.apply(this,arguments);try{if(isVip()&&$c('wfee'))$c('wfee').textContent='0 د.ع (معفى 👑 المستوى الأخير)'}catch(e){}return r}})();
 /* ---------- الأزرار ---------- */
 var A=window.A;
 A.cyedit=function(){EDIT=true;rCity();setTimeout(function(){var i=$c('cysn');if(i)i.focus()},50)};
