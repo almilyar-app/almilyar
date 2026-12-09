@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><script>(function(){var V="1796822475";try{fetch("version.json?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var u=new URL(location.href);if(u.searchParams.get("v")===j.v)return;u.searchParams.set("v",j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><title>المليار – لوحة الإدارة</title>
+<html lang="ar" dir="rtl"><head><script>(function(){var V="1796822927";try{fetch("version.json?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var u=new URL(location.href);if(u.searchParams.get("v")===j.v)return;u.searchParams.set("v",j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><title>المليار – لوحة الإدارة</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--g:#e8c46b;--g2:#f6dd9a;--tx:#f6e8c8;--mut:#cdbb9f;--bd:rgba(216,178,90,.38);--ok:#8fdc7f;--wt:#e8b94a;--bad:#e58a7b}
@@ -623,7 +623,7 @@ var _rsAW=rSet;rSet=function(){_rsAW();var on=SET.awOn!==false,A_=AWU||{},n=Obje
 /* ===== مركز الاستثمار · MILYAR CITY ===== */
 var CYS=[{n:'أرض فارغة',d:0,c:0},{n:'محل صغير',d:1,c:0},{n:'محل تجاري متطور',d:3,c:2000000},{n:'معرض هواتف',d:5,c:5000000},{n:'معرض سيارات',d:8,c:10000000},{n:'مركز تجاري متكامل',d:12,c:25000000}];
 var CYC={on:true,lv:null,img:{}},CITIES=[],cyUn=[],cyOn=false,CYIMG={};
-function cyStg(){var L=CYC.lv||[];return CYS.map(function(s,i){var x=L[i]||{};return {n:s.n,d:x.d!=null?+x.d:s.d,c:x.c!=null?+x.c:s.c}})}
+function cyStg(){var L=CYC.lv||[];return CYS.map(function(s,i){var x=L[i]||{},c=x.c!=null?+x.c:s.c;return {n:s.n,c:i?Math.max(1,c):0}})}
 setInterval(function(){
  if(ADMIN&&!cyOn){cyOn=true;
   cyUn.push(onSnapshot(doc(db,'config','city'),function(s){var d=s.data()||{};CYC={on:d.on!==false,lv:d.lv||null,img:d.img||{}};rra()},function(e){}));
@@ -631,15 +631,15 @@ setInterval(function(){
  else if(!ADMIN&&cyOn){cyUn.forEach(function(f){try{f()}catch(e){}});cyUn=[];cyOn=false;CITIES=[]}},1500);
 // الحساب من الصفقات الحقيقية (للتحقق من صحة بيانات كل مركز)
 function cyReal(uid){var L=SUBS.filter(function(x){return x.uid===uid}),cap=0,done=0;L.forEach(function(x){cap+=(+x.price||0)+(x.adds||[]).reduce(function(a,y){return a+(+y.a||0)},0);if(x.fin)done++});
- var T=cyStg(),lv=0;T.forEach(function(t,i){if(L.length>=t.d&&cap>=t.c)lv=i});return {deals:L.length,cap:cap,done:done,lv:lv}}
+ var T=cyStg(),lv=0;T.forEach(function(t,i){if(cap>=t.c)lv=i});return {deals:L.length,cap:cap,done:done,lv:lv}}
 var _rhC=rHome;rHome=function(){_rhC();var p=$('p_home');if(!p)return;var d=document.createElement('div');
  d.innerHTML='<div class="h3">مركز الاستثمار</div><div class="card"><div class="row"><div class="ic">🏙️</div><div class="sp"><b>إظهار مركز الاستثمار بالتطبيق</b><div class="sub">'+(CYC.on?'ظاهر للمستخدمين بجنب المتجر':'مخفي عن المستخدمين')+'</div></div><button class="sw'+(CYC.on?' on':'')+'" data-a="cytg"><i></i></button></div></div>';
  p.appendChild(d)};
 var _rsC=rSet;rSet=function(){_rsC();var p=$('p_set');if(!p)return;var T=cyStg();
  var h='<div class="h3">مركز الاستثمار</div><div class="card"><div class="row"><div class="ic">🏙️</div><div class="sp"><b>إظهار مركز الاستثمار بالتطبيق</b><div class="sub">'+(CYC.on?'ظاهر للمستخدمين بجنب المتجر':'مخفي عن المستخدمين')+'</div></div><button class="sw'+(CYC.on?' on':'')+'" data-a="cytg"><i></i></button></div><div class="sub" style="margin-top:8px;line-height:1.7">كل مستخدم يبدأ بأرض فارغة، وصفقاته الحقيقية (هواتف، سيارات، أرصدة) تنضاف لمحله تلقائياً. الأرباح المحققة = اللي استلمه فوق رأس ماله، والأقساط المتبقية ما تنحسب أرباح.</div></div>';
- h+='<div class="h3">مراحل التطوير</div><div class="card"><div class="sub" style="margin-bottom:6px;line-height:1.7">المرحلة تنفتح لما يوصل المستخدم لعدد الصفقات <b>و</b> رأس المال المطلوب. الصورة اختيارية: إذا رفعت صورة تظهر بدل الرسمة.</div>'
+ h+='<div class="h3">مراحل التطوير</div><div class="card"><div class="sub" style="margin-bottom:6px;line-height:1.7">المرحلة تعتمد على مجموع مبالغ استثمارات المستخدم بالصفقات (مو الإيداعات). الصورة اختيارية: إذا رفعت صورة تظهر بدل الرسمة.</div>'
   +T.map(function(t,i){var im=CYIMG[i]!=null?CYIMG[i]:(CYC.img[i]||'');return '<div style="border-top:1px solid rgba(216,178,90,.2);padding-top:8px;margin-top:8px"><b>'+(i+1)+'. '+t.n+'</b>'
-   +(i?'<div class="g2"><div><label class="fl">أقل عدد صفقات</label><input id="cyd'+i+'" type="number" min="0" value="'+t.d+'"></div><div><label class="fl">أقل رأس مال (د.ع)</label><input id="cyc'+i+'" type="number" min="0" value="'+t.c+'"></div></div>':'<div class="sub">نقطة البداية لكل مستخدم</div>')
+   +(i>1?'<label class="fl">أقل مبلغ استثمارات (د.ع)</label><input id="cyc'+i+'" type="number" min="1" value="'+t.c+'">':'<div class="sub">'+(i?'تنفتح بأول صفقة':'نقطة البداية لكل مستخدم')+'</div>')
    +'<div class="acts" style="margin-top:6px;align-items:center">'+(im?'<img src="'+im+'" style="width:64px;height:40px;object-fit:cover;border-radius:8px;border:1px solid rgba(216,178,90,.4)">':'')
    +'<label class="btn s g" style="cursor:pointer">'+(im?'تغيير الصورة':'رفع صورة')+'<input type="file" accept="image/*" style="display:none" onchange="A.cyimg(this,'+i+')"></label>'+(im?'<button class="btn s r" data-a="cyimx" data-v="'+i+'">حذف الصورة</button>':'')+'</div></div>'}).join('')
   +'<button class="btn" style="margin-top:12px" data-a="cylv">حفظ المراحل والتصاميم</button></div>';
@@ -653,7 +653,7 @@ var _rsC=rSet;rSet=function(){_rsC();var p=$('p_set');if(!p)return;var T=cyStg()
 A.cytg=function(){save(function(){return setDoc(doc(db,'config','city'),{on:!CYC.on},{merge:true})},CYC.on?'تم إخفاء مركز الاستثمار':'مركز الاستثمار ظاهر للمستخدمين')};
 A.cyimg=function(inp,i){var f=inp.files&&inp.files[0];if(!f)return;var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){var W=720,H=440,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d'),k=Math.max(W/im.width,H/im.height),w=im.width*k,h=im.height*k;x.drawImage(im,(W-w)/2,(H-h)/2,w,h);CYIMG[i]=c.toDataURL('image/jpeg',.7);rra();toast('اضغط «حفظ المراحل والتصاميم» حتى تنحفظ')};im.src=fr.result};fr.readAsDataURL(f)};
 A.cyimx=function(i){CYIMG[i]='';rra()};
-A.cylv=function(){var lv=[0,1,2,3,4,5].map(function(i){return i?{d:Math.max(0,+(($('cyd'+i)||{}).value)||0),c:Math.max(0,+(($('cyc'+i)||{}).value)||0)}:{d:0,c:0}}),img={};
+A.cylv=function(){var lv=[0,1,2,3,4,5].map(function(i){return i>1?{c:Math.max(1,+(($('cyc'+i)||{}).value)||1)}:{c:i}}),img={};
  for(var i=0;i<6;i++){var v=CYIMG[i]!=null?CYIMG[i]:(CYC.img[i]||'');if(v)img[i]=v}
  save(async function(){await setDoc(doc(db,'config','city'),{on:CYC.on,lv:lv,img:img});CYIMG={};log('تعديل مراحل مركز الاستثمار')},'تم حفظ المراحل والتصاميم ✅')};
 /* ===== تقسيم الإعدادات إلى أقسام ===== */
