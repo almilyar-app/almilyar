@@ -396,6 +396,22 @@ A.uadd=function(v){var r=v.split(':'),u=USERS.find(function(x){return x.id===r[0
  save(async function(){var b=writeBatch(db);b.update(doc(db,'users',u.id),{balance:increment(n*sg)});b.set(doc(collection(db,'txs')),{uid:u.id,t:sg===1?'dep':'wd',n:sg===1?'إضافة رصيد من الإدارة':'خصم رصيد من الإدارة',a:(sg===1?'+':'-')+fmt(n),s:'ok',l:sg===1?'مقبول':'مكتمل',ts:new Date()});nt(b,u.id,sg===1?'انضاف رصيد لحسابك 💰':'تم خصم رصيد من حسابك',(sg===1?'انضاف ':'انخصم ')+fmt(n)+' د.ع من قبل الإدارة');await b.commit();closeS();log((sg===1?'إضافة ':'خصم ')+fmt(n)+' '+(sg===1?'إلى':'من')+' رصيد '+u.n)},'تم التعديل ✅')};
 A.uban=function(v){var u=USERS.find(function(x){return x.id===v});save(async function(){await updateDoc(doc(db,'users',v),{ban:!u.ban});closeS();log((u.ban?'إلغاء حظر ':'حظر ')+u.n)},u.ban?'تم إلغاء الحظر':'تم الحظر')};
 var _uo=A.uopen;A.uopen=function(v){_uo(v);var u=USERS.find(function(x){return x.id===v});if(u&&u.mid){var k=document.querySelector('#sh .kv b');}};
+/* ===== تعيين كلمة سر جديدة لمستخدم (بدون القديمة) — عبر خدمة server/reset-worker.js ===== */
+var _uoPw=A.uopen;A.uopen=function(v){_uoPw(v);var sh=$('sh');if(!sh)return;var b=document.createElement('button');b.className='btn s g';b.style.marginTop='8px';b.setAttribute('data-a','upw');b.setAttribute('data-v',v);b.textContent='🔑 تعيين كلمة سر جديدة';sh.appendChild(b)};
+function rndPw(){var a=new Uint32Array(1);crypto.getRandomValues(a);return 'Milyar'+(1000+a[0]%9000)}
+A.upw=async function(v){var u=USERS.find(function(x){return x.id===v});if(!u)return;var url='';try{var c=await getDoc(doc(db,'config','reset'));url=(c.data()||{}).url||''}catch(e){}
+ sheet('<h3>كلمة سر جديدة</h3><div class="sub" style="margin-bottom:8px">'+esc(u.n)+(u.ph?' · <bdi dir="ltr">'+esc(u.ph)+'</bdi>':'')+'</div><label class="fl">كلمة السر الجديدة</label><input id="npw" dir="ltr" autocomplete="off" value="'+rndPw()+'"><div class="sub" style="margin-top:6px">ما تحتاج كلمة السر القديمة. بعد التعيين انسخها ودزها للمستخدم.</div>'
+  +'<label class="fl">رابط خدمة التعيين</label><input id="rurl" dir="ltr" placeholder="https://xxxx.workers.dev" value="'+esc(url)+'">'
+  +'<div class="acts"><button class="btn s" data-a="upw2" data-v="'+v+'">تعيين كلمة السر</button><button class="btn s g" data-a="closeS">إلغاء</button></div>')};
+A.closeS=A.closeS||function(){closeS()};
+A.upw2=function(v){var u=USERS.find(function(x){return x.id===v}),pw=($('npw').value||'').trim(),url=($('rurl').value||'').trim().replace(/\/+$/,'');
+ if(pw.length<6)return toast('كلمة السر لازم 6 أحرف أو أكثر');if(!/^https:\/\/[^\s]+$/.test(url))return toast('اكتب رابط خدمة التعيين');
+ save(async function(){var t=await auth.currentUser.getIdToken();var r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+t},body:JSON.stringify({uid:v,password:pw})});var d=await r.json().catch(function(){return {}});
+  if(!r.ok||!d.ok){var M={not_admin:'حسابك مو أدمن',bad_token:'سجّل دخول من جديد',weak_password:'كلمة السر ضعيفة',USER_NOT_FOUND:'المستخدم غير موجود',server_key:'مفتاح الخدمة غير مضبوط (SA_JSON)'};toast(M[d.error]||('فشل التعيين: '+(d.error||r.status)));return}
+  setDoc(doc(db,'config','reset'),{url:url},{merge:true}).catch(function(){});log('تعيين كلمة سر جديدة لـ '+(u?u.n:v));
+  sheet('<h3>تم ✅</h3><div class="sub">كلمة السر الجديدة لـ '+esc(u?u.n:'')+'</div><div class="card" style="padding:14px;text-align:center;font-size:20px;font-weight:700" dir="ltr">'+esc(pw)+'</div><div class="acts"><button class="btn s" data-a="cpw" data-v="'+esc(pw)+'">نسخ</button><button class="btn s g" data-a="closeS">إغلاق</button></div><div class="sub" style="margin-top:6px">دزها للمستخدم وخليه يغيّرها من داخل التطبيق.</div>')},null)};
+A.cpw=function(v){try{navigator.clipboard.writeText(v).then(function(){toast('تم النسخ ✅')},function(){toast(v)})}catch(e){toast(v)}};
+
 
 /* ===== المحتوى ===== */
 A.apk2=function(){var n=$('xn').value.trim(),p=+$('xp').value,i=+$('xi').value,d=+$('xd').value;if(!n||!p||!i||!d)return toast('أكمل الحقول');if(i<=p)return toast('سعر التقسيط لازم يكون أكبر من رأس المال');var r=(i-p)/p*100;if(r<10||r>60)return toast('الربح لكل 100 ألف لازم بين 10 و60 ألف (هسه '+r.toFixed(1)+')');
