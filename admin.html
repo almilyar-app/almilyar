@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><script>(function(){var V="1796825453";try{fetch("version.json?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var u=new URL(location.href);if(u.searchParams.get("v")===j.v)return;u.searchParams.set("v",j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><title>المليار – لوحة الإدارة</title>
+<html lang="ar" dir="rtl"><head><script>(function(){var V="1797282714";try{fetch("version.json?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var u=new URL(location.href);if(u.searchParams.get("v")===j.v)return;u.searchParams.set("v",j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><title>المليار – لوحة الإدارة</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--g:#e8c46b;--g2:#f6dd9a;--tx:#f6e8c8;--mut:#cdbb9f;--bd:rgba(216,178,90,.38);--ok:#8fdc7f;--wt:#e8b94a;--bad:#e58a7b}
@@ -906,4 +906,41 @@ A.pinchg=function(){closeS&&closeS();pinShow('set')};
 /* تذكّر بريد الأدمن على هذا الجهاز */
 (function(){try{var e=localStorage.getItem('adm_em');if(e&&$('lu')&&!$('lu').value)$('lu').value=e}catch(x){}})();
 var _liEM=A.login;A.login=async function(){var e=($('lu').value||'').trim();await _liEM.apply(this,arguments);if(ADMIN||auth.currentUser){try{localStorage.setItem('adm_em',e)}catch(x){}}};
+
+/* ===== قسم المستثمرين والحصيلة ===== */
+var INVF='act',INVQ='',INVS='due';
+(function(){var w=$('p_set');if(w&&!$('p_inv')){var s=document.createElement('section');s.className='page';s.id='p_inv';w.parentNode.insertBefore(s,w.nextSibling)}})();
+function invRow(o){var m=AM_(o),iv=o.days/m,st=new Date(o.start.getTime()+SET.delay*864e5),done=o.fin||o.paid>=m,k=Math.min(o.paid+1,m),due=done?null:new Date(st.getTime()+k*iv*864e5),amt=o.price+(o.adds||[]).reduce(function(t,x){return t+(+x.a||0)},0),mo=aInst(o,k),rem=0;
+ if(!done)for(var j=o.paid+1;j<=m;j++)rem+=aInst(o,j);
+ var t0=new Date();t0.setHours(0,0,0,0);var dl=null;if(due){var d0=new Date(due);d0.setHours(0,0,0,0);dl=Math.round((d0-t0)/864e5)}
+ return {o:o,m:m,k:k,iv:iv,done:done,due:due,dl:dl,amt:amt,mo:done?0:mo,day:done?0:mo/iv,paid:aRecv(o,Math.min(o.paid,m)),rem:rem,end:new Date(st.getTime()+o.days*864e5)}}
+function invData(){var L=[];USERS.forEach(function(u){var R=(u.inv||[]).map(invRow).filter(function(r){return INVF==='all'||!r.done});if(!R.length)return;
+ var s={u:u,R:R,amt:0,mo:0,day:0,paid:0,rem:0,nx:null,dl:null};R.forEach(function(r){s.amt+=r.amt;s.mo+=r.mo;s.day+=r.day;s.paid+=r.paid;s.rem+=r.rem;if(r.due&&(!s.nx||r.due<s.nx)){s.nx=r.due;s.dl=r.dl}});L.push(s)});
+ var S={due:function(a,b){return (a.nx?a.nx.getTime():9e15)-(b.nx?b.nx.getTime():9e15)},amt:function(a,b){return b.amt-a.amt},nm:function(a,b){return a.u.n.localeCompare(b.u.n,'ar')}};return L.sort(S[INVS]||S.due)}
+function invTot(L){var t={n:L.length,d:0,amt:0,mo:0,day:0,paid:0,rem:0,dueNow:0};L.forEach(function(s){t.d+=s.R.length;t.amt+=s.amt;t.mo+=s.mo;t.day+=s.day;t.paid+=s.paid;t.rem+=s.rem;s.R.forEach(function(r){if(r.dl!==null&&r.dl<=0)t.dueNow+=r.mo})});return t}
+function invSeg(k,cur,opts){return '<div class="seg" style="margin-bottom:8px">'+opts.map(function(x){return '<button class="'+(cur===x[0]?'on':'')+'" data-a="'+k+'" data-v="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>'}
+function rInv(){var p=$('p_inv');if(!p)return;var L=invData(),t=invTot(L);
+ if(!$('invq')){p.innerHTML='<div class="lnk" data-a="go" data-v="home" style="padding:9px 14px"><span class="ch" style="transform:scaleX(-1)">‹</span><div class="sp"><b>رجوع للرئيسية</b></div></div><div id="invt"></div><div id="invc"></div><input id="invq" type="search" placeholder="🔍 ابحث باسم المستثمر أو رقمه" style="margin-bottom:10px"><div id="invl"></div>'}
+ $('invt').innerHTML='<div class="card" style="background:linear-gradient(160deg,#5a3a1a,#2a180b);border-color:var(--g2);text-align:center;padding:16px 14px"><div class="sub" style="color:var(--g2)">💰 الحصيلة · '+(INVF==='all'?'كل الصفقات':'الصفقات الفعّالة')+'</div><div style="font-size:26px;font-weight:900;color:var(--g2);margin:6px 0 2px">'+fmt(t.mo)+' <small style="font-size:13px">د.ع</small></div><div class="sub">مجموع اللي تدفعه شهرياً</div></div>'
+ +'<div class="g2" style="margin-bottom:12px"><div class="st"><b>'+t.n+'</b><small>مستثمر</small></div><div class="st"><b>'+t.d+'</b><small>صفقة</small></div><div class="st"><b>'+fmt(t.amt)+'</b><small>مجموع الاستثمارات (د.ع)</small></div><div class="st"><b>'+fmt(t.day)+'</b><small>تطلّع يومياً (د.ع)</small></div><div class="st"><b>'+fmt(t.paid)+'</b><small>دفعتلهم لحد الآن</small></div><div class="st"><b style="color:#e0705f">'+fmt(t.rem)+'</b><small>باقي عليك تدفعه</small></div></div>'
+ +(t.dueNow?'<div class="card" style="border-color:#e0705f;padding:10px 14px;font-size:13.5px">⚠️ مستحق اليوم أو متأخر: <b style="color:#e0705f">'+fmt(t.dueNow)+' د.ع</b></div>':'')
+ +'<button class="btn s g" data-a="invcp" style="width:100%;margin-bottom:12px">📋 نسخ الحصيلة كنص</button>';
+ $('invc').innerHTML=invSeg('invf',INVF,[['act','الفعّالة'],['all','الكل مع المنتهية']])+invSeg('invs',INVS,[['due','أقرب موعد دفع'],['amt','أكبر مبلغ'],['nm','الاسم']]);
+ invList(L)}
+function invList(L){L=L||invData();var q=INVQ.trim();if(q)L=L.filter(function(s){return s.u.n.indexOf(q)>=0||(s.u.ph||'').indexOf(q)>=0||(s.u.mid||'').indexOf(q)>=0});
+ $('invl').innerHTML=L.map(function(s){return '<div class="card"><div class="row" data-a="uopen" data-v="'+s.u.id+'" style="cursor:pointer"><div class="av">'+esc(s.u.n.charAt(0))+'</div><div class="sp"><b>'+esc(s.u.n)+'</b><div class="sub"><bdi dir="ltr">'+esc(s.u.ph||'')+'</bdi>'+(s.R.length>1?' · '+s.R.length+' صفقات':'')+'</div></div>'+(s.dl!==null?dueLbl(s.dl):'<span class="chip ok">منتهية</span>')+'</div>'
+  +s.R.map(function(r){return '<div style="margin-top:10px;padding-top:8px;border-top:1px dashed rgba(216,178,90,.3)">'+(s.R.length>1?'<div style="font-weight:800;font-size:13.5px;color:var(--g2);margin-bottom:2px">'+esc(r.o.name||'صفقة')+'</div>':'<div class="sub" style="margin-bottom:2px">'+esc(r.o.name||'صفقة')+'</div>')
+   +kvs([['مبلغ الاستثمار',fmt(r.amt)+' د.ع'],['تاريخ الدفع الشهري',r.done?'<span class="chip ok">منتهية · '+dmy(r.end)+'</span>':dmy(r.due)+' <small class="sub">(كل '+Math.round(r.iv)+' يوم)</small>'],['تدفعله شهرياً',r.done?'—':'<span style="color:var(--g2)">'+fmt(r.mo)+' د.ع</span>'],['تطلّع يومياً',r.done?'—':fmt(r.day)+' د.ع'],['الأقساط',r.done?r.m+' من '+r.m+' ✓':'القسط '+r.k+' من '+r.m],['دفعتله لحد الآن',fmt(r.paid)+' د.ع'],['باقي عليك',fmt(r.rem)+' د.ع']])+'</div>'}).join('')
+  +(s.R.length>1?'<div style="margin-top:8px;padding:8px 10px;border-radius:14px;background:rgba(216,178,90,.1)">'+kvs([['مجموع استثماره',fmt(s.amt)+' د.ع'],['مجموع شهري','<span style="color:var(--g2)">'+fmt(s.mo)+' د.ع</span>'],['مجموع يومي',fmt(s.day)+' د.ع']])+'</div>':'')+'</div>'}).join('')||'<div class="emp">'+(q?'ماكو نتيجة للبحث':'ماكو مستثمرين بصفقات فعّالة')+'</div>'}
+A.invf=function(v){INVF=v;rInv()};A.invs=function(v){INVS=v;rInv()};
+A.invcp=function(){var L=invData(),t=invTot(L),d=new Date(),x='📊 حصيلة المستثمرين — المليار\n'+dmy(d)+'\n\n';
+ L.forEach(function(s,i){x+=(i+1)+'. '+s.u.n+'\n';s.R.forEach(function(r){x+='   • '+(r.o.name||'صفقة')+': استثمار '+fmt(r.amt)+(r.done?' (منتهية)':' | شهري '+fmt(r.mo)+' | يومي '+fmt(r.day)+' | الدفع '+dmy(r.due)+' | قسط '+r.k+'/'+r.m)+'\n'})});
+ x+='\n━━━━━━━━━━\nعدد المستثمرين: '+t.n+'\nعدد الصفقات: '+t.d+'\nمجموع الاستثمارات: '+fmt(t.amt)+' د.ع\nمجموع الشهري: '+fmt(t.mo)+' د.ع\nمجموع اليومي: '+fmt(t.day)+' د.ع\nالمدفوع لحد الآن: '+fmt(t.paid)+' د.ع\nالباقي عليك: '+fmt(t.rem)+' د.ع';
+ A.cpw(x)};
+document.addEventListener('input',function(e){if(e.target&&e.target.id==='invq'){INVQ=e.target.value||'';invList()}});
+var _goI=go;go=function(t){if(t!=='inv')return _goI(t);TAB='inv';[].forEach.call(document.querySelectorAll('.page'),function(s){s.classList.remove('on')});$('p_inv').classList.add('on');if($('sub'))$('sub').textContent='المستثمرون والحصيلة';rall();window.scrollTo(0,0)};
+var _raI=rall;rall=function(){_raI();if(TAB==='inv')try{rInv()}catch(e){}};
+var _rhI=rHome;rHome=function(){_rhI();var p=$('p_home');if(!p)return;var g=p.querySelector('.g2');if(!g)return;var L=invData(),t=invTot(L),d=document.createElement('div');
+ d.innerHTML='<div class="lnk" data-a="go" data-v="inv" style="margin-top:12px;border-color:var(--g2);background:linear-gradient(160deg,#5a3a1a,#2a180b)"><div class="ic">'+IC.usr+'</div><div class="sp"><b>📊 المستثمرون والحصيلة</b><small>'+t.n+' مستثمر · شهري '+fmt(t.mo)+' · يومي '+fmt(t.day)+' د.ع</small></div><span class="ch">‹</span></div>';
+ p.insertBefore(d,g.nextSibling)};
 </script></body></html>
