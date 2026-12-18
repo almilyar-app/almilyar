@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><script>(function(){var V="1797628668";try{fetch("version.json?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var u=new URL(location.href);if(u.searchParams.get("v")===j.v)return;u.searchParams.set("v",j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
+<head><script>(function(){var V="1797629008";try{fetch("version.json?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var u=new URL(location.href);if(u.searchParams.get("v")===j.v)return;u.searchParams.set("v",j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
 <meta charset="utf-8">
 <title>المليار</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1292,8 +1292,13 @@ function ofRend(){if(!U.uid){OFR=[];OFM2={}}
   if(w._h!==H){var sc=w.querySelector('.ofr'),x=sc?sc.scrollLeft:0;w._h=H;w.innerHTML=H;if(x&&(sc=w.querySelector('.ofr')))sc.scrollLeft=x}}
  var a=$('active'),m=$('ofmy');if(a&&!m){a.insertAdjacentHTML('afterend','<div id="ofmy"></div>');m=$('ofmy')}
  var MY=Object.keys(OFM2).map(function(k){return OFM2[k]}).filter(function(s){return s.s==='on'||Date.now()-tsm(s.done)<7*864e5}).sort(function(x,y){return tsm(y.start)-tsm(x.start)});
- if(m)m.innerHTML=MY.length?'<h2 class="st2">عروضك</h2>'+MY.map(function(s){var l=ofEnd(s)-Date.now();return '<div class="ir pk" data-a="ofm" data-v="'+s.oid+'"><div class="tx"><b>'+tke(s.n)+(ofQ(s)>1?' ×'+ofQ(s):'')+'</b><small>'+(s.s==='on'?(ofLg(s).length?'انتهت '+(ofQ(s)-ofRem(s))+' من '+ofQ(s)+' · ':'')+((l>0?'بانتظار البيع · باقي '+ofLeft(l):'انتهت المدة · بانتظار التسوية من الإدارة')):s.s==='sold'?'انباع · انضاف لرصيدك '+fmt(s.pay)+' د.ع':'رجع رأس مالك كامل')+'</small></div><div class="pc"><i class="ci i-chev"></i></div></div>'}).join(''):''}
+ if(m)m.innerHTML=MY.length?'<h2 class="st2">عروضك</h2>'+MY.map(function(s){var l=ofEnd(s)-Date.now();return '<div class="ir pk" data-a="ofm" data-v="'+s.oid+'"><div class="tx"><b>'+tke(s.n)+(ofQ(s)>1?' ×'+ofQ(s):'')+'</b><small>'+(s.s==='on'?(ofLg(s).length?'انتهت '+(ofQ(s)-ofRem(s))+' من '+ofQ(s)+' · ':'')+((l>0?OFST[ofSt(s)]+' · باقي '+ofLeft(l):'انتهت المدة · بانتظار التسوية من الإدارة')):s.s==='sold'?'انباع · انضاف لرصيدك '+fmt(s.pay)+' د.ع':'رجع رأس مالك كامل')+'</small></div><div class="pc"><i class="ci i-chev"></i></div></div>'}).join(''):''}
 var _rOF=render;render=function(){_rOF();try{ofRend()}catch(e){console.error(e)}};
+var OFST=['جاري شراء المنتج','تم شراء المنتج','تم عرضه للبيع','تم بيعه بنجاح','جاري تحويل رأس المال والربح لرصيدك'];
+function ofSt(s){return Math.max(0,Math.min(4,+s.st||0))}
+function ofTl(s){var fin=s.s!=='on',bk=s.s==='back',c=ofSt(s),D=s.sd||{},T=OFST.slice();if(bk)return '';if(fin){T[4]='تم تحويل رأس المال والربح لرصيدك، مبروك 🎉';if((s.pay||0)<=s.price*ofQ(s))T[4]='تم تحويل رأس مالك لرصيدك'}
+ return '<div style="border:1px solid rgba(216,178,90,.4);border-radius:18px;padding:14px;margin-top:12px"><b style="display:block;color:#f0cd7a;font-size:16px;margin-bottom:10px">مراحل الصفقة</b>'+T.map(function(t,i){var ok=fin||i<c||(i===c&&i>0&&i<4),now=!fin&&i===c,d=D[i]?fd(ts2d(D[i])):i===0?fd(ts2d(s.start)):(fin&&i===4&&s.done?fd(ts2d(s.done)):'');
+ return '<div style="display:flex;gap:12px"><div style="display:flex;flex-direction:column;align-items:center"><span style="width:26px;height:26px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;'+(ok?'background:linear-gradient(135deg,#f7dd92,#c9993a);color:#2a1a11':now?'border:2px solid #f0cd7a;color:#f0cd7a':'border:1.5px solid #5a4630;color:#8f7d63')+(now?';box-shadow:0 0 12px rgba(232,196,107,.6)':'')+'">'+(ok?'✓':i+1)+'</span>'+(i<4?'<i style="flex:1;width:2px;min-height:16px;background:'+(fin||i<c?'#c9993a':'#4a3826')+'"></i>':'')+'</div><div style="padding-bottom:12px;min-width:0"><b style="font-size:15px;color:'+(now?'#f0cd7a':ok?'#f6e8c8':'#8f7d63')+'">'+t+'</b>'+(d&&(ok||now)?'<small style="display:block;color:#cdbb9f">'+d+'</small>':'')+(now&&s.sm?'<small style="display:block;color:#e5d3b3;overflow-wrap:anywhere">'+tke(s.sm)+'</small>':'')+'</div></div>'}).join('')+'</div>'}
 function ofQ(s){return +s.q||1}
 function ofLg(s){return s.lg||(s.s!=='on'?[{n:1,k:s.s,sp:s.sp||0,p:s.pay||0}]:[])}
 function ofRem(s){return s.s==='on'?ofQ(s)-ofLg(s).reduce(function(a,x){return a+x.n},0):0}
@@ -1316,7 +1321,7 @@ A.ofbuy=async function(v){if(busy)return;var o=OFR.find(function(x){return x.id=
   b.set(doc(collection(db,'txs')),{uid:U.uid,t:'inv',n:'اشتراك بعرض '+o.n+(n>1?' ×'+n:''),a:'-'+fmt(o.price*n),s:'ok',l:'مفعّل',ts:new Date()});
   await b.commit();$('sheet').classList.remove('on');toast('تم الاشتراك بالعرض ✅');go('home')}catch(e){if(e.code==='permission-denied'){console.warn(e);toast('تعذر الاشتراك، يمكن اكتمل العدد أو تغيّر العرض')}else fail(e)}busy=false};
 A.ofm=function(v){var s=OFM2[v];if(!s)return;var q=ofQ(s),L=ofLg(s),df=(s.pay||0)-s.price*q;
- sheet(ofHd(tke(s.n))+kv('عدد المقاعد',q)+kv('دفعت',fmt(s.price*q)+' د.ع')+kv('تاريخ الاشتراك',fd(ts2d(s.start)))+kv('الموعد المتوقع',fd(ofEnd(s)))+(s.s==='on'?kv('المتوقع يرجعلك',fmt(s.inv*q)+' د.ع')+kv('الحالة',ofEnd(s)>new Date()?'بانتظار البيع':'انتهت المدة، بانتظار التسوية'):'')
+ sheet(ofHd(tke(s.n))+kv('عدد المقاعد',q)+kv('دفعت',fmt(s.price*q)+' د.ع')+kv('تاريخ الاشتراك',fd(ts2d(s.start)))+kv('الموعد المتوقع',fd(ofEnd(s)))+(s.s==='on'?kv('المتوقع يرجعلك',fmt(s.inv*q)+' د.ع')+kv('الحالة',ofEnd(s)>new Date()?OFST[ofSt(s)]:'انتهت المدة، بانتظار التسوية'):'')+ofTl(s)
  +L.map(function(x){return kv(x.n+' × '+(x.k==='sold'?'انباع بـ '+fmt(x.sp)+' د.ع':'رجع رأس المال'),'+'+fmt(x.p)+' د.ع')}).join('')
  +(s.s==='on'?ofTerms(Object.assign({},s,(function(x){return {tt:x.tt,tm:x.tm}})(OFR.find(function(x){return x.id===v})||{}))):kv('المجموع المضاف لرصيدك',fmt(s.pay)+' د.ع')+kv('ربحك',fmt(Math.max(0,df))+' د.ع'))+'<button class="btn" data-a="cl">إغلاق</button>')};
 </script>
