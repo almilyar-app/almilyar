@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><script>(function(){var V="1797282714";try{fetch("version.json?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var u=new URL(location.href);if(u.searchParams.get("v")===j.v)return;u.searchParams.set("v",j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><title>المليار – لوحة الإدارة</title>
+<html lang="ar" dir="rtl"><head><script>(function(){var V="1797624302";try{fetch("version.json?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var u=new URL(location.href);if(u.searchParams.get("v")===j.v)return;u.searchParams.set("v",j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><title>المليار – لوحة الإدارة</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--g:#e8c46b;--g2:#f6dd9a;--tx:#f6e8c8;--mut:#cdbb9f;--bd:rgba(216,178,90,.38);--ok:#8fdc7f;--wt:#e8b94a;--bad:#e58a7b}
@@ -943,4 +943,65 @@ var _raI=rall;rall=function(){_raI();if(TAB==='inv')try{rInv()}catch(e){}};
 var _rhI=rHome;rHome=function(){_rhI();var p=$('p_home');if(!p)return;var g=p.querySelector('.g2');if(!g)return;var L=invData(),t=invTot(L),d=document.createElement('div');
  d.innerHTML='<div class="lnk" data-a="go" data-v="inv" style="margin-top:12px;border-color:var(--g2);background:linear-gradient(160deg,#5a3a1a,#2a180b)"><div class="ic">'+IC.usr+'</div><div class="sp"><b>📊 المستثمرون والحصيلة</b><small>'+t.n+' مستثمر · شهري '+fmt(t.mo)+' · يومي '+fmt(t.day)+' د.ع</small></div><span class="ch">‹</span></div>';
  p.insertBefore(d,g.nextSibling)};
+/* ===== العروض: صفقات بيع نقدي سريع (شراء ← بيع ← توزيع حسب سعر البيع الفعلي) ===== */
+var OFR=[],OFS=[],OFERR=false,OFIMG='',ofUn=[];
+function ofShare(o){var d=o.sell-o.price;return d>0?Math.max(0,Math.min(1,(o.inv-o.price)/d)):0}
+function ofPay(o,sp){return sp>=o.price?Math.round(o.price+(sp-o.price)*ofShare(o)):Math.round(sp)}
+function ofEnd(s){return new Date(ts2d(s.start).getTime()+s.days*864e5)}
+function ofLate(s){return s.s==='on'&&ofEnd(s).getTime()<Date.now()}
+function ofOpen(o){return o.on&&tsm(o.until)>Date.now()&&(o.taken||0)<o.max}
+function ofListen(){ofUn.forEach(function(f){try{f()}catch(e){}});ofUn=[];
+ var C=function(n,fn){var f=onSnapshot(collection(db,n),function(s){OFERR=false;fn(s.docs.map(function(d){var x=d.data();x.id=d.id;return x}));rra()},function(e){console.warn(n,e.code);if(e.code==='permission-denied'){OFERR=true;rra()}});ofUn.push(f);un.push(f)};
+ C('offers',function(a){OFR=a.sort(function(x,y){return tsm(y.ts)-tsm(x.ts)})});
+ C('offerSubs',function(a){OFS=a.sort(function(x,y){return tsm(x.start)-tsm(y.start)})})}
+var _lsOF=listen;listen=function(){_lsOF();ofListen()};
+function ofHtml(){
+ if(OFERR)return '<div class="card"><b>خطوة وحدة قبل ما يشتغل قسم العروض</b><div class="sub" style="line-height:1.9;margin:6px 0 10px">لازم تنشر قواعد الحماية الجديدة بـ Firebase:<br>1. اضغط «نسخ القواعد»<br>2. افتح Firebase واختر مشروع almilyar-app ثم Firestore ثم Rules<br>3. امسح القديم كله والصق الجديد واضغط Publish<br>4. ارجع هنا واضغط «جرّب مرة ثانية»</div><button class="btn" data-a="ofrl">نسخ القواعد</button><div class="acts"><button class="btn s g" data-a="offb">فتح Firebase</button><button class="btn s g" data-a="ofre">جرّب مرة ثانية</button></div></div>';
+ return '<button class="btn" data-a="ofadd" style="margin-bottom:12px">+ إضافة عرض</button>'+(OFR.map(function(o){
+  var P=OFS.filter(function(s){return s.oid===o.id}),A1=P.filter(function(s){return s.s==='on'}),L=A1.filter(ofLate).length,u=tsm(o.until),st=!o.on?['bad','مخفي']:u<=Date.now()?['bad','انتهى وقته']:(o.taken||0)>=o.max?['ok','اكتمل']:['ok','ظاهر'];
+  return '<div class="card"><div class="row"><div class="ic" style="width:58px;height:58px;padding:0;overflow:hidden">'+(o.img?'<img src="'+esc(o.img)+'" style="width:100%;height:100%;object-fit:cover" alt="">':IC.shop)+'</div><div class="sp"><b>'+esc(o.n)+'</b><div class="sub">مدة الصفقة '+o.days+' يوم</div></div><span class="chip '+st[0]+'">'+st[1]+'</span></div><div style="margin-top:6px">'
+  +kvs([['سعر الشراء',fmt(o.price)+' د.ع'],['سعر البيع المتوقع',fmt(o.sell)+' د.ع'],['المتوقع يرجع للمستثمر','<span style="color:var(--g2)">'+fmt(o.inv)+' د.ع</span>'],['المتوقع إلك',fmt(o.sell-o.inv)+' د.ع'],['المقاعد',(o.taken||0)+' من '+o.max],['التسجيل ينتهي',dmy(new Date(u))]])+'</div>'
+  +'<button class="btn s" style="margin-top:8px" data-a="ofp" data-v="'+o.id+'">المشاركون ('+P.length+')'+(A1.length?' · '+A1.length+' بانتظار البيع':'')+(L?' · '+L+' متأخر':'')+'</button>'
+  +'<div class="acts" style="gap:6px"><button class="btn s g" data-a="oftg" data-v="'+o.id+'">'+(o.on?'إخفاء':'إظهار')+'</button><button class="btn s g" data-a="ofadd" data-v="'+o.id+'">نشر مثله</button><button class="btn s r" data-a="ofdel" data-v="'+o.id+'">حذف</button></div></div>'}).join('')||'<div class="emp">ماكو عروض بعد</div>')}
+var _rcOF=rCnt;rCnt=function(){_rcOF();var p=$('p_cnt'),g=p&&p.querySelector('.seg');if(!g)return;var n=OFS.filter(ofLate).length;
+ g.insertAdjacentHTML('beforeend','<button class="'+(CT==='of'?'on':'')+'" data-a="ct" data-v="of">العروض'+(n?'<b>'+n+'</b>':'')+'</button>');
+ if(CT==='of')p.insertAdjacentHTML('beforeend',ofHtml())};
+A.ofre=function(){ofListen();toast('جاري التحقق…')};
+A.offb=function(){window.open('https://console.firebase.google.com/project/almilyar-app/firestore/rules','_blank')};
+A.ofrl=async function(){try{var r=await fetch('firebase/firestore.rules?nc='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;var t=await r.text();await navigator.clipboard.writeText(t);toast('تم نسخ القواعد ✅')}catch(e){toast('تعذر النسخ، افتح الإدارة من المتصفح وجرّب')}};
+A.ofadd=function(v){var o=OFR.find(function(x){return x.id===v})||{};OFIMG=o.img||'';
+ var I=function(id,l,val,ph){return '<label class="fl">'+l+'</label><input id="'+id+'" type="number" inputmode="numeric" oninput="A.ofc()" value="'+(val||'')+'" placeholder="'+(ph||'')+'">'};
+ sheet('<h3>إضافة عرض</h3><label class="fl">اسم المنتج</label><input id="ofn" maxlength="80" placeholder="مثال: بدلة رجالية" value="'+esc(o.n)+'"><label class="fl">وصف قصير (اختياري)</label><textarea id="ofd" rows="2" maxlength="300">'+esc(o.d)+'</textarea>'
+ +I('ofb','سعر الشراء (د.ع)',o.price,'60000')+I('ofs','سعر البيع المتوقع (د.ع)',o.sell,'75000')+I('ofi','يرجع للمستثمر إذا انباع بالسعر المتوقع (د.ع)',o.inv,'70000')+I('ofdy','مدة الصفقة بالأيام',o.days||7)+I('ofm','عدد المقاعد (كل مقعد = قطعة وحدة)',o.max||1)+I('ofu','العرض يبقى مفتوح للتسجيل (أيام)',o.od||3)
+ +'<label class="fl">صورة المنتج (اختياري)</label><label class="upl" for="ofim"><span id="ofpv">'+(OFIMG?'<img src="'+esc(OFIMG)+'" class="xpi" alt="">':'+ اختر صورة من الجهاز')+'</span></label><input id="ofim" type="file" accept="image/*" style="display:none" onchange="A.ofpick(this)"><div class="card" style="margin:12px 0 0;padding:4px 14px" id="ofk"></div><button class="btn" style="margin-top:12px" data-a="ofsv">نشر العرض</button>');A.ofc()};
+function ofRead(){return {price:Math.round(+$('ofb').value||0),sell:Math.round(+$('ofs').value||0),inv:Math.round(+$('ofi').value||0),days:Math.round(+$('ofdy').value||0),max:Math.round(+$('ofm').value||0),od:Math.round(+$('ofu').value||0)}}
+A.ofc=function(){var o=ofRead(),k=$('ofk');if(!k)return;k.innerHTML=kvs([['فرق السعر المتوقع',fmt(Math.max(0,o.sell-o.price))+' د.ع'],['ربح المستثمر المتوقع',fmt(Math.max(0,o.inv-o.price))+' د.ع'],['ربحك المتوقع',fmt(Math.max(0,o.sell-o.inv))+' د.ع'],['حصة المستثمر من الربح',(ofShare(o)*100).toFixed(1)+'%']])+'<div class="sub" style="padding:6px 0 8px;line-height:1.8">الربح الحقيقي ينحسب بهالحصة من سعر البيع الفعلي. إذا انباع بأقل من سعر الشراء، يرجع للمستثمر سعر البيع بس.</div>'};
+A.ofpick=function(el){var f=el.files[0];if(!f)return;$('ofpv').textContent='جاري المعالجة…';cmpImg(f,function(u){OFIMG=u||'';if(!$('ofpv'))return;if(!u){$('ofpv').textContent='تعذر قراءة الصورة';return}$('ofpv').innerHTML='<img src="'+u+'" class="xpi" alt=""><small>اضغط للتغيير</small>'})};
+A.ofsv=function(){var o=ofRead(),n=$('ofn').value.trim(),d=$('ofd').value.trim();
+ if(!n)return toast('اكتب اسم المنتج');if(o.price<=0||o.sell<=o.price)return toast('سعر البيع لازم يكون أكبر من سعر الشراء');if(o.inv<=o.price||o.inv>o.sell)return toast('مبلغ المستثمر لازم يكون بين سعر الشراء وسعر البيع');
+ if(o.days<1||o.days>365)return toast('المدة من يوم إلى 365 يوم');if(o.max<1)return toast('اكتب عدد المقاعد');if(o.od<1)return toast('اكتب كم يوم يبقى العرض مفتوح');
+ save(async function(){await addDoc(collection(db,'offers'),{n:n,d:d,img:OFIMG,price:o.price,sell:o.sell,inv:o.inv,days:o.days,max:o.max,od:o.od,taken:0,on:true,until:new Date(Date.now()+o.od*864e5),ts:new Date()});OFIMG='';closeS();log('إضافة عرض '+n)},'تم نشر العرض ✅')};
+A.oftg=function(v){var o=OFR.find(function(x){return x.id===v});if(o)save(async function(){await updateDoc(doc(db,'offers',v),{on:!o.on})},o.on?'العرض مخفي':'العرض ظاهر')};
+A.ofdel=function(v){var o=OFR.find(function(x){return x.id===v});if(!o)return;if(OFS.some(function(s){return s.oid===v&&s.s==='on'}))return toast('بيه مشاركين بانتظار البيع، سوّي حسابهم أو رجّع فلوسهم أول');
+ sheet('<h3>حذف عرض '+esc(o.n)+'؟</h3><button class="btn r" data-a="ofdel2" data-v="'+v+'">نعم، احذف</button><button class="btn g" style="margin-top:8px" data-a="ovc">إلغاء</button>')};
+A.ofdel2=function(v){save(async function(){await updateDoc(doc(db,'offers',v),{on:false});if(OFS.some(function(s){return s.oid===v&&s.s==='on'}))throw {code:'busy-offer'};await deleteDoc(doc(db,'offers',v));closeS();log('حذف عرض')},'تم الحذف')};
+A.ofp=function(v){var o=OFR.find(function(x){return x.id===v}),P=OFS.filter(function(s){return s.oid===v});if(!o)return;
+ sheet('<h3>المشاركون — '+esc(o.n)+'</h3>'+(P.map(function(s){var h='<div class="card"><div class="row"><div class="av">'+esc((nameOf(s.uid)||'—').charAt(0))+'</div><div class="sp"><b>'+esc(nameOf(s.uid))+'</b><div class="sub">دفع '+fmt(s.price)+' د.ع · '+dmy(ts2d(s.start))+'</div></div><span class="chip '+(s.s==='on'?(ofLate(s)?'bad':'wait'):'ok')+'">'+(s.s==='on'?(ofLate(s)?'متأخر':'بانتظار البيع'):s.s==='sold'?'انباع':'مرتجع')+'</span></div>';
+  if(s.s==='on')h+='<div class="sub" style="margin-top:6px">موعد الانتهاء '+dmy(ofEnd(s))+'</div><div class="acts"><button class="btn s" data-a="ofst" data-v="'+s.id+'">تسجيل البيع</button><button class="btn s g" data-a="ofbk" data-v="'+s.id+'">إرجاع رأس المال</button></div>';
+  else h+='<div style="margin-top:6px">'+kvs((s.s==='sold'?[['سعر البيع الفعلي',fmt(s.sp)+' د.ع']]:[]).concat([['انضاف لرصيده',fmt(s.pay)+' د.ع']]))+'</div>';return h+'</div>'}).join('')||'<div class="emp">ماكو مشاركين بعد</div>')+'<button class="btn g" data-a="ovc">إغلاق</button>')};
+A.ofst=function(v){var s=OFS.find(function(x){return x.id===v});if(!s||s.s!=='on')return;
+ sheet('<h3>تسجيل البيع — '+esc(s.n)+'</h3><label class="fl">بكم انباع فعلاً؟ (د.ع)</label><input id="ofsp" type="number" inputmode="numeric" placeholder="المتوقع '+fmt(s.sell)+'" oninput="A.ofsc(\''+v+'\')"><div class="card" style="margin-top:10px;padding:4px 14px" id="ofsk"></div><div class="sub" style="line-height:1.8">سجّله بعد ما ينباع المنتج وتستلم فلوسه. ما يتغير بعد التأكيد.</div><button class="btn" style="margin-top:12px" data-a="ofst2" data-v="'+v+'">تأكيد وإضافة المبلغ لرصيده</button><button class="btn g" style="margin-top:8px" data-a="ofp" data-v="'+s.oid+'">رجوع</button>');A.ofsc(v)};
+A.ofsc=function(v){var s=OFS.find(function(x){return x.id===v}),sp=Math.round(+$('ofsp').value||0),p=sp>0?ofPay(s,sp):0;$('ofsk').innerHTML=kvs([['ينضاف لرصيد المستثمر',fmt(p)+' د.ع'],[p>=s.price||!sp?'ربحه':'خسارته',fmt(sp?Math.abs(p-s.price):0)+' د.ع'],['يبقى إلك',fmt(Math.max(0,sp-p))+' د.ع']])};
+/* التسوية داخل معاملة: ما تنحسب مرتين حتى لو انضغط الزر من جهازين */
+function ofClose(v,kind,sp){return runTransaction(db,async function(t){var r=doc(db,'offerSubs',v),d=await t.get(r);if(!d.exists()||d.data().s!=='on')throw {code:'already-done'};
+ var s=d.data(),p=kind==='sold'?ofPay(s,sp):s.price,up={s:kind,pay:p,done:new Date()};if(kind==='sold')up.sp=sp;
+ t.update(r,up);t.update(doc(db,'users',s.uid),{balance:increment(p)});
+ t.set(doc(collection(db,'txs')),{uid:s.uid,t:'inv',n:(kind==='sold'?'بيع عرض ':'إرجاع رأس مال عرض ')+s.n,a:'+'+fmt(p),s:'ok',l:kind==='sold'?'مكتمل':'مرتجع',ts:new Date()});return {s:s,p:p}})}
+A.ofst2=function(v){var sp=Math.round(+$('ofsp').value||0);if(sp<=0)return toast('اكتب سعر البيع الفعلي');
+ save(async function(){var r=await ofClose(v,'sold',sp),df=r.p-r.s.price;ntx(r.s.uid,'انباع منتج العرض','«'+r.s.n+'» انباع بـ '+fmt(sp)+' د.ع. انضاف '+fmt(r.p)+' د.ع لرصيدك ('+(df>=0?'ربح ':'خسارة ')+fmt(Math.abs(df))+' د.ع)');log('بيع عرض '+r.s.n+' بـ '+fmt(sp));closeS()},'تم التسجيل وإضافة المبلغ ✅')};
+A.ofbk=function(v){var s=OFS.find(function(x){return x.id===v});if(!s)return;sheet('<h3>إرجاع رأس المال؟</h3><div class="emp" style="padding:6px;line-height:1.9">يرجع '+fmt(s.price)+' د.ع لرصيد '+esc(nameOf(s.uid))+' بدون ربح. استعمله إذا ما اشتريت المنتج أو ألغيت العرض.</div><button class="btn" data-a="ofbk2" data-v="'+v+'">تأكيد الإرجاع</button><button class="btn g" style="margin-top:8px" data-a="ofp" data-v="'+s.oid+'">رجوع</button>')};
+A.ofbk2=function(v){save(async function(){var r=await ofClose(v,'back',0);ntx(r.s.uid,'رجع رأس مالك','انلغت صفقة «'+r.s.n+'» ورجع '+fmt(r.p)+' د.ع لرصيدك');log('إرجاع رأس مال عرض '+r.s.n);closeS()},'تم إرجاع المبلغ ✅')};
+ERR['already-done']='هذا المشارك انحسب من قبل';ERR['busy-offer']='دخل مشارك جديد، سوّي حسابه أول';
+/* حذف مستخدم عنده عرض مفتوح: نوقفه حتى ما تضيع فلوسه */
+var _udOF=A.udelf;if(_udOF)A.udelf=function(v){if(OFS.some(function(s){return s.uid===v&&s.s==='on'}))return toast('عنده عرض بانتظار البيع، سوّي حسابه أو رجّع فلوسه أول');_udOF(v)};
 </script></body></html>

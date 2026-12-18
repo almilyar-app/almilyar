@@ -266,6 +266,43 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    // ---- العروض: صفقات بيع نقدي سريع ----
+    match /offers/{id} {
+      allow read: if signedIn();
+      allow create, delete: if isAdmin();
+      // المستخدم يحجز مقعد: يزيد العدد 1 فقط وبنفس لحظة إنشاء اشتراكه
+      allow update: if isAdmin()
+        || (signedIn()
+            && onlyKeys(['taken'])
+            && request.resource.data.taken == resource.data.taken + 1
+            && request.resource.data.taken <= resource.data.max
+            && resource.data.on == true
+            && resource.data.until > request.time
+            && existsAfter(/databases/$(db)/documents/offerSubs/$(id + '_' + request.auth.uid))
+            && !exists(/databases/$(db)/documents/offerSubs/$(id + '_' + request.auth.uid)));
+    }
+    function offerDoc(id) { return get(/databases/$(db)/documents/offers/$(id)).data; }
+    match /offerSubs/{id} {
+      allow read: if signedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+      // الاشتراك: بنفس شروط العرض المنشور، مع حجز مقعد وخصم السعر من الرصيد
+      allow create: if signedIn()
+        && id == request.resource.data.oid + '_' + request.auth.uid
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['uid', 'oid', 'n', 'price', 'sell', 'inv', 'days', 'start', 's'])
+        && request.resource.data.s == 'on'
+        && request.resource.data.start == request.time
+        && request.resource.data.n == offerDoc(request.resource.data.oid).n
+        && request.resource.data.price == offerDoc(request.resource.data.oid).price
+        && request.resource.data.sell == offerDoc(request.resource.data.oid).sell
+        && request.resource.data.inv == offerDoc(request.resource.data.oid).inv
+        && request.resource.data.days == offerDoc(request.resource.data.oid).days
+        && getAfter(/databases/$(db)/documents/offers/$(request.resource.data.oid)).data.taken == offerDoc(request.resource.data.oid).taken + 1
+        && userDoc(request.auth.uid).ban == false
+        && userAfter(request.auth.uid).balance == userDoc(request.auth.uid).balance - request.resource.data.price;
+      // التسوية (سعر البيع الفعلي أو إرجاع رأس المال) للإدارة فقط
+      allow update, delete: if isAdmin();
+    }
+
     // ---- دردشة الدعم ----
     match /chats/{uid}/msgs/{id} {
       allow read: if own(uid) || isAdmin();

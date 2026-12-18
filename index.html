@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><script>(function(){var V="1797282714";try{fetch("version.json?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var u=new URL(location.href);if(u.searchParams.get("v")===j.v)return;u.searchParams.set("v",j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
+<head><script>(function(){var V="1797624302";try{fetch("version.json?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var u=new URL(location.href);if(u.searchParams.get("v")===j.v)return;u.searchParams.set("v",j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
 <meta charset="utf-8">
 <title>المليار</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1274,6 +1274,39 @@ A.awsave=async function(){if(busy)return;if(!awKyc())return;var m=AWM,ed=!!(AW&&
  if(!AWIMG)return toast('ارفق صورة الباركود');if(!$('awok').checked)return toast('لازم توافق على الطلب أولاً');
  o.acc=acc;o.img=AWIMG;busy=true;try{await setDoc(doc(db,'autoWd',U.uid),o);A.cl();toast(ed?'تم حفظ التعديلات ✅':'تم تفعيل السحب التلقائي ✅')}catch(e){fail(e)}busy=false};
 A.awoff=async function(){if(busy)return;busy=true;try{await updateDoc(doc(db,'autoWd',U.uid),{on:false,ts:new Date()});A.cl();toast('تم إيقاف السحب التلقائي')}catch(e){fail(e)}busy=false};
+/* ===== العروض: صفقات بيع نقدي سريع ===== */
+var OFR=[],OFM2={};
+function ofShare(o){var d=o.sell-o.price;return d>0?Math.max(0,Math.min(1,(o.inv-o.price)/d)):0}
+function ofEnd(s){return new Date(ts2d(s.start).getTime()+s.days*864e5)}
+function ofLeft(ms){var d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.max(1,Math.floor(ms%36e5/6e4));return d?d+' يوم'+(h?' و '+h+' ساعة':''):h?h+' ساعة':m+' دقيقة'}
+var _lsOF=listen;listen=function(){_lsOF();OFR=[];OFM2={};
+ un.push(onSnapshot(collection(db,'offers'),function(s){OFR=s.docs.map(function(d){var x=d.data();x.id=d.id;return x}).sort(function(a,b){return tsm(b.ts)-tsm(a.ts)});rr()},function(e){console.warn('offers',e.code)}));
+ un.push(onSnapshot(query(collection(db,'offerSubs'),where('uid','==',U.uid)),function(s){OFM2={};s.docs.forEach(function(d){var x=d.data();x.id=d.id;OFM2[x.oid]=x});rr()},function(e){console.warn('offerSubs',e.code)}))};
+function ofImg(o){return o.img?'<img src="'+tke(o.img)+'" alt="">':'<div class="em2">🛍️</div>'}
+function ofRend(){if(!U.uid){OFR=[];OFM2={}}
+ var c=$('cats'),w=$('ofl');if(c&&!w){c.insertAdjacentHTML('beforebegin','<div id="ofl"></div>');w=$('ofl')}
+ var L=OFR.filter(function(o){return o.on&&!OFM2[o.id]&&tsm(o.until)>Date.now()});
+ if(w)w.innerHTML=L.length?'<div class="cth"><h2 class="st2" style="margin:0;font-size:20px">العروض</h2><span class="bd">'+L.length+' متاح</span></div>'+L.map(function(o){var f=(o.taken||0)>=o.max;
+  return '<div class="oc pk" data-a="ofo" data-v="'+o.id+'"><div class="oh"><div class="ot"><span class="tag">عرض '+o.days+' يوم</span><b class="on_">'+tke(o.n)+'</b><div class="os">'+(f?'اكتملت المقاعد':'باقي '+(o.max-(o.taken||0))+' مقعد · ينتهي بعد '+ofLeft(tsm(o.until)-Date.now()))+'</div></div><div class="oi">'+ofImg(o)+'</div></div><div class="ob"><div class="or"><span>سعر الشراء</span><b>'+dn(o.price)+'</b></div><div class="or" style="border:0"><span>المتوقع يرجعلك</span><b>'+dn(o.inv)+'</b></div></div><div class="od">'+(f?'اكتمل العدد':'تفاصيل العرض')+'<i>›</i></div></div>'}).join('')+'<h2 class="st2" style="margin:8px 0 10px;font-size:20px">صفقات الأقساط</h2>':'';
+ var a=$('active'),m=$('ofmy');if(a&&!m){a.insertAdjacentHTML('afterend','<div id="ofmy"></div>');m=$('ofmy')}
+ var MY=Object.keys(OFM2).map(function(k){return OFM2[k]}).filter(function(s){return s.s==='on'||Date.now()-tsm(s.done)<7*864e5}).sort(function(x,y){return tsm(y.start)-tsm(x.start)});
+ if(m)m.innerHTML=MY.length?'<h2 class="st2">عروضك</h2>'+MY.map(function(s){var l=ofEnd(s)-Date.now();return '<div class="ir pk" data-a="ofm" data-v="'+s.oid+'"><div class="tx"><b>'+tke(s.n)+'</b><small>'+(s.s==='on'?(l>0?'بانتظار البيع · باقي '+ofLeft(l):'تأخر البيع عن موعده، بعده ما انباع'):s.s==='sold'?'انباع · انضاف لرصيدك '+fmt(s.pay)+' د.ع':'انلغت الصفقة · رجع رأس مالك')+'</small></div><div class="pc"><i class="ci i-chev"></i></div></div>'}).join(''):''}
+var _rOF=render;render=function(){_rOF();try{ofRend()}catch(e){console.error(e)}};
+function ofHd(t){return '<div class="dtp"><button class="xb" data-a="cl">✕</button><h3>'+t+'</h3><span style="width:40px"></span></div>'}
+function ofTerms(o){var p=ofShare(o),lo=Math.round(o.price*.9);return '<div class="nt" style="align-items:flex-start;line-height:1.8"><span><b>الربح متوقع ومو مضمون.</b><br>• حصتك '+(p*100).toFixed(1)+'% من ربح البيع الفعلي.<br>• إذا تأخر البيع، ينتظر مبلغك لحد ما ينباع المنتج.<br>• إذا انباع بأقل من سعر الشراء، يرجعلك سعر البيع بس. مثلاً إذا انباع بـ '+fmt(lo)+' يرجعلك '+fmt(lo)+' د.ع.</span></div>'}
+A.ofo=function(v){var o=OFR.find(function(x){return x.id===v});if(!o)return;var f=(o.taken||0)>=o.max;
+ sheet(ofHd(tke(o.n))+(o.img?'<img src="'+tke(o.img)+'" alt="" style="display:block;width:100%;max-height:200px;object-fit:contain;border-radius:18px;margin-bottom:8px">':'')+(o.d?'<p style="margin:0 0 8px;color:#cdbb9f;font-size:14px;line-height:1.8">'+tke(o.d)+'</p>':'')
+ +kv('تدفع (سعر الشراء)',fmt(o.price)+' د.ع')+kv('سعر البيع المتوقع',fmt(o.sell)+' د.ع')+kv('المتوقع يرجعلك',fmt(o.inv)+' د.ع')+kv('ربحك المتوقع',fmt(o.inv-o.price)+' د.ع')+kv('حصة المنصة المتوقعة',fmt(o.sell-o.inv)+' د.ع')+kv('المدة المتوقعة',o.days+' يوم')+kv('المقاعد المحجوزة',(o.taken||0)+' من '+o.max)+ofTerms(o)
+ +(f?'<button class="btn dis">اكتمل العدد</button>':'<label style="display:flex;gap:10px;align-items:center;margin:14px 2px 4px;font-size:14px;color:#f6e8c8"><input type="checkbox" id="ofok" style="width:22px;height:22px;flex:none;margin:0"><span>قريت الشروط وموافق عليها</span></label><button class="btn" data-a="ofbuy" data-v="'+v+'">اشترك بـ '+fmt(o.price)+' د.ع</button>'))};
+A.ofbuy=async function(v){if(busy)return;var o=OFR.find(function(x){return x.id===v});if(!o||!U.uid)return;if(!$('ofok')||!$('ofok').checked)return toast('لازم توافق على الشروط أول');
+ if(OFM2[v])return toast('أنت مشترك بهذا العرض');if(!o.on||tsm(o.until)<=Date.now())return toast('انتهى وقت العرض');if((o.taken||0)>=o.max)return toast('اكتمل العدد');if(o.price>bal)return toast('رصيدك غير كافٍ، اشحن من المحفظة');
+ busy=true;try{var b=writeBatch(db);b.update(doc(db,'users',U.uid),{balance:increment(-o.price)});b.update(doc(db,'offers',v),{taken:increment(1)});
+  b.set(doc(db,'offerSubs',v+'_'+U.uid),{uid:U.uid,oid:v,n:o.n,price:o.price,sell:o.sell,inv:o.inv,days:o.days,start:serverTimestamp(),s:'on'});
+  b.set(doc(collection(db,'txs')),{uid:U.uid,t:'inv',n:'اشتراك بعرض '+o.n,a:'-'+fmt(o.price),s:'ok',l:'مفعّل',ts:new Date()});
+  await b.commit();$('sheet').classList.remove('on');toast('تم الاشتراك بالعرض ✅');go('home')}catch(e){if(e.code==='permission-denied'){console.warn(e);toast('تعذر الاشتراك، يمكن اكتمل العدد أو تغيّر العرض')}else fail(e)}busy=false};
+A.ofm=function(v){var s=OFM2[v];if(!s)return;var df=(s.pay||0)-s.price;
+ sheet(ofHd(tke(s.n))+kv('دفعت',fmt(s.price)+' د.ع')+kv('تاريخ الاشتراك',fd(ts2d(s.start)))+kv('الموعد المتوقع',fd(ofEnd(s)))+(s.s==='on'?kv('سعر البيع المتوقع',fmt(s.sell)+' د.ع')+kv('المتوقع يرجعلك',fmt(s.inv)+' د.ع')+kv('الحالة',ofEnd(s)>new Date()?'بانتظار البيع':'تأخر البيع')+ofTerms(s)
+ :s.s==='sold'?kv('سعر البيع الفعلي',fmt(s.sp)+' د.ع')+kv('انضاف لرصيدك',fmt(s.pay)+' د.ع')+kv(df>=0?'ربحك':'خسارتك',fmt(Math.abs(df))+' د.ع'):kv('رجع لرصيدك',fmt(s.pay)+' د.ع')+kv('الحالة','ملغية'))+'<button class="btn" data-a="cl">إغلاق</button>')};
 </script>
 <!-- ============ مركز الاستثمار · MILYAR CITY ============ -->
 <style>
