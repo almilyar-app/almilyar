@@ -270,11 +270,11 @@ service cloud.firestore {
     match /offers/{id} {
       allow read: if signedIn();
       allow create, delete: if isAdmin();
-      // المستخدم يحجز مقعد: يزيد العدد 1 فقط وبنفس لحظة إنشاء اشتراكه
+      // المستخدم يحجز مقعد: يزيد العدد بقد مقاعد اشتراكه (1–5) وبنفس لحظة إنشائه
       allow update: if isAdmin()
         || (signedIn()
             && onlyKeys(['taken'])
-            && request.resource.data.taken == resource.data.taken + 1
+            && request.resource.data.taken == resource.data.taken + getAfter(/databases/$(db)/documents/offerSubs/$(id + '_' + request.auth.uid)).data.get('q', 1)
             && request.resource.data.taken <= resource.data.max
             && resource.data.on == true
             && resource.data.until > request.time
@@ -288,7 +288,10 @@ service cloud.firestore {
       allow create: if signedIn()
         && id == request.resource.data.oid + '_' + request.auth.uid
         && request.resource.data.uid == request.auth.uid
-        && request.resource.data.keys().hasOnly(['uid', 'oid', 'n', 'price', 'sell', 'inv', 'days', 'start', 's'])
+        && request.resource.data.keys().hasOnly(['uid', 'oid', 'n', 'price', 'sell', 'inv', 'days', 'start', 's', 'q'])
+        && request.resource.data.get('q', 1) is int
+        && request.resource.data.get('q', 1) >= 1
+        && request.resource.data.get('q', 1) <= 5
         && request.resource.data.s == 'on'
         && request.resource.data.start == request.time
         && request.resource.data.n == offerDoc(request.resource.data.oid).n
@@ -296,9 +299,9 @@ service cloud.firestore {
         && request.resource.data.sell == offerDoc(request.resource.data.oid).sell
         && request.resource.data.inv == offerDoc(request.resource.data.oid).inv
         && request.resource.data.days == offerDoc(request.resource.data.oid).days
-        && getAfter(/databases/$(db)/documents/offers/$(request.resource.data.oid)).data.taken == offerDoc(request.resource.data.oid).taken + 1
+        && getAfter(/databases/$(db)/documents/offers/$(request.resource.data.oid)).data.taken == offerDoc(request.resource.data.oid).taken + request.resource.data.get('q', 1)
         && userDoc(request.auth.uid).ban == false
-        && userAfter(request.auth.uid).balance == userDoc(request.auth.uid).balance - request.resource.data.price;
+        && userAfter(request.auth.uid).balance == userDoc(request.auth.uid).balance - request.resource.data.price * request.resource.data.get('q', 1);
       // التسوية (سعر البيع الفعلي أو إرجاع رأس المال) للإدارة فقط
       allow update, delete: if isAdmin();
     }
