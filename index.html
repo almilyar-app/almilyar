@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><script>(function(){var V="1797624302";try{fetch("version.json?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var u=new URL(location.href);if(u.searchParams.get("v")===j.v)return;u.searchParams.set("v",j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
+<head><script>(function(){var V="1797624614";try{fetch("version.json?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var u=new URL(location.href);if(u.searchParams.get("v")===j.v)return;u.searchParams.set("v",j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script>
 <meta charset="utf-8">
 <title>المليار</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1293,7 +1293,7 @@ function ofRend(){if(!U.uid){OFR=[];OFM2={}}
  if(m)m.innerHTML=MY.length?'<h2 class="st2">عروضك</h2>'+MY.map(function(s){var l=ofEnd(s)-Date.now();return '<div class="ir pk" data-a="ofm" data-v="'+s.oid+'"><div class="tx"><b>'+tke(s.n)+'</b><small>'+(s.s==='on'?(l>0?'بانتظار البيع · باقي '+ofLeft(l):'تأخر البيع عن موعده، بعده ما انباع'):s.s==='sold'?'انباع · انضاف لرصيدك '+fmt(s.pay)+' د.ع':'انلغت الصفقة · رجع رأس مالك')+'</small></div><div class="pc"><i class="ci i-chev"></i></div></div>'}).join(''):''}
 var _rOF=render;render=function(){_rOF();try{ofRend()}catch(e){console.error(e)}};
 function ofHd(t){return '<div class="dtp"><button class="xb" data-a="cl">✕</button><h3>'+t+'</h3><span style="width:40px"></span></div>'}
-function ofTerms(o){var p=ofShare(o),lo=Math.round(o.price*.9);return '<div class="nt" style="align-items:flex-start;line-height:1.8"><span><b>الربح متوقع ومو مضمون.</b><br>• حصتك '+(p*100).toFixed(1)+'% من ربح البيع الفعلي.<br>• إذا تأخر البيع، ينتظر مبلغك لحد ما ينباع المنتج.<br>• إذا انباع بأقل من سعر الشراء، يرجعلك سعر البيع بس. مثلاً إذا انباع بـ '+fmt(lo)+' يرجعلك '+fmt(lo)+' د.ع.</span></div>'}
+function ofTerms(o){var p=ofShare(o);return '<div class="nt" style="align-items:flex-start;line-height:1.8"><span><b>الربح متوقع ومو مضمون.</b><br>• حصتك '+(p*100).toFixed(1)+'% من ربح البيع الفعلي.<br>• إذا تأخر البيع، ينتظر مبلغك لحد ما ينباع المنتج.<br>• إذا انباع بسعر الشراء أو أقل، يرجعلك رأس مالك كامل ('+fmt(o.price)+' د.ع) بدون ربح، والخسارة تتحملها المنصة.</span></div>'}
 A.ofo=function(v){var o=OFR.find(function(x){return x.id===v});if(!o)return;var f=(o.taken||0)>=o.max;
  sheet(ofHd(tke(o.n))+(o.img?'<img src="'+tke(o.img)+'" alt="" style="display:block;width:100%;max-height:200px;object-fit:contain;border-radius:18px;margin-bottom:8px">':'')+(o.d?'<p style="margin:0 0 8px;color:#cdbb9f;font-size:14px;line-height:1.8">'+tke(o.d)+'</p>':'')
  +kv('تدفع (سعر الشراء)',fmt(o.price)+' د.ع')+kv('سعر البيع المتوقع',fmt(o.sell)+' د.ع')+kv('المتوقع يرجعلك',fmt(o.inv)+' د.ع')+kv('ربحك المتوقع',fmt(o.inv-o.price)+' د.ع')+kv('حصة المنصة المتوقعة',fmt(o.sell-o.inv)+' د.ع')+kv('المدة المتوقعة',o.days+' يوم')+kv('المقاعد المحجوزة',(o.taken||0)+' من '+o.max)+ofTerms(o)
