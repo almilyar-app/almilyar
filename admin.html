@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><script>(function(){var V="1797791705";try{fetch("version.json?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var u=new URL(location.href);if(u.searchParams.get("v")===j.v)return;u.searchParams.set("v",j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><title>المليار – لوحة الإدارة</title>
+<html lang="ar" dir="rtl"><head><script>(function(){var V="1797791930";try{fetch("version.json?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var u=new URL(location.href);if(u.searchParams.get("v")===j.v)return;u.searchParams.set("v",j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><title>المليار – لوحة الإدارة</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--g:#e8c46b;--g2:#f6dd9a;--tx:#f6e8c8;--mut:#cdbb9f;--bd:rgba(216,178,90,.38);--ok:#8fdc7f;--wt:#e8b94a;--bad:#e58a7b}
@@ -948,7 +948,9 @@ var _rhI=rHome;rHome=function(){_rhI();var p=$('p_home');if(!p)return;var g=p.qu
 var OFR=[],OFS=[],OFERR=false,OFIMG='',ofUn=[];
 function ofShare(o){var d=o.sell-o.price;return d>0?Math.max(0,Math.min(1,(o.inv-o.price)/d)):0}
 function ofPay(o,sp){return sp>=o.price?Math.round(o.price+(sp-o.price)*ofShare(o)):o.price}
-function ofEnd(s){return new Date(ts2d(s.start).getTime()+s.days*864e5)}
+/* العروض الجديدة (cs): العد يبدي من إغلاق التسجيل (cl إذا اكتمل قبل وقته، وإلا until). القديمة: من يوم اشتراك كل شخص */
+function ofCs(id){var o=OFR.find(function(x){return x.id===id});return o&&o.cs?(tsm(o.cl)||tsm(o.until)):0}
+function ofEnd(s){return new Date((ofCs(s.oid)||ts2d(s.start).getTime())+s.days*864e5)}
 var OFST=['جاري شراء المنتج','تم شراء المنتج','تم عرضه للبيع','تم بيعه بنجاح','جاري تحويل رأس المال والربح لرصيدك'];
 function ofSt(s){return Math.max(0,Math.min(4,+s.st||0))}
 function ofQ(s){return +s.q||1}
@@ -958,8 +960,12 @@ function ofLate(s){return s.s==='on'&&ofEnd(s).getTime()<Date.now()}
 function ofOpen(o){return o.on&&tsm(o.until)>Date.now()&&(o.taken||0)<o.max}
 function ofListen(){ofUn.forEach(function(f){try{f()}catch(e){}});ofUn=[];
  var C=function(n,fn){var f=onSnapshot(collection(db,n),function(s){OFERR=false;fn(s.docs.map(function(d){var x=d.data();x.id=d.id;return x}));rra()},function(e){console.warn(n,e.code);if(e.code==='permission-denied'){OFERR=true;rra()}});ofUn.push(f);un.push(f)};
- C('offers',function(a){OFR=a.sort(function(x,y){return tsm(y.ts)-tsm(x.ts)})});
- C('offerSubs',function(a){OFS=a.sort(function(x,y){return tsm(x.start)-tsm(y.start)})})}
+ C('offers',function(a){OFR=a.sort(function(x,y){return tsm(y.ts)-tsm(x.ts)});ofFull()});
+ C('offerSubs',function(a){OFS=a.sort(function(x,y){return tsm(x.start)-tsm(y.start)});ofFull()})}
+/* اكتملت المقاعد قبل الوقت: نثبّت بداية العد من آخر اشتراك */
+var ofClw={};
+function ofFull(){OFR.forEach(function(o){if(!o.cs||o.cl||ofClw[o.id]||(o.taken||0)<o.max)return;var P=OFS.filter(function(s){return s.oid===o.id}),q=P.reduce(function(x,s){return x+ofQ(s)},0),t=P.reduce(function(x,s){return Math.max(x,tsm(s.start))},0);
+ if(q!==o.taken||!t||t>=tsm(o.until))return;ofClw[o.id]=1;updateDoc(doc(db,'offers',o.id),{cl:new Date(t)}).catch(function(e){ofClw[o.id]=0;console.warn('cl',e.code)})})}
 var _lsOF=listen;listen=function(){_lsOF();ofListen()};
 /* ===== محصلة العروض: قائمة الحالية والمنتهية، والعرض يفتح أسماء المشتركين وتفاصيل كل واحد ===== */
 function ofIQ(v){return fmt(v)+' د.ع'}
@@ -972,7 +978,7 @@ function ofDone(o){return !ofBusy(o.id)&&(tsm(o.until)<=Date.now()||(o.taken||0)
 function ofGone(){var K={},R=[];OFS.forEach(function(s){if(OFR.some(function(o){return o.id===s.oid}))return;if(!K[s.oid]){K[s.oid]={id:s.oid,n:s.n,P:[]};R.push(K[s.oid])}K[s.oid].P.push(s)});return R}
 A.oft=function(v){OFT=v;rall()};
 function ofRow(o,id,n){var P=OFS.filter(function(s){return s.oid===id}),m=ofSum(P),L=P.filter(ofLate).length,c=ofChip(o);
- return '<div class="lnk" data-a="ofp" data-v="'+esc(id)+'" style="margin-bottom:10px"><div class="ic" style="width:54px;height:54px;padding:0;overflow:hidden;flex:none">'+(o&&o.img?'<img src="'+esc(o.img)+'" style="width:100%;height:100%;object-fit:cover" alt="">':IC.shop)+'</div><div class="sp"><b>'+esc(n)+'</b><small style="line-height:1.8">'+m.n+' مشترك · '+(o?(o.taken||0)+' من '+o.max:m.q)+' مقاعد<br>الكلي '+ofIQ(m.all)+(L?'<br><span style="color:var(--bad)">'+L+' فات موعد تسليمه</span>':'')+'</small></div><span class="chip '+c[0]+'">'+c[1]+'</span><span class="ch">‹</span></div>'}
+ return '<div class="lnk" data-a="ofp" data-v="'+esc(id)+'" style="margin-bottom:10px"><div class="ic" style="width:54px;height:54px;padding:0;overflow:hidden;flex:none">'+(o&&o.img?'<img src="'+esc(o.img)+'" style="width:100%;height:100%;object-fit:cover" alt="">':IC.shop)+'</div><div class="sp"><b>'+esc(n)+'</b><small style="line-height:1.8">'+m.n+' مشترك · '+(o?(o.taken||0)+' من '+o.max:m.q)+' مقاعد<br>الكلي '+ofIQ(m.all)+(o&&o.cs&&!ofDone(o)?'<br>'+(ofCs(id)>Date.now()?'العد يبدي '+dmy(new Date(ofCs(id))):'التسليم '+dmy(new Date(ofCs(id)+o.days*864e5))):'')+(L?'<br><span style="color:var(--bad)">'+L+' فات موعد تسليمه</span>':'')+'</small></div><span class="chip '+c[0]+'">'+c[1]+'</span><span class="ch">‹</span></div>'}
 function ofHtml(){
  if(OFERR)return '<div class="card"><b>خطوة وحدة قبل ما يشتغل قسم العروض</b><div class="sub" style="line-height:1.9;margin:6px 0 10px">لازم تنشر قواعد الحماية الجديدة بـ Firebase:<br>1. اضغط «نسخ القواعد»<br>2. افتح Firebase واختر مشروع almilyar-app ثم Firestore ثم Rules<br>3. امسح القديم كله والصق الجديد واضغط Publish<br>4. ارجع هنا واضغط «جرّب مرة ثانية»</div><button class="btn" data-a="ofrl">نسخ القواعد</button><div class="acts"><button class="btn s g" data-a="offb">فتح Firebase</button><button class="btn s g" data-a="ofre">جرّب مرة ثانية</button></div></div>';
  var fin=OFT==='fin',nF=OFR.filter(ofDone).length,gn=ofGone(),gA=gn.filter(function(g){return ofBusy(g.id)}),gF=gn.filter(function(g){return !ofBusy(g.id)});
@@ -986,7 +992,7 @@ A.ofrl=async function(){try{var r=await fetch('firebase/firestore.rules?nc='+Dat
 A.ofadd=function(v){var o=OFR.find(function(x){return x.id===v})||{};OFIMG=o.img||'';
  var I=function(id,l,val,ph){return '<label class="fl">'+l+'</label><input id="'+id+'" type="number" inputmode="numeric" oninput="A.ofc()" value="'+(val||'')+'" placeholder="'+(ph||'')+'">'};
  sheet('<h3>إضافة عرض</h3><label class="fl">اسم المنتج</label><input id="ofn" maxlength="80" placeholder="مثال: بدلة رجالية" value="'+esc(o.n)+'"><label class="fl">وصف قصير (اختياري)</label><textarea id="ofd" rows="2" maxlength="300">'+esc(o.d)+'</textarea>'+ofTF(o.tt,o.tm)
- +I('ofb','سعر الشراء (د.ع)',o.price,'60000')+I('ofs','سعر البيع المتوقع (د.ع)',o.sell,'75000')+I('ofi','يرجع للمستثمر إذا انباع بالسعر المتوقع (د.ع)',o.inv,'70000')+I('ofdy','مدة الاستثمار بالأيام (من يوم اشتراك كل شخص)',o.days||7)+I('ofm','عدد المقاعد (كل مقعد = قطعة وحدة)',o.max||1)+I('ofu','التسجيل ينغلق بعد كم يوم؟',o.od||3)
+ +I('ofb','سعر الشراء (د.ع)',o.price,'60000')+I('ofs','سعر البيع المتوقع (د.ع)',o.sell,'75000')+I('ofi','يرجع للمستثمر إذا انباع بالسعر المتوقع (د.ع)',o.inv,'70000')+I('ofdy','مدة الاستثمار بالأيام (العد يبدي من ينغلق التسجيل)',o.days||7)+I('ofm','عدد المقاعد (كل مقعد = قطعة وحدة)',o.max||1)+I('ofu','التسجيل ينغلق بعد كم يوم؟',o.od||3)
  +'<label class="fl">صورة المنتج (اختياري)</label><label class="upl" for="ofim"><span id="ofpv">'+(OFIMG?'<img src="'+esc(OFIMG)+'" class="xpi" alt="">':'+ اختر صورة من الجهاز')+'</span></label><input id="ofim" type="file" accept="image/*" style="display:none" onchange="A.ofpick(this)"><div class="card" style="margin:12px 0 0;padding:4px 14px" id="ofk"></div><button class="btn" style="margin-top:12px" data-a="ofsv">نشر العرض</button>');A.ofc()};
 function ofTF(a,b){return '<label class="fl">عبارة بارزة (اختياري)</label><input id="oftt" maxlength="120" placeholder="مثال: عرض خاص لفترة محدودة" value="'+esc(a)+'"><label class="fl">شروطك (كل شرط بسطر)</label><textarea id="oftm" rows="4" maxlength="1500" placeholder="مثال:&#10;التسليم عبر المحفظة فقط&#10;إذا ما انباع خلال المدة يرجع رأس المال فقط">'+esc(b)+'</textarea><div class="sub" style="margin:2px 4px 0">إذا تركتها فارغة، يظهر توضيح تلقائي للحساب.</div>'}
 function ofTR(){return {tt:$('oftt').value.trim(),tm:$('oftm').value.split('\n').map(function(x){return x.trim()}).filter(Boolean).join('\n')}}
@@ -1000,7 +1006,7 @@ A.ofpick=function(el){var f=el.files[0];if(!f)return;$('ofpv').textContent='جا
 A.ofsv=function(){var o=ofRead(),n=$('ofn').value.trim(),d=$('ofd').value.trim();
  if(!n)return toast('اكتب اسم المنتج');if(o.price<=0||o.sell<=o.price)return toast('سعر البيع لازم يكون أكبر من سعر الشراء');if(o.inv<=o.price||o.inv>o.sell)return toast('مبلغ المستثمر لازم يكون بين سعر الشراء وسعر البيع');
  if(o.days<1||o.days>365)return toast('المدة من يوم إلى 365 يوم');if(o.max<1)return toast('اكتب عدد المقاعد');if(o.od<1)return toast('اكتب كم يوم يبقى العرض مفتوح');
- var T=ofTR();save(async function(){await addDoc(collection(db,'offers'),{n:n,d:d,tt:T.tt,tm:T.tm,img:OFIMG,price:o.price,sell:o.sell,inv:o.inv,days:o.days,max:o.max,od:o.od,taken:0,on:true,until:new Date(Date.now()+o.od*864e5),ts:new Date()});OFIMG='';OFT='on';closeS();log('إضافة عرض '+n)},'تم نشر العرض ✅')};
+ var T=ofTR();save(async function(){await addDoc(collection(db,'offers'),{n:n,d:d,tt:T.tt,tm:T.tm,img:OFIMG,price:o.price,sell:o.sell,inv:o.inv,days:o.days,max:o.max,od:o.od,cs:true,taken:0,on:true,until:new Date(Date.now()+o.od*864e5),ts:new Date()});OFIMG='';OFT='on';closeS();log('إضافة عرض '+n)},'تم نشر العرض ✅')};
 A.oftg=function(v){var o=OFR.find(function(x){return x.id===v});if(o)save(async function(){await updateDoc(doc(db,'offers',v),{on:!o.on});closeS()},o.on?'العرض مخفي':'العرض ظاهر')};
 A.ofdel=function(v){var o=OFR.find(function(x){return x.id===v});if(!o)return;if(OFS.some(function(s){return s.oid===v&&s.s==='on'}))return toast('بيه مشاركين بانتظار البيع، سوّي حسابهم أو رجّع فلوسهم أول');
  sheet('<h3>حذف عرض '+esc(o.n)+'؟</h3><button class="btn r" data-a="ofdel2" data-v="'+v+'">نعم، احذف</button><button class="btn g" style="margin-top:8px" data-a="ovc">إلغاء</button>')};
@@ -1017,7 +1023,7 @@ A.ofp=function(v){var o=OFR.find(function(x){return x.id===v}),P=OFS.filter(func
   return h+'</div>'};
  sheet('<h3>'+esc((o||P[0]).n)+'</h3><div class="card">'+kvs([['المشتركين',m.n+' ('+m.q+' مقاعد)'],['المبلغ الكلي',ofIQ(m.all)],['رجّعت لحد هسه',ofIQ(m.paid)]].concat(m.exp?[['الباقي ترجعه (متوقع)',ofIQ(m.exp)]]:[]))+'</div><h3 style="margin-top:16px">أسماء المشتركين</h3>'+(A1.map(C).join('')||'<div class="emp">'+(AR.length?'كل المشتركين تحاسبوا':'ماكو مشتركين بعد')+'</div>')
  +(AR.length?'<details class="ofar"'+(A1.length?'':' open')+'><summary>الأرشيف ('+AR.length+')<small>رجّعتلهم '+ofIQ(ofSum(AR).paid)+'</small></summary>'+AR.map(C).join('')+'</details>':'')
- +(o?'<h3 style="margin-top:16px">إدارة العرض</h3><div class="card">'+kvs([['سعر الشراء',ofIQ(o.price)],['سعر البيع المتوقع',ofIQ(o.sell)],['المتوقع يرجع للمستثمر',ofIQ(o.inv)],['المتوقع إلك',ofIQ(o.sell-o.inv)],['مدة الاستثمار',o.days+' يوم'],['المقاعد',(o.taken||0)+' من '+o.max],['التسجيل ينغلق',dmy(ts2d(o.until))]])
+ +(o?'<h3 style="margin-top:16px">إدارة العرض</h3><div class="card">'+kvs([['سعر الشراء',ofIQ(o.price)],['سعر البيع المتوقع',ofIQ(o.sell)],['المتوقع يرجع للمستثمر',ofIQ(o.inv)],['المتوقع إلك',ofIQ(o.sell-o.inv)],['مدة الاستثمار',o.days+' يوم'],['المقاعد',(o.taken||0)+' من '+o.max],['التسجيل ينغلق',dmy(ts2d(o.until))]].concat(o.cs?[['بداية العد',dmy(new Date(ofCs(o.id)))],['تاريخ التسليم للكل',dmy(new Date(ofCs(o.id)+o.days*864e5))]]:[['بداية العد','من يوم اشتراك كل شخص']]))
  +(A1.length?'<button class="btn s g" style="margin-top:8px" data-a="ofsg" data-v="o:'+o.id+'">تحديث مرحلة الصفقة للكل</button>':'')+'<button class="btn s g" style="margin-top:8px" data-a="oftm" data-v="'+o.id+'">العبارة والشروط</button><div class="acts" style="gap:6px"><button class="btn s g" data-a="oftg" data-v="'+o.id+'">'+(o.on?'إخفاء':'إظهار')+'</button><button class="btn s g" data-a="ofadd" data-v="'+o.id+'">نشر مثله</button><button class="btn s r" data-a="ofdel" data-v="'+o.id+'">حذف</button></div></div>':'')+'<button class="btn g" style="margin-top:12px" data-a="ovc">إغلاق</button>')};
 function ofN(r,l,f){return r>1?'<label class="fl">'+l+' (الباقي '+r+')</label><input id="ofsn" type="number" inputmode="numeric" min="1" max="'+r+'" value="'+r+'" oninput="'+f+'">':''}
 function ofNv(){var e=$('ofsn');return e?Math.round(+e.value||0):1}
